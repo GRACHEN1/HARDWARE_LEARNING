@@ -20,7 +20,7 @@
 
 不适合把它当寄存器手册或选型目录用——这里是原理，具体的芯片型号只在举例时出现。
 
-## 三条阅读路线
+## 四条阅读路线
 
 全书十章，不必从头读到尾。按目的选一条：
 
@@ -82,43 +82,7 @@
 ### 第九章 磁场定向控制（FOC）
 三部分：电机为什么转（结构、绕组接法、转矩与转速）、FOC 怎么指挥三个桥臂（Clarke/Park、电流环、SVPWM、DPCC）、以及硬件误差怎么补偿（死区、ADC 采样窗口、编码器滞后、齿槽与摩擦）。最后两个现场问题——运放噪声决定阈值能开多小、Qgd 决定死区能开多小——把"算法"和"器件"接在了一起。
 
-## 写作约定
+## 主要参考
 
-- **公式**：块级 LaTeX，编号 (x.y) 写在公式末尾（GitHub 不支持 \tag{}）；不用行内 $...$，行内参数统一用 <sub>。
-- **插图**：全部放在 images/，命名 模块_用途.png；每张图后面必须有"图中讲解"，逐项说明看什么。
-- **行文**：先结论、再展开；能用具体数值就不用形容词；章节之间用过渡句衔接，不写"要点清单"。
-- **方法**：每个知识点回答"工作原理 / 数学本质 / 物理本质"三件事，复杂概念配类比与物理图像。
+Erickson & Maksimović《Fundamentals of Power Electronics》、Pressman《开关电源设计》、Holmes & Lipo《Pulse Width Modulation for Power Converters》、Bogatin《Signal and Power Integrity — Simplified》，以及 TI、onsemi、Infineon 的应用笔记（U-134、AN-4151 等）。具体出处写在各章末尾。
 
-详细约束见 [写作规范](写作规范.md)。
-
-## 质量校验
-
-仓库里有一套结构检查（公式编号连续、小节号不重复、行内 $ 为零、图片引用不缺），每次改动后运行：
-
-- 十章共 318 条编号公式，全部连续、无重号
-- 46 张插图的路径与文件一一对应
-- 行内 $ 残留 0 处
-
-## 仓库结构
-
-    第零章-数学基础.md
-    第一章-电路基础常识.md
-    第二章-开关电源设计.md
-    第三章-常见保护电路设计.md
-    第四章-系统环路.md
-    第五章-MOSFET特性与选型.md
-    第六章-电机驱动硬件环路设计.md
-    第七章-运算放大器.md
-    第八章-测试与SI-PI.md
-    第九章-FOC控制.md
-    images/            46 张插图
-    写作规范.md         新增/修改章节的硬性约束
-    README.md
-
-## 更新与贡献
-
-新增或修改章节前先读 [写作规范](写作规范.md)，重点是四条：公式编号连续、行内不用 $、每张图配"图中讲解"、章节之间要有过渡。改完跑一遍结构检查，再提交。
-
-## 参考
-
-书中引用的主要资料：Erickson & Maksimović《Fundamentals of Power Electronics》、Pressman《开关电源设计》、Holmes & Lipo《Pulse Width Modulation for Power Converters》、Bogatin《Signal and Power Integrity — Simplified》，以及 TI、onsemi、Infineon 的应用笔记（U-134、AN-4151 等）。具体出处写在各章末尾。
