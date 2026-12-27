@@ -2,6 +2,7 @@ const fs = require("fs"),
   { marked } = require("./vendor/marked.js");
 process.chdir(__dirname + "/..");
 const read = (f) => fs.readFileSync(f, "utf8").replace(/\r/g, "").trim();
+const circuit = require("./circuits.cjs");
 const chapters = [
   "数学基础",
   "电路基础常识",
@@ -90,6 +91,7 @@ function add(id, title, parent, src = "") {
       (_, m) => '\n\n<div class="formula">' + esc(m.trim()) + "</div>\n\n",
     );
   src = src
+    .replace(/^<!--circuit (\w+)-->$/gm, (_, key) => "\n" + circuit(key) + "\n")
     .replace(/^<!--scene (\w+)-->$/gm, (_, key) => "\n" + scene(key) + "\n")
     .replace(/^@lab (\w+)/gm, '<div class="lab" data-lab="$1"></div>')
     .replace(
@@ -247,8 +249,6 @@ for (const [id, item] of Object.entries(db)) {
   );
   if (id === "1.8")
     item.html = item.html.replace(scene("wire"), scene("wire") + place);
-  if (id === "2.10")
-    item.html = item.html.replace(/两式按 CCM[^<]+<\/p>/, (m) => m + place);
   if (["gear", "isr", "2.2.2", "2.2.4"].includes(id))
     item.html = item.html.replace(
       /<section class="scene"[^>]+><\/section>/,

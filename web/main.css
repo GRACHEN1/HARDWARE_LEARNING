@@ -1957,3 +1957,24 @@ footer .row strong {
     grid-column: 1/-1;
   }
 }
+
+article .drawing {
+  margin: 1.6em 0;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.drawing > div {
+  overflow-x: auto;
+  padding: 10px 0;
+  background-image: radial-gradient(var(--edge) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+article .drawing svg {
+  width: 100%;
+  min-width: 490px;
+  display: block;
+  font: 600 16px "Segoe UI","Microsoft YaHei",sans-serif;
+}
+.drawing figcaption { padding: 12px 18px; background: var(--wash); color: var(--body); font-size: 14px; }

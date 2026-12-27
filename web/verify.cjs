@@ -4,6 +4,20 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 process.chdir(__dirname + "/..");
 const html = fs.readFileSync("index.html", "utf8");
+const katex = require("./vendor/katex.min.js");
+const formulas = [...html.matchAll(/<div class="formula">([\s\S]*?)<\/div>/g)];
+assert(formulas.length > 0);
+for (const [, body] of formulas) {
+  const source = body.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+  katex.renderToString(source, { displayMode: true, throwOnError: true, strict: false });
+}
+assert.doesNotMatch(html, /<!--circuit/);
+const circuit = require("./circuits.cjs");
+const drawings = {"1.4":"kelvin", "1.7":"bead", "2.10":"buck48", "3.5":"hot", "4.5":"loop", "6.1":"servo"};
+for (const [id, name] of Object.entries(drawings)) {
+  const page = html.split('<template id="p-' + id + '">')[1].split("</template>")[0];
+  assert(page.includes(circuit(name)), "Missing drawing for " + id);
+}
 const context = vm.createContext({});
 for (const file of [
   "art",
@@ -204,6 +218,8 @@ for (const [, id] of html.matchAll(/href="#([^"~]+)(?:~(?:\d+|drive))?"/g))
 assert.doesNotMatch(html, /图解推演|物理本质|数学本质|<!--scene|[┌└┬┴─│]/);
 console.log({
   pages: ids.size,
+  formulas: formulas.length,
+  drawings: Object.keys(drawings).length,
   bench: names.size,
   labs: labs.length,
   stageCount,
