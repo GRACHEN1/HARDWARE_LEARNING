@@ -262,6 +262,9 @@ for (const [key, item] of Object.entries(db)) {
   if (/<!--scene |@flow |@lab |图解推演/.test(item.html))
     throw Error("未处理的插图 " + key);
 }
+const mark = encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b2033"/><path d="M9 6v20m14-19L10 18m4-3 9 10" stroke="#59e4ce" fill="none" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="7" r="3" fill="#ffb357"/></svg>',
+);
 let pages = "",
   meta = {};
 for (let [key, { title, parent, html }] of Object.entries(db)) {
@@ -276,7 +279,9 @@ for (let [key, { title, parent, html }] of Object.entries(db)) {
 }
 fs.writeFileSync(
   "index.html",
-  '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kinet · 机器人工程知识库</title><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css"><body><header></header><main></main><dialog></dialog>' +
+  '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kinet · 机器人工程知识库</title><link rel="icon" href="data:image/svg+xml,' +
+    mark +
+    '"><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css"><body><header></header><main></main><dialog></dialog>' +
     pages +
     "<script>const db=" +
     JSON.stringify(meta).replaceAll("<", "\\u003c") +
