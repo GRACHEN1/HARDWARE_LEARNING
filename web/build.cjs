@@ -18,16 +18,22 @@ const db = {},
   files = {},
   esc = (s) =>
     s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const boxes = Object.fromEntries(
-  read("web/图解.txt")
-    .split("\n")
-    .map((line) => {
-      const pos = line.indexOf(" "),
-        parts = line.slice(pos + 1).split("|"),
-        note = parts.pop();
-      return [line.slice(0, pos), [parts.join("|"), note]];
-    }),
+const lines = (file) =>
+  Object.fromEntries(
+    read(file)
+      .split("\n")
+      .map((line) => [line.split(" ")[0], line.slice(line.indexOf(" ") + 1)]),
+  );
+const leads = lines("web/导语.txt"),
+  notes = lines("web/算例.txt");
+const covered = new Set(
+  "buck_circuit boost_circuit buckboost_circuit flyback_circuit user_forward_circuit user_pushpull_circuit user_halfbridge_circuit fullbridge_circuit pfc_basic_circuit boost_pfc_circuit llc_schematic si_return_path".split(
+    " ",
+  ),
 );
+function scene(key) {
+  return '<section class="scene" data-scene="' + key + '"></section>';
+}
 const extras = Object.fromEntries(
   read("web/补图.md")
     .split(/^## /m)
@@ -35,16 +41,6 @@ const extras = Object.fromEntries(
     .map((s) => [s.split("\n")[0], s.slice(s.indexOf("\n"))]),
 );
 let count = 0;
-function flow(s) {
-  return (
-    '<div class="flow">' +
-    s
-      .split("|")
-      .map((t) => "<span>" + esc(t) + "</span>")
-      .join("") +
-    "</div>"
-  );
-}
 function add(id, title, parent, src = "") {
   if (id === "3")
     src +=
@@ -56,7 +52,7 @@ function add(id, title, parent, src = "") {
       (_, m) => '\n\n<div class="formula">' + esc(m.trim()) + "</div>\n\n",
     );
   src = src
-    .replace(/^@flow (.*)$/gm, (_, s) => flow(s))
+    .replace(/^<!--scene (\w+)-->$/gm, (_, key) => "\n" + scene(key) + "\n")
     .replace(/^@lab (\w+)/gm, '<div class="lab" data-lab="$1"></div>')
     .replace(
       /\]\(([^)\n]+\.md)\)/g,
@@ -68,16 +64,26 @@ function add(id, title, parent, src = "") {
     .replaceAll("</table>", "</table></div>")
     .replaceAll("<img ", '<img loading="lazy" ');
   html = html.replace(/\*\*([^*\n<>]+)\*\*/g, "<strong>$1</strong>");
-  if (boxes[id] && !id.startsWith("3.")) {
+  html = html.replace(
+    /<p>(<img [^>]*?src="images\/([\w-]+)\.\w+"[^>]*>)<\/p>/g,
+    (_, img, name) => {
+      const alt = img.match(/alt="([^"]*)"/)?.[1] || "参考图";
+      return (
+        (covered.has(name)
+          ? ""
+          : scene(name === "foc_motor" ? "motor" : name)) +
+        '<details class="reference"><summary>原始资料 · ' +
+        alt +
+        "</summary>" +
+        img +
+        "</details>"
+      );
+    },
+  );
+  if (leads[id]) html = '<p class="lead">' + esc(leads[id]) + "</p>" + html;
+  if (notes[id] && !id.startsWith("3.")) {
     count++;
-    let [steps, note] = boxes[id];
-    html =
-      html +
-      '<section class="example"><small>图解推演</small>' +
-      flow(steps) +
-      "<p>" +
-      note +
-      "</p></section>";
+    html += '<p class="case">' + esc(notes[id]) + "</p>";
   }
   if (db[id]) throw Error(id);
   db[id] = { title, parent, html };
@@ -109,7 +115,7 @@ for (const [file, id] of Object.entries(files)) {
   if (!chapters[id]) {
     add(
       id,
-      { guide: "原书导读", terms: "概念索引", style: "写作规范" }[id],
+      { guide: "阅读指南", terms: "概念索引", style: "写作规范" }[id],
       "refs",
       src,
     );
@@ -182,7 +188,13 @@ for (const id of ["timer-clock", "duty-cycle"]) {
       .replaceAll("</h3>", "</strong></p>");
   delete db[id];
 }
-if (count !== 89) throw Error(count);
+if (count !== Object.keys(notes).length) throw Error("算例与文章编号不匹配");
+for (const key of Object.keys(leads))
+  if (!db[key]) throw Error("导语找不到对应文章 " + key);
+for (const [key, item] of Object.entries(db)) {
+  if (/<!--scene |@flow |@lab |图解推演/.test(item.html))
+    throw Error("未处理的插图 " + key);
+}
 let pages = "",
   meta = {};
 for (let [key, { title, parent, html }] of Object.entries(db)) {
@@ -201,7 +213,7 @@ fs.writeFileSync(
     pages +
     "<script>const db=" +
     JSON.stringify(meta).replaceAll("<", "\\u003c") +
-    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/app.js"></script></body></html>',
+    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/waves.js"></script><script src="web/signals.js"></script><script src="web/motion.js"></script><script src="web/player.js"></script><script src="web/app.js"></script></body></html>',
 );
 const html = fs.readFileSync("index.html", "utf8");
 fs.writeFileSync(

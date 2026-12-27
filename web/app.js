@@ -197,6 +197,7 @@ function go(i) {
     });
 }
 function render() {
+  clearMotion();
   modal.close();
   let [k, n] = location.hash.slice(1).split("~");
   k = aliases[k] || k;
@@ -231,6 +232,7 @@ function render() {
       a.append(chart);
       modelPlot(chart, k);
     }
+    installMotion(a);
     a.querySelectorAll("img").forEach((im) => {
       im.onclick = () => {
         modal.innerHTML =

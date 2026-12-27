@@ -176,7 +176,6 @@ kbd {
 }
 .hero label,
 .list label,
-.example small,
 .lab small {
   color: var(--green);
   font:
@@ -504,41 +503,11 @@ article img {
   cursor: zoom-in;
 }
 article blockquote,
-.example,
 .lab {
   background: var(--wash);
   border-radius: 12px;
   margin: 20px 0;
   padding: 18px 22px;
-}
-.example p {
-  font-size: 15px;
-  margin: 12px 0 0;
-}
-.flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 26px;
-  margin: 19px 0;
-}
-.flow span {
-  flex: 1;
-  border: 1px solid var(--edge);
-  background: var(--card);
-  padding: 11px 4px;
-  text-align: center;
-  font-size: 14px;
-  border-radius: 8px;
-  position: relative;
-}
-.flow span + span:before {
-  content: "→";
-  position: absolute;
-  left: -22px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--green);
 }
 .table,
 pre,
@@ -807,8 +776,7 @@ dialog[open] {
     width: 44px;
     height: 44px;
   }
-  .lab,
-  .example {
+  .lab {
     padding: 15px 10px;
   }
   .lab label {
@@ -816,9 +784,7 @@ dialog[open] {
     gap: 5px;
     font-size: 13px;
   }
-  .flow span {
-    font-size: 12px;
-  }
+
   .picks a {
     padding: 16px;
   }
@@ -1215,4 +1181,193 @@ body:has(.home) {
 }
 footer .row strong {
   font-size: 15px;
+}
+
+.lead {
+  font-size: 1.06em;
+  line-height: 1.9;
+  color: var(--ink);
+  padding: 0 0 1em;
+  border-bottom: 1px solid var(--edge);
+}
+.case {
+  margin: 22px 0;
+  border-left: 3px solid var(--green);
+  padding-left: 1em;
+}
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 18px 22px;
+  border: 1px solid #244360;
+  background: radial-gradient(ellipse at 50% 40%, #143550, #0a1b2e 85%);
+  border-radius: 16px;
+  margin: 22px 0 14px;
+  color: #ebf5ff;
+  font-size: 15px;
+  box-shadow: 0 6px 20px #0d22320a;
+  line-height: 1.6;
+}
+.scenehead,
+.modes:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.scenehead strong {
+  color: #ebf5ff;
+  font-size: 16px;
+}
+.modes:not([hidden]) {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.scene button,
+.demo {
+  font-size: 14px;
+  color: #d6edff;
+  border: 1px solid #456782;
+  border-radius: 9px;
+  min-height: 39px;
+  padding: 6px 12px;
+  background: #12314c;
+  flex: none;
+  cursor: pointer;
+}
+.scene button:hover,
+.scene button:focus-visible {
+  border-color: #52e3cc;
+}
+.scene button[aria-pressed="true"] {
+  background: #63e2ce;
+  color: #091f36;
+  border-color: transparent;
+  font-weight: 600;
+}
+.scene .pauseMotion {
+  background: transparent;
+  border: 0;
+  color: #64e6d1;
+  padding: 4px;
+}
+.screen svg {
+  display: block;
+  width: 100%;
+  max-width: 590px;
+  margin: 10px auto;
+  overflow: visible;
+  font-family: "Segoe UI", "Microsoft Yahei", sans-serif;
+}
+.scene p {
+  grid-area: 4/1;
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: #d2e5f4;
+  line-height: 1.8;
+}
+.scene p[aria-hidden] {
+  visibility: hidden;
+  user-select: none;
+}
+.reference {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 14px 0 22px;
+}
+.reference summary {
+  cursor: pointer;
+}
+.mathhint {
+  display: block;
+  color: var(--muted);
+  text-align: right;
+  font-size: 12px;
+}
+.demo {
+  display: block;
+  color: var(--green);
+  border: 1px solid var(--edge);
+  background: var(--card);
+  margin: 13px auto 0;
+}
+@keyframes chartReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+.drawing {
+  animation: chartReveal 1.4s ease-out;
+}
+@keyframes circuitPart {
+  0%,
+  42%,
+  100% {
+    filter: none;
+  }
+  18% {
+    filter: drop-shadow(0 0 4px #099b84);
+    stroke: #099b84;
+  }
+}
+.circuitWalk svg :is(path, rect) {
+  animation: circuitPart 5s ease-in-out infinite;
+}
+.circuitWalk.freeze svg :is(path, rect) {
+  animation-play-state: paused;
+}
+@media (max-width: 620px) {
+  .scene {
+    padding: 12px 11px;
+    border-radius: 12px;
+  }
+  .scenehead strong {
+    font-size: 15px;
+  }
+  .screen {
+    margin: 0 -6px;
+  }
+  .scene button {
+    font-size: 13px;
+    padding: 5px 9px;
+  }
+  .scene p {
+    font-size: 14px;
+  }
+  .calculation {
+    padding: 12px;
+  }
+  .formula {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .table {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawing,
+  .circuitWalk svg :is(path, rect) {
+    animation: none;
+  }
+}
+
+.modes .auto[aria-pressed="true"] {
+  color: #63e2ce;
+  border-color: #408d91;
+  background: transparent;
+}
+@media (max-width: 620px) {
+  .screen svg text {
+    font-weight: 500;
+  }
+  .paper .headline {
+    align-items: flex-start;
+  }
+  .headline h1 {
+    overflow-wrap: anywhere;
+  }
 }
