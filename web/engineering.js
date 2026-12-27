@@ -29,10 +29,22 @@ function engineering(el, key) {
       ["刚度 N·m/rad", 1000, 10000, 4000, 100],
     ],
     planet: ["行星减速 · 固定内齿圈", ["太阳轮转角 °", 0, 1800, 270, 5]],
-    system: ["系统接口与反馈路径"],
+    system: [
+      "系统接口与反馈路径",
+      ["机械功率 W", -500, 500, 240, 5],
+      ["双向效率 %", 60, 100, 85],
+    ],
     bus: ["电阻预充与主回路"],
-    reverse: ["防反接拓扑 · 关断时的寄生路径"],
-    ovp: ["过压防护 · 输入与负载分区"],
+    reverse: [
+      "防反接拓扑 · 关断时的寄生路径",
+      ["端口电压 V", -24, 24, 12, 0.1],
+      ["二极管压降 V", 0.2, 1, 0.5, 0.05],
+    ],
+    ovp: [
+      "过压防护 · 输入与负载分区",
+      ["端口电压 V", 40, 70, 48, 0.1],
+      ["切断门限 V", 50, 65, 56, 0.1],
+    ],
     activecharge: ["降压式电感预充", ["电容电压 V", 1, 47, 24]],
     precharge: [
       "电阻预充 · 54.6 V / 2200 µF",
@@ -155,6 +167,7 @@ function engineering(el, key) {
             col,
             3,
           );
+      el.point = { fn, X, Y };
       if (ref)
         line(
           65,
@@ -259,9 +272,9 @@ function engineering(el, key) {
           rect(a - 14, 97, 28, 46, blue);
           circle(a, 120, 7, "white");
         }
-        arrow(85, 144, 85, 208);
-        arrow(B, 98, B, 37, green);
-        arrow(P, 35, P, 107);
+        arrow(85, 144, 85, 153 + (55 * ((z * y) / x)) / 1800);
+        arrow(B, 98, B, 88 - (56 * z * (1 + y / x)) / 2300, green);
+        arrow(P, 90 - (55 * z) / 500, P, 107);
         text(85, 82, "A");
         text(B, 166, "B");
         text(P, 25, z + " N");
@@ -349,7 +362,13 @@ function engineering(el, key) {
       case "activecharge": {
         if (key === "system") {
           for (let i = 0; i < 2; i++) {
-            arrow(163 + 170 * i, 58, 201 + 170 * i, 58);
+            if (x)
+              arrow(
+                (x > 0 ? 163 : 201) + 170 * i,
+                58,
+                (x > 0 ? 201 : 163) + 170 * i,
+                58,
+              );
             if (i === 0) arrow(163, 177, 201, 177, green);
           }
           ["电池与配电", "关节逆变器", "电机与负载"].forEach((t, i) =>
@@ -361,6 +380,21 @@ function engineering(el, key) {
           arrow(267, 154, 267, 81, green);
           arrow(437, 79, 437, 154, green);
           path("M437 197V222H267V197", green, 2, "5 4");
+          text(
+            127,
+            113,
+            "电池 " +
+              Number((x >= 0 ? (x * 100) / y : (x * y) / 100).toFixed(1)) +
+              " W",
+          );
+          text(
+            453,
+            113,
+            "损耗 " +
+              fmt(Math.abs((x >= 0 ? (x * 100) / y : (x * y) / 100) - x), 1) +
+              " W",
+            orange,
+          );
           msg =
             "橙色为功率通路，绿色为控制与测量。减速发电时，功率方向可反转。";
         } else if (key === "bus") {
@@ -389,6 +423,9 @@ function engineering(el, key) {
             text(157, b - 14, "输入");
             text(508, b - 14, "负载");
           }
+          text(383, 69, "负载 " + fmt(Math.max(0, x - y)) + " V", green);
+          text(236, 69, "VF " + fmt(y) + " V", orange);
+          if (x > y) line(156, 42, 515, 42, green, 5);
           arrow(260, 42, 308, 42, orange);
           line(310, 29, 310, 55, orange, 3);
           box(310, 119, "D　Q　S", blue);
@@ -402,10 +439,11 @@ function engineering(el, key) {
         } else if (key === "ovp") {
           path("M44 55H514V196H44M147 55V196M240 55V145H330V76", steel, 2);
           box(147, 129, "TVS", orange, 67);
-          box(330, 55, "串联开关", blue);
+          box(330, 55, x >= y ? "切断" : "接通", x >= y ? orange : green);
           box(330, 146, "OV 检测", green);
           box(514, 128, "负载", steel, 74);
-          text(65, 41, "输入");
+          text(65, 41, x + " V");
+          text(334, 105, "门限 " + y + " V");
           text(63, 218, "回流");
           arrow(330, 125, 330, 79, green);
           msg =
@@ -414,6 +452,8 @@ function engineering(el, key) {
           path(
             "M44 65H471V126M445 126H497M445 140H497M471 140V201H44M228 201V65",
           );
+          line(40, 224, 520, 224, steel, 6);
+          line(40, 224, 40 + 10 * x, 224, blue, 6);
           box(132, 65, "高侧 Q", blue, 90);
           box(332, 65, "电感 L", green, 100);
           box(228, 144, "续流 D", steel, 90);

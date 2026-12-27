@@ -40,6 +40,44 @@ const extras = Object.fromEntries(
     .filter(Boolean)
     .map((s) => [s.split("\n")[0], s.slice(s.indexOf("\n"))]),
 );
+// Shared illustrations have one canonical page. Keep source images and link to that lesson.
+const owners = {
+  shared: "1.1",
+  store: "1.2",
+  core: "1.3",
+  shunt: "1.4",
+  pi: "8.6",
+  opamp: "7.1",
+  feedback: "7.3",
+  drive: "7.6",
+  kelvin: "sensing",
+  leak: "7.9",
+  sample: "7.11",
+  resistor: "3.3",
+  motor: "foc",
+  inverter: "foc",
+  foc_svpwm: "9.2",
+  foc_block: "foc",
+  foc_deadtime: "9.3",
+  rotorLag: "9.3",
+  dead: "pwm",
+  buck: "2.2.1",
+  compare: "2.2.4",
+  four: "2.2.3",
+  linear: "2.4",
+  sync: "2.10",
+  miller: "5.4",
+  heat: "validation",
+  probe: "2.14",
+  avalanche: "5.10",
+  gate: "6.3",
+  injection: "6.4",
+  lcEnergy: "4.7",
+  servo: "4.1",
+  delay: "4.3",
+  phasor: "0.3",
+  spring: "0.6",
+};
 let count = 0;
 function add(id, title, parent, src = "") {
   if (id === "3")
@@ -188,6 +226,35 @@ for (const id of ["timer-clock", "duty-cycle"]) {
       .replaceAll("</h3>", "</strong></p>");
   delete db[id];
 }
+for (const [id, item] of Object.entries(db)) {
+  let slot = false;
+  const place = "<section data-model-place></section>";
+  item.html = item.html.replace(
+    /<section class="scene" data-scene="(\w+)"><\/section>/g,
+    (full, key) => {
+      const to = owners[key];
+      if (!to || to === id) return full;
+      const link =
+        '<a class="seeAlso" href="#' +
+        to +
+        '">查看原理演示 · ' +
+        esc(db[to].title) +
+        " ↗</a>";
+      if (slot || ["motors", "pwm", "foc", "network"].includes(id)) return link;
+      slot = true;
+      return link + place;
+    },
+  );
+  if (id === "1.8")
+    item.html = item.html.replace(scene("wire"), scene("wire") + place);
+  if (id === "2.10")
+    item.html = item.html.replace(/两式按 CCM[^<]+<\/p>/, (m) => m + place);
+  if (["gear", "isr", "2.2.2", "2.2.4"].includes(id))
+    item.html = item.html.replace(
+      /<section class="scene"[^>]+><\/section>/,
+      (m) => m + place,
+    );
+}
 if (count !== Object.keys(notes).length) throw Error("算例与文章编号不匹配");
 for (const key of Object.keys(leads))
   if (!db[key]) throw Error("导语找不到对应文章 " + key);
@@ -213,7 +280,7 @@ fs.writeFileSync(
     pages +
     "<script>const db=" +
     JSON.stringify(meta).replaceAll("<", "\\u003c") +
-    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/waves.js"></script><script src="web/matter.js"></script><script src="web/signals.js"></script><script src="web/motion.js"></script><script src="web/player.js"></script><script src="web/app.js"></script></body></html>',
+    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/physical.js"></script><script src="web/bench.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/waves.js"></script><script src="web/matter.js"></script><script src="web/signals.js"></script><script src="web/motion.js"></script><script src="web/experiments.js"></script><script src="web/stages.js"></script><script src="web/player.js"></script><script src="web/app.js"></script></body></html>',
 );
 const html = fs.readFileSync("index.html", "utf8");
 fs.writeFileSync(

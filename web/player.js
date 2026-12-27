@@ -23,7 +23,7 @@ function mountScene(el) {
     modes = [...el.querySelectorAll(".modes button")],
     control = el.querySelector(".pauseMotion"),
     caption = el.querySelector("p");
-  let seek;
+  let seek, copper, loss;
   if (
     live &&
     [
@@ -72,14 +72,48 @@ function mountScene(el) {
   }
   const canvas = document.createElement("div");
   svg.prepend(canvas);
+  let follow = live
+    ? null
+    : mountStages(key, el, labels, (j, t) => {
+        i = j;
+        time = t * period;
+        manual = true;
+        paused = true;
+        el.querySelector(".auto")?.setAttribute("aria-pressed", "false");
+        paint(true);
+        update();
+      });
+  if (key === "sync")
+    el.addEventListener("loss", (e) => {
+      loss = e.detail;
+      el.querySelector(".stage")?.setLoss(loss);
+      paint(true);
+    });
   function paint(full) {
+    follow?.(i, time / period);
     if (seek) seek.value = Math.round((time / period) * 1000);
-    const scene = motionScene(key, i, time / period);
+    const scene = motionScene(key, i, time / period, copper, loss);
     canvas.innerHTML = `<svg viewBox="0 0 480 266" role="img" aria-label="${title} · ${labels[i]}">${scene.art}</svg>`;
-    if (paused || !visible) canvas.firstChild.pauseAnimations();
+    if (paused || !visible) {
+      canvas.firstChild.pauseAnimations();
+      if (!live) canvas.firstChild.setCurrentTime(time + 0.01);
+    }
     if (full) {
-      caption.textContent = scene.note[i];
-      modes.forEach((m, n) => m.setAttribute("aria-pressed", n === i));
+      caption.textContent = copper
+        ? copper[0] +
+          " kHz · 直径 " +
+          copper[1] +
+          " mm。" +
+          (key === "wire"
+            ? "看同一时刻表层和轴心的电流大小与方向。"
+            : "从表面沿半径向内取样，虚线表示一个集肤深度。")
+        : scene.note[i];
+      modes.forEach((m, n) =>
+        m.setAttribute(
+          "aria-pressed",
+          copper ? [1, 100, 1000][n] === copper[0] : n === i,
+        ),
+      );
       control.textContent = paused ? "▷ 播放" : "Ⅱ 暂停";
     }
   }
@@ -97,6 +131,7 @@ function mountScene(el) {
       }
     }
     if (live) paint(false);
+    else follow?.(i, time / period);
   }
   function update() {
     cancelAnimationFrame(handle);
@@ -125,6 +160,11 @@ function mountScene(el) {
           );
       }),
   );
+  if (paired)
+    el.addEventListener("copper", (e) => {
+      copper = e.detail;
+      paint(true);
+    });
   if (paired)
     el.addEventListener("pair", (e) => {
       i = e.detail;
@@ -175,7 +215,9 @@ function animatePlot(el) {
   if (trace?.tagName === "polyline") trace.classList.add("drawing");
 }
 function playback(el) {
-  const slider = el.querySelector("input[type=range]"),
+  const slider =
+      el.querySelector(".phaseControl input") ||
+      el.querySelector("input[type=range]"),
     svg = el.querySelector("svg");
   if (!svg) return;
   const btn = document.createElement("button");
@@ -226,7 +268,7 @@ function playback(el) {
       }
     };
     el.addEventListener("pointerdown", (e) => {
-      if (e.target.tagName === "INPUT") end();
+      if (e.target.tagName === "INPUT" || e.target.closest(".trace")) end();
     });
     activeMotion.push(end);
     (el.querySelector(".calculation") || el).append(btn);
@@ -246,6 +288,7 @@ function playback(el) {
 }
 function installMotion(a) {
   function syncFreq(event) {
+    a.querySelector('[data-bench="1.8"]')?.onfrequencyChange(event.detail);
     a.querySelectorAll(
       '[data-scene="wire"],[data-scene="skin_effect"]',
     ).forEach((el) => {
@@ -258,6 +301,7 @@ function installMotion(a) {
   a.querySelectorAll("[data-scene]").forEach(mountScene);
   a.querySelectorAll('.lab:not([data-lab="switch"]),.calculation').forEach(
     (el) => {
+      enhanceLab(el);
       animatePlot(el);
       playback(el);
     },

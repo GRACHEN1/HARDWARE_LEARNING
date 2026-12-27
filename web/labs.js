@@ -68,26 +68,48 @@ function lab(el) {
         delta = buck ? ((x - 5) * d) / (0.5 * y) : 2 * d;
       const peak = avg + delta / 2,
         min = avg - delta / 2;
-      if (min < 0) {
+      const dcm = min < 0,
+        ton = dcm ? Math.sqrt(12 * x * y) / 12 : d,
+        off = dcm ? (12 * ton) / x : 1 - d;
+      const bottom = dcm ? 0 : min,
+        top = dcm ? 2 * ton : peak;
+      el.pulse = { ton, off, bottom, top };
+      if (dcm) {
         msg =
           "已进入断续区，CCM 估算不适用。若维持目标电压，理想 DCM 需要 D = " +
           pc(Math.sqrt(2 * 15e-6 * 400000 * x * y) / 12) +
           "。";
-        txt(35, 82, "电流谷值触零 · 调高负载观察连续模式");
-      } else {
-        let h = (55 * delta) / 2;
+      } else
+        msg =
+          "D = " +
+          pc(d) +
+          "　谷值 " +
+          f(min) +
+          " A　平均 " +
+          f(avg) +
+          " A　峰值 " +
+          f(peak) +
+          " A" +
+          (buck ? "" : "　耐压下限 " + (12 + x) + " V（未加余量）");
+      {
+        let h = 25 * (top - bottom);
         txt(5, 28, "PWM");
-        txt(5, 103, "iL / A");
+        txt(5, 103, "iL");
+        txt(62, 164, "谷值 " + f(bottom) + " A　峰值 " + f(top) + " A");
         line("65,108 515,108", "#99aaa7", "5 5");
         for (let i = 0; i < 2; i++) {
           let a = 65 + i * 225,
-            b = a + 225 * d;
+            b = a + 225 * ton;
           line(`${a},49 ${a},15 ${b},15 ${b},49 ${a + 225},49`, "#db9650");
-          line(`${a},${108 + h} ${b},${108 - h} ${a + 225},${108 + h}`);
+          line(
+            [
+              a + "," + (108 + h),
+              b + "," + (108 - h),
+              b + 225 * off + "," + (108 + h),
+              a + 225 + "," + (108 + h),
+            ].join(" "),
+          );
         }
-        msg =
-          `D = ${pc(d)}　谷值 ${f(min)} A　平均 ${f(avg)} A　峰值 ${f(peak)} A` +
-          (buck ? "" : "　耐压下限 " + (12 + x) + " V（未加余量）");
       }
     }
     if (key === "limit" || key === "pwm") {

@@ -188,7 +188,10 @@ function reader(k) {
   return `<div class="layout"><aside><a class="directory" href="#all">${icon("menu", 17)} 知识目录</a>${[...domains, "refs"].map(branch).join("")}</aside><div class="paper">${crumbs(k)}<div class="headline"><h1>${title(k)}</h1><button id="save" onclick="toggle()"></button></div><details id="mobile"><summary>本页目录</summary></details><article></article>${kids.length ? `<h2>本章内容</h2>${kids.map((x) => row(x, children(x).length ? children(x).length + " 个子主题" : /^\d/.test(x) ? "第 " + x + " 节" : "专题精读")).join("")}` : ""}${next ? `<footer>${prev ? row(prev, "上一篇") : ""}${row(next, "继续阅读　→")}</footer>` : prev ? row(prev, "上一篇") : ""}<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" class="top">↑ 返回顶部</a></div><aside class="toc"></aside></div>`;
 }
 function go(i) {
-  let h = $("article").querySelectorAll("h2,h3,h4")[i];
+  const lab = /^lab(\d+)$/.exec(i);
+  let h = lab
+    ? $("article").querySelectorAll(".bench,.lab")[Number(lab[1])]
+    : $("article").querySelectorAll("h2,h3,h4")[i];
   if (h)
     h.scrollIntoView({
       behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
@@ -227,12 +230,14 @@ function render() {
       }),
     );
     a.querySelectorAll(".lab").forEach(lab);
+    installMotion(a);
     if (models[k]) {
-      let chart = document.createElement("section");
-      a.append(chart);
+      let chart =
+        a.querySelector("[data-model-place]") ||
+        document.createElement("section");
+      if (!chart.isConnected) a.append(chart);
       modelPlot(chart, k);
     }
-    installMotion(a);
     a.querySelectorAll("img").forEach((im) => {
       im.onclick = () => {
         modal.innerHTML =
@@ -247,6 +252,21 @@ function render() {
           `<a href="#${k}~${i}" data-idx="${i}" class="${h.tagName}">${h.textContent}</a>`,
       )
       .join("");
+    const demos = [...a.querySelectorAll(".bench,.lab")]
+      .map(
+        (el, j) =>
+          '<a class="demoLink" href="#' +
+          k +
+          "~lab" +
+          j +
+          '">▶ ' +
+          el
+            .querySelector(".benchHeader strong,small")
+            .textContent.replace("交互图解 · ", "") +
+          "</a>",
+      )
+      .join("");
+    if (demos) toc = '<div class="demoLinks">' + demos + "</div>" + toc;
     if (toc) {
       $(".toc").innerHTML = "<b>本页目录</b>" + toc;
       $("#mobile").insertAdjacentHTML("beforeend", toc);
@@ -255,11 +275,11 @@ function render() {
     window.scrollTo(0, 0);
     if (n !== undefined) {
       a.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
-      go(+n);
+      go(n);
       Promise.allSettled(
         Array.from(a.querySelectorAll("img"), (i) => i.decode()),
       ).then(() => {
-        if (location.hash === "#" + k + "~" + n) go(+n);
+        if (location.hash === "#" + k + "~" + n) go(n);
       });
     }
   }
@@ -330,7 +350,7 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     $("#mobile").open = false;
     history.replaceState(null, "", link.hash);
-    go(+link.hash.split("~")[1]);
+    go(link.hash.split("~")[1]);
   } else if (link.hash === location.hash && link.origin === location.origin)
     window.scrollTo(0, 0);
 });

@@ -1,5 +1,5 @@
 // Illustrations use conventional current. The animation clock is deliberately slowed down.
-function motionScene(key, state, phase) {
+function motionScene(key, state, phase, copper, loss) {
   const a = "#ffb04c",
     b = "#52e3cc",
     m = "#94aec2",
@@ -107,7 +107,19 @@ function motionScene(key, state, phase) {
       state === 0 ? a : b,
       6,
     );
-    art += tx(238, 246, "主导电回路 · 省略输出旁路电容", m, 15);
+    art += tx(
+      238,
+      246,
+      loss
+        ? loss[0] +
+            " A · " +
+            (loss[0]
+              ? "主回路示意，忽略电感纹波"
+              : "零负载，正电流换流模型不再适用")
+        : "主导电回路 · 省略输出旁路电容",
+      m,
+      15,
+    );
   } else if (["buck", "boost", "inv", "pfc"].includes(key)) {
     const buck = key === "buck",
       boost = key === "boost" || key === "pfc";
@@ -613,6 +625,7 @@ function motionScene(key, state, phase) {
     art += tx(235, 249, "只画原边主导电区间 · 省略死区和副边");
   } else
     return signalScene(key, state, phase, {
+      copper,
       a,
       b,
       m,

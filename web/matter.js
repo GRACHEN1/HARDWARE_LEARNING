@@ -1,8 +1,9 @@
 // Round solid wire: J(r)/J(a) = J0((1-j)r/delta) / J0((1-j)a/delta).
 // The clock is phase, not real time. Each comparison normalizes to the surface amplitude.
 const wireMemo = new Map();
-function copperProfile(f) {
-  if (wireMemo.has(f)) return wireMemo.get(f);
+function copperProfile(f, radius = 0.5) {
+  const cacheKey = f + "/" + radius;
+  if (wireMemo.has(cacheKey)) return wireMemo.get(cacheKey);
   const depth = 1000 * Math.sqrt(1.72e-8 / (Math.PI * 4e-7 * Math.PI * f));
   function bessel(radius) {
     let x = 1,
@@ -18,14 +19,15 @@ function copperProfile(f) {
     }
     return [re, im];
   }
-  const [ar, ai] = bessel(0.5),
+  const [ar, ai] = bessel(radius),
     den = ar * ar + ai * ai;
   const data = Array.from({ length: 41 }, (_, i) => {
-    const [u, v] = bessel(i / 80);
+    const [u, v] = bessel((i * radius) / 40);
     return [(u * ar + v * ai) / den, (v * ar - u * ai) / den];
   });
   const result = { depth, data };
-  wireMemo.set(f, result);
+  wireMemo.set(cacheKey, result);
+  if (wireMemo.size > 64) wireMemo.delete(wireMemo.keys().next().value);
   return result;
 }
 function matterScene(key, state, t, h) {
@@ -129,6 +131,8 @@ function matterScene(key, state, t, h) {
       )
     );
   };
+  const [freq, diameter] = h.copper || [[1, 100, 1000][state], 1],
+    radius = diameter / 2;
   if (key === "skin_effect") {
     H(
       "同一截面 · 从外表面扫到轴心",
@@ -139,7 +143,7 @@ function matterScene(key, state, t, h) {
         "外层很薄，中心的电流密度幅值只占表面的约 0.4%。",
       ],
     );
-    const { data, depth } = copperProfile([1000, 100000, 1000000][state]);
+    const { data, depth } = copperProfile(freq * 1000, radius);
     const value = (u) => {
       const k = (1 - u) * 40,
         i = Math.min(39, Math.floor(k)),
@@ -158,17 +162,17 @@ function matterScene(key, state, t, h) {
     for (let j = 1; j < 4; j++)
       art += path("M65 " + (203 - j * 39.25) + "H447", m, 0.8, "3 5");
     art += wave(value, 65, 203, 382, 157, b);
-    if (depth < 0.5)
+    if (depth < radius)
       art +=
-        path("M" + (65 + depth * 764) + " 46V203", m, 1.5, "5 5") +
-        tx(65 + depth * 764, 39, "δ", m);
+        path("M" + (65 + (depth * 382) / radius) + " 46V203", m, 1.5, "5 5") +
+        tx(65 + (depth * 382) / radius, 39, "δ", m);
     art +=
       dot(65 + t * 382, 203 - value(t) * 157, 6, a) +
       tx(
         249,
         252,
         "深度 " +
-          (t * 0.5).toFixed(3) +
+          (t * radius).toFixed(3) +
           " mm　幅值 " +
           (value(t) * 100).toFixed(1) +
           "%",
@@ -185,11 +189,13 @@ function matterScene(key, state, t, h) {
         "只有靠近表面的窄环保持较高电流密度。看右侧纵切面，比较表层与轴线附近的箭头。",
       ],
     );
-    const { depth, data } = copperProfile([1e3, 1e5, 1e6][state]);
+    const { depth, data } = copperProfile(freq * 1000, radius);
     const J = (i) => data[i][0] * ac - data[i][1] * sin(TA),
       strength = (i) => Math.hypot(...data[i]);
     const color = (v) => (v > 0 ? a : b);
-    art = tx(118, 23, "横截面 · 直径 1 mm") + tx(350, 23, "沿轴剖开看电流");
+    art =
+      tx(118, 23, "横截面 · 直径 " + diameter + " mm") +
+      tx(350, 23, "沿轴剖开看电流");
     art += dot(118, 128, 90, "#071726") + box(249, 38, 207, 180, "#071726", 4);
     for (let i = 40; i >= 0; i--) {
       const v = J(i),
@@ -220,8 +226,8 @@ function matterScene(key, state, t, h) {
         (data[abs(i)][0] * sin(TA) + data[abs(i)][1] * cos(TA)) * 2,
       );
     }
-    if (depth < 0.5)
-      art += ring(118, 128, 90 * (1 - depth / 0.5), w, 1.2, "3 4");
+    if (depth < radius)
+      art += ring(118, 128, 90 * (1 - depth / radius), w, 1.2, "3 4");
     art +=
       box(62, 113, 112, 28, "#0c2136", 8) +
       tx(118, 133, "δ " + depth.toFixed(3) + " mm", w, 16);

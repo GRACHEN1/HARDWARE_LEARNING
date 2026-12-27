@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kinet · 机器人工程知识库</title><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css?v=a660efd458"><body><header></header><main></main><dialog></dialog><template id="p-0"><p class="lead">从关节加速和底盘转弯回到电路，首先要描述随时间变化的电流和电压。选择表示方法时，先判断想看启动过程、周期稳态，还是扰动如何衰减。</p><blockquote>
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kinet · 机器人工程知识库</title><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css?v=c09cb7eb1d"><body><header></header><main></main><dialog></dialog><template id="p-0"><p class="lead">从关节加速和底盘转弯回到电路，首先要描述随时间变化的电流和电压。选择表示方法时，先判断想看启动过程、周期稳态，还是扰动如何衰减。</p><blockquote>
 <p>本章不追求推导的严密，只关心这些工具在电路里对应的是什么：一个求导符号背后是电容的充放电电流，一个极点背后是电路自身的固有频率。建议先通读一遍，日后遇到具体电路再回来查对应的一节。</p>
 </blockquote>
 </template>
@@ -1878,7 +1878,7 @@ $$
 <template id="p-1.7"><p class="lead">认识单个器件后，把电阻、电感和电容接成网络。先判断信号频率改变时各元件如何分担电压，再看输出究竟取自哪一端。</p><p>++<strong>滤波的本质，是利用元件阻抗随频率变化的特性，对信号的不同频率成分进行分流或分压，使目标频段通过、其余频段被衰减。硬件设计中常见的滤波电路，按所用元件可分为 RC、LC、π 型、磁珠与共模滤波几类。</strong>++</p>
 <h3>1.7.1 阻抗分压与频率选择</h3>
 <p>先用充放电解释低通。若输入在一个时间常数以内就换向，电容电压来不及建立，高频分量在输出端就变小了。</p>
-<section class="scene" data-scene="store"></section>
+<a class="seeAlso" href="#1.2">查看原理演示 · 电容的种类与作用 ↗</a><section data-model-place></section>
 
 
 <p>电容的阻抗随频率升高而减小，电感的阻抗随频率升高而增大：</p>
@@ -2113,7 +2113,7 @@ $$
 <p class="case">原设计 1 kΩ 配 100 nF 约为 1.59 kHz。若前级另有 1 kΩ 输出电阻，实际截止频率就降至约 796 Hz。</p></template>
 <template id="p-1.8"><p class="lead">高频电流会重新分布，原本当作理想连接的铜线也会参与滤波和发热。先从电流密度随深度的变化理解交流电阻。</p><p>同一根铜线，换了开关频率，温升变了。铜的材料和长度都没变，为什么损耗会变？先看单根导线的横截面，再把回流线移近，最后观察两根线之间的电压变化。每一步只改变一个条件。</p>
 <h3>1.8.1 集肤效应：同一根铜线，内外层怎样换向</h3>
-<section class="scene" data-scene="wire"></section>
+<section class="scene" data-scene="wire"></section><section data-model-place></section>
 
 
 <p>把左侧圆截面看成迎面截开的一根实心铜线，右侧则沿着线轴剖开。面向你流出的电流在纵剖面中向右，反向时向左。<strong>亮度表示该处瞬时电流密度的绝对值，颜色表示方向。</strong> 先选 1 kHz 看整根线一起换向，再选 100 kHz，等外圈开始变色时暂停，比较中心和外圈。</p>
@@ -2177,7 +2177,7 @@ $$
 <p>继续对照 <a href="#2.11">磁件与绕组设计</a>、<a href="#8.5">串扰与回流</a> 和 <a href="https://media.digikey.com/pdf/data%20sheets/recom%20power%20inc%20pdfs/dc_dc_book_of_knowledge.pdf#page=247">RECOM 绕组高频损耗示例</a>。</p>
 <p class="case">同一材料的集肤深度与频率平方根成反比。多层绕组还要考虑相邻层磁场，单凭直流电阻难以预测温升。</p></template>
 <template id="p-1.9"><p class="lead">现在可以回到一条真实供电路径。把稳压器、线束、近端电容和负载当作整体，区分各自负责的时间尺度。</p><p>把电感和电容放回一条真实供电路径。负载突然需要电流时，观察最靠近负载的电容怎样接替远端电源。</p>
-<section class="scene" data-scene="pi"></section>
+<a class="seeAlso" href="#8.6">查看原理演示 · 电源完整性：把 PDN 当成一个阻抗 ↗</a><section data-model-place></section>
 
 
 <p>同一类元件，在不同电路里的&quot;角色&quot;不同——这正是&quot;关联阅读&quot;的地方：</p>
@@ -2318,7 +2318,7 @@ $$
 </ul>
 <p><strong>为什么可以这样假设</strong>：现代运放的实际参数已非常接近理想值；在低频（几 kHz）下，用理想模型分析的结果与实测吻合。</p>
 <h3>7.2.2 虚短与虚断</h3>
-<section class="scene" data-scene="feedback"></section>
+<a class="seeAlso" href="#7.3">查看原理演示 · 基本电路 ↗</a><section data-model-place></section>
 
 
 <p>由理想假设可以推出两条&quot;黄金法则&quot;：</p>
@@ -2539,7 +2539,7 @@ $$
 <p>图中蓝线是运放的开环增益，从直流的 100 dB 起以 −20 dB/dec 下降，到 1 MHz 降为 0 dB——这个频率就是增益带宽积。绿色虚线是反馈网络决定的 1/β，闭环增益 10 倍时它是一条 20 dB 的水平线。两条线的交点就是闭环带宽：100 kHz。</p>
 <p>这张图说明“增益换带宽”不是一句口号，而是几何关系：蓝线的斜率固定，1/β 抬得越高（闭环增益越大），交点就越往左移，带宽越窄。也解释了为什么跟随器（β = 1）能拿到全部 GBW，而高增益放大器的带宽所剩无几——同一条斜线，不同的水平线，交点位置自然不同。</p>
 <h3>7.4.5 压摆率 SR 与全功率带宽</h3>
-<section class="scene" data-scene="drive"></section>
+<a class="seeAlso" href="#7.6">查看原理演示 · 反馈与稳定性 ↗</a><section data-model-place></section>
 
 
 <p><strong>定义</strong>：输出电压的最大变化速率：</p>
@@ -2800,7 +2800,7 @@ $$
 <p class="case">50 Ω 等效输出电阻与 1 nF 负载形成约 3.18 MHz 极点。若接近交越频率，先检查阶跃振铃和厂商容性负载曲线。</p></template>
 <template id="p-7.7"><p class="lead">相同的外部反馈比例并不保证内部反馈机理相同。更换放大器架构时，需要重新检查反馈阻值和闭环带宽。</p><h3>7.7.1 电压反馈（VFA）</h3>
 <p>以高阻电压输入的差分级为例。改变输入电压差，再与下文低阻反相端的电流反馈结构比较。</p>
-<section class="scene" data-scene="opamp"></section>
+<a class="seeAlso" href="#7.1">查看原理演示 · 运放的工作原理 ↗</a><section data-model-place></section>
 
 
 <ul>
@@ -2864,7 +2864,7 @@ $$
 <p>用运放 + RC 网络实现低通、高通、带通、带阻（Sallen-Key、多重反馈等）。</p>
 <p>运放提供&quot;增益与缓冲&quot;，RC 提供&quot;频率选择性&quot;——两者结合，得到&quot;有源滤波器&quot;。</p>
 <h3>7.8.3 电流检测</h3>
-<section class="scene" data-scene="kelvin"></section>
+<a class="seeAlso" href="#sensing">查看原理演示 · 关节传感器与模拟前端 ↗</a><section data-model-place></section>
 
 
 <ul>
@@ -2927,7 +2927,7 @@ $$
 <template id="p-7.10"><p class="lead">如果替换参数更好的运放后读数反而变差，先用输入短接、改变源阻抗和延长采样窗口区分不同误差。</p><p>前面各节把参数逐个讲完了，但实际调试中最常见的情形是：<strong>同一张原理图、同样的外围，只换了一颗运放，采样读数就从稳定的 2 位变成跳动 4～5 位</strong>，软件因此误判报错。电路没动、代码没动，唯一变化的就是那颗运放。这时该从哪里入手？</p>
 <h3>7.10.1 先把&quot;浮动&quot;定性</h3>
 <p>先排查板面漏电。若高阻输入的偏移随湿度、清洁程度明显变化，器件的本底噪声可能并非主要因素。</p>
-<section class="scene" data-scene="leak"></section>
+<a class="seeAlso" href="#7.9">查看原理演示 · 选型与布局 ↗</a><section data-model-place></section>
 
 
 <p>盲目换参数往往会绕弯路，第一步是判断浮动的性质。用示波器观察输出（或 ADC 采样值），通常分为三类：</p>
@@ -3125,7 +3125,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 </template>
 <template id="p-9.1"><p class="lead">先看单相绕组怎样建立磁场，再将三相磁动势按空间角度相加。这样可以把电角度、极对数和机械转速联系起来。</p><h3>9.1.1 定子、转子与气隙里的磁场</h3>
 <p>永磁同步电机（PMSM）的结构可以拆成三层：外层是定子，内层是转子，中间隔着一层很薄的气隙。定子铁芯上开槽，槽里嵌着三相绕组，通以相位互差 120° 的电流，就在气隙里合成一个旋转磁场；转子贴上永磁体，N、S 交替排列，它自己带着一个固定的磁场。两个磁场互相吸引、互相追赶，转子就被拖着转起来。</p>
-<section class="scene" data-scene="motor"></section><details class="reference"><summary>原始资料 · PMSM 的截面结构：定子绕组、永磁转子与 dq 轴</summary><img loading="lazy" src="images/foc_motor.png" alt="PMSM 的截面结构：定子绕组、永磁转子与 dq 轴"></details>
+<a class="seeAlso" href="#foc">查看原理演示 · FOC 算法架构 ↗</a><section data-model-place></section><details class="reference"><summary>原始资料 · PMSM 的截面结构：定子绕组、永磁转子与 dq 轴</summary><img loading="lazy" src="images/foc_motor.png" alt="PMSM 的截面结构：定子绕组、永磁转子与 dq 轴"></details>
 <p>橙色箭头表示转子永磁磁链，沿 d 轴。青色箭头表示三相电流合成的定子磁动势。选择正转矩时它指向正 q 轴，沿正转方向领先 d 轴 90° 电角。切换为负转矩，观察三相电流如何反号。原始剖面图同时标出了磁极与定子槽的位置。</p>
 <p>极对数 p 是这台电机最重要的参数：机械转一圈，电角度转 p 圈。所以电角度与机械角度的关系是 θ<sub>e</sub> = p·θ<sub>m</sub>，反过来，电频率是机械频率的 p 倍。11 对极的电机，机械转 1 圈，电流已经走了 11 个周期。</p>
 <h3>9.1.2 绕组接法：星形与三角形</h3>
@@ -3167,7 +3167,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 
 <p>系数 2/3 是&quot;等幅值&quot;变换，保证变换前后电流幅值不变。变换之后，三相正弦变成了 α-β 平面上的一个旋转矢量，幅值不变，转速等于电频率。</p>
 <h3>9.2.2 Park 变换：跟着转子一起转</h3>
-<section class="scene" data-scene="motor"></section>
+<a class="seeAlso" href="#foc">查看原理演示 · FOC 算法架构 ↗</a><section data-model-place></section>
 
 
 <p>α-β 坐标系是静止的，电流矢量在里面转圈，仍然是交流量。Park 变换把坐标系跟着转子一起转，交流量就变成了直流量：</p>
@@ -3187,7 +3187,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 <p>跟踪误差主要取决于足够高的带宽、前馈解耦、以及对采样延迟的补偿。带宽决定了它能跟踪多快的电流变化；解耦让它不必等 d 轴和 q 轴的互相干扰慢慢衰减；延迟补偿则解决&quot;算出来的电压是上一拍的&quot;这个问题（9.3.3 节展开）。</p>
 <h3>9.2.4 SVPWM：三个桥臂怎么合成一个矢量</h3>
 <p>下面在同一采样瞬间固定三相电流，逐个比较开关组合。三位数字依次代表 A、B、C 桥臂，1 选上管 H，0 选下管 L。橙色流向星点 N，青色从星点流回。这里列出典型路径，实际调制只选用所需的组合，并在换相之间插入死区。</p>
-<section class="scene" data-scene="inverter"></section>
+<a class="seeAlso" href="#foc">查看原理演示 · FOC 算法架构 ↗</a>
 
 
 <p>忽略死区的理想两电平逆变器有八种状态。000 和 111 都使三个相端等电位，线电压为零。其余六种状态产生方向相隔 60° 的非零电压矢量，详见 <a href="https://onlinedocs.microchip.com/oxy/GUID-69278EBA-9F00-4CEE-8103-2998236856BD-en-US-2/GUID-DF374F8A-A55D-4337-B330-5F4A3CA3E87B.html">Microchip 的空间矢量调制说明</a>。</p>
@@ -3212,7 +3212,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 
 
 <p>这就是 DPCC 的全部：一次乘法、一次减法，没有积分，没有整定。它的响应比 PI 快一拍，理论上可以在一两个周期内把电流拉到给定值。</p>
-<section class="scene" data-scene="foc_block"></section><details class="reference"><summary>原始资料 · FOC 控制框图：PI 与 DPCC 共用同一条功率通道</summary><img loading="lazy" src="images/foc_block.png" alt="FOC 控制框图：PI 与 DPCC 共用同一条功率通道"></details>
+<a class="seeAlso" href="#foc">查看原理演示 · FOC 算法架构 ↗</a><details class="reference"><summary>原始资料 · FOC 控制框图：PI 与 DPCC 共用同一条功率通道</summary><img loading="lazy" src="images/foc_block.png" alt="FOC 控制框图：PI 与 DPCC 共用同一条功率通道"></details>
 <p>原始框图中上半部分是完整的 FOC 链路：速度环输出 i<sub>q</sub>*，电流环输出 v<sub>d</sub>、v<sub>q</sub>，反 Park 变成 α-β，SVPWM 变成占空比，逆变器驱动电机；下半部分是反馈链路：电流采样经 Clarke、Park 回到电流环，编码器提供 θ 与 ω。橙色虚线框标出了 DPCC 的位置——它替换的是电流环 PI 这一块，SVPWM 及其之后的部分完全不变。</p>
 <p>DPCC 的代价是对参数敏感。式 (9.10) 里的 L、R、e 只要有一个不准，算出来的电压就偏，电流就会稳态误差甚至振荡。所以实际系统里，L 要用在线辨识或离线测量校正，e 要用反电动势观测器估计；温度变化、磁饱和都会让 L 漂移，这也是 DPCC 在工程上常与 PI 混合使用的原因——用 DPCC 提高动态，用 PI 兜住稳态。</p>
 <p class="case">同步旋转的 5 A 电流矢量若与 q 轴偏离 10°，d 轴分量幅值约 0.87 A。先检查角度再增大 PI 增益。</p></template>
@@ -3279,7 +3279,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 <p>这就是&quot;抗噪声差的运放必须加大阈值&quot;的由来。阈值加大，死区补偿的滞环变宽，过零点附近有一段&quot;极性不确定区&quot;，补偿失效，电流波形出现平台；观测器也会因为电流噪声大而抖动。所以选运放不是&quot;能用就行&quot;：它的噪声直接决定了低速性能的下限。</p>
 <p>对策有三条：选低噪声、高带宽的运放；把 RC 滤波的截止频率压到开关频率的十分之一以下；采样时刻与开关同步，避开 dv/dt 最猛的瞬间。三条都做到，阈值才能开小，低速才平顺。</p>
 <h3>9.4.2 用换向时序确定死区下限</h3>
-<section class="scene" data-scene="dead"></section>
+<a class="seeAlso" href="#pwm">查看原理演示 · 电机驱动的 PWM 边界 ↗</a><section data-model-place></section>
 
 
 <p>栅漏电荷 Qgd 描述米勒平台阶段需要转移的电荷。平台电流近似恒定时，平台持续时间可估为 Qgd/Ig。输出电容的换流电荷 Qoss 则通过功率回路转移，受相电流、母线电压与两管非线性电容影响，两者不能相加后统一除以栅极电流。</p>
@@ -3291,7 +3291,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 <p>死区过长会增加续流压降和低速电压误差。选择栅阻时同时观察高低侧 VGS、开关节点和换流电流，覆盖温度、负载和两个电流方向。仅缩短米勒平台不能排除寄生误导通、反向恢复和采样窗口不足。参见 <a href="https://www.ti.com/lit/an/slua105/slua105.pdf">TI · 栅极驱动与米勒平台</a> 和<a href="#pwm">半桥控制时序</a>。</p>
 <p class="case">过零时噪声若大于实际电流，补偿符号会反复翻转。可比较带滞环与连续平滑补偿的低速转矩纹波。</p></template>
 <template id="p-9.5"><p class="lead">用一次从电流指令到反馈的闭环记录收尾。比较计算电压、实际占空比和测量电流，可以区分算法限幅与硬件失真。</p><p>回到实际转矩。选择正转矩、负转矩和纯 d 轴三种指令，检查相电流与合成磁场能否相互解释。</p>
-<section class="scene" data-scene="motor"></section>
+<a class="seeAlso" href="#foc">查看原理演示 · FOC 算法架构 ↗</a><section data-model-place></section>
 
 
 <p>FOC 将同步旋转的基波电流变换到 dq 坐标系，使稳态目标可由 PI 调节。逆变器再按可实现的电压矢量生成 PWM。死区、采样窗口、角度误差与机械扰动共同影响实际转矩。设计时需要同时核对传感器误差、驱动延迟、调制饱和和机械负载。</p>
@@ -3305,7 +3305,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 <template id="p-2.1"><p>先确定输入、输出、隔离和负载变化范围。电源调节的第一个问题是开关节点的脉冲如何变成所需的平均电压。</p>
 <h3>2.1.1 为什么短脉冲能产生平稳的直流电压</h3>
 <p>假定机器人主控需要 5 V、2 A，而输入是 12 V。如果由线性调整管承担 7 V 压差，忽略自身静态电流，管上就有 14 W 热耗散。另一种做法是让开关只在一部分时间接通，再用电感维持电流、电容缓冲多余或不足的电荷。观察下面的降压电路，重点看开关断开时，电流如何继续流向负载。</p>
-<section class="scene" data-scene="buck"></section>
+<a class="seeAlso" href="#2.2.1">查看原理演示 · Buck 降压电路 ↗</a><section data-model-place></section>
 
 
 <p>高侧接通时，电感左端约为 12 V，右端约为 5 V，电流按 7/L 上升。断开后续流二极管导通，电感左端接近零，电流按 −5/L 下降，方向仍保持向右。轻载空闲是电流降到零后才可能出现的第三种状态。以下先只考虑前两个状态，且每周期电流首尾相同。</p>
@@ -3319,7 +3319,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 <p>先标出电感电流参考方向和输出极性，再分别画出两个导电区间。用电感伏秒平衡求电压关系，用电容电荷平衡求平均电流，最后检查刚才假设的导通状态能否维持。若电流在周期结束前已经归零，就必须把空闲区间也算进去。下一节按这个顺序依次分析降压、升压和反相变换。</p>
 <p class="case">理想 Buck 把 12 V 斩为 25% 高电平，平均值为 3 V。若丢失每个高脉冲的十分之一，输出开环估值就降到 2.7 V。</p></template>
 <template id="p-2.2"><p>下面依次分析降压、升压和反相升降压。每次先确定两种开关状态下的电流路径，再列电感伏秒与电容电荷平衡，最后核对器件应力。三个电路采用同一分析框架，便于比较电感位置改变后的影响。</p>
-<section class="scene" data-scene="compare"></section>
+<a class="seeAlso" href="#2.2.4">查看原理演示 · 三种拓扑对比 ↗</a><section data-model-place></section>
 
 
 <p class="case">判断拓扑先找哪个端口一直串着电感。Buck 输出连续，Boost 输入连续，经典反相型两端都需处理脉动电流。</p></template>
@@ -3449,7 +3449,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 <p>延伸阅读 <a href="https://www.ti.com/lit/an/sbva102/sbva102.pdf">TI · 大占空比下的最短关断时间与降频</a> · <a href="#2.10">同步方案与器件选择</a></p>
 </template>
 <template id="p-2.2.2"><p>把电感移到输入端，关断时电源和电感便能串联向输出供电。与 Buck 对照，注意此时开关在低侧，输入电流在两个区间都经过电感。</p>
-<section class="scene" data-scene="boost"></section>
+<section class="scene" data-scene="boost"></section><section data-model-place></section>
 
 
 <details class="reference"><summary>原始资料 · Boost 调整器电路与主要波形</summary><img loading="lazy" src="images/boost_circuit.png" alt="Boost 调整器电路与主要波形"></details>
@@ -3533,7 +3533,7 @@ E_R(\infty)=\frac C2(V_s-V_0)^2 \qquad (3.3)</div>
 <p>延伸阅读 <a href="https://www.ti.com/lit/an/slva478c/slva478c.pdf">TI · 反相 Buck-Boost 的稳定性</a> · <a href="#2.2.4">三种拓扑对照</a></p>
 </template>
 <template id="p-2.2.4"><p class="lead">回看三个开关周期，重点比较两个端口在哪些区间连接到电感。这个差异决定输入旁路、输出电容和开关应力的核算方式。</p><p>把占空比都设为 40%，在同一条时间轴上比较变换级的两个端口。这里各自按峰值比例示意，关注电流会不会中断。</p>
-<section class="scene" data-scene="compare"></section>
+<section class="scene" data-scene="compare"></section><section data-model-place></section>
 
 
 <div class="table"><table>
@@ -4220,7 +4220,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 <p>展开原始资料可见，上图保留整流桥与滤波电容，下图以一次侧折算的交流负载代替它们。按图中 n=Np/Ns 的定义，若 n=2、直流负载为 10 Ω，则基波等效电阻约为 32.4 Ω。这个模型便于估算增益曲线，无法从中直接读出二极管尖峰电流。</p>
 <p class="case">220 µF 从 400 V 降到 320 V 可释放约 6.34 J。若后级恒取 300 W，理想保持约 21 ms，前提是低端仍可稳压。</p></template>
 <template id="p-2.9"><p>例如电池在 9～16 V 间变化，要求稳定输出正 12 V。先在图中找出两种升压状态和两种降压状态，再考虑是否还需要隔离。</p>
-<section class="scene" data-scene="four"></section>
+<a class="seeAlso" href="#2.2.3">查看原理演示 · Buck-Boost 升降压电路 ↗</a><section data-model-place></section>
 
 
 <p>现在可以把各拓扑的电流路径、隔离能力和输入范围转化为选择依据。先排除无法覆盖极限条件的方案，再比较损耗、体积和控制复杂度。</p>
@@ -4363,7 +4363,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 
 
 
-<p>两式按 CCM、线性三角纹波估算低侧器件的周期平均导通损耗，忽略死区。续流占 60%、负载 5 A、纹波较小时，0.7 V 二极管约为 2.1 W，7 mΩ 同步管约为 0.105 W。轻载时还要计入栅极驱动和控制器的固定消耗，反向电流也可能降低效率。</p>
+<p>两式按 CCM、线性三角纹波估算低侧器件的周期平均导通损耗，忽略死区。续流占 60%、负载 5 A、纹波较小时，0.5 V 二极管约为 1.5 W，10 mΩ 同步管约为 0.15 W。再给同步方案计入 0.1 W 的额外驱动损耗，净节省 1.25 W。向左拖动负载，观察固定开销何时抵消导通优势。实际轻载时，反向电流和工作模式变化也会影响效率。</p><section data-model-place></section>
 <p>同步整流需要互锁和死区控制。低侧源极的功率回流应紧邻输入旁路电容负端。模拟参考与功率回流的连接按芯片推荐和实际电流路径确定，避免门极电流流经反馈参考端。</p>
 <h3>2.10.3 并联 MOS 方案</h3>
 <p>重载 Buck 中，仅靠两颗 MOS 可能热效应不达标，此时采用<strong>多 MOS 并联</strong>：</p>
@@ -4652,7 +4652,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 </tbody></table></div>
 <p>面积积法是<strong>&quot;磁通容量&quot;与&quot;铜截面容量&quot;两种稀缺资源的乘积约束</strong>。磁芯的体积决定了能承受多少伏秒（通过 A<sub>e</sub>·B<sub>max</sub>·N），窗口的面积决定了能通过多少安匝（通过 A<sub>w</sub>·K<sub>u</sub>·J）。储能 ½LI² 要求磁芯体积足够大，因为能量密度上限由 B²/(2μ) 决定；而 B 受材料限制无法无限提高，只能靠增大体积来补偿。这也解释了开关电源高频化能减小磁件的根本原因：频率提高使每周期需要的伏秒减少，N 可以减小，窗口压力随之减轻，A<sub>p</sub> 需求下降。但频率提高同时加剧趋肤效应与铁损，两者的平衡点通常在 100～500 kHz 之间。</p>
 <h3>2.11.3 匝数与气隙</h3>
-<section class="scene" data-scene="core"></section>
+<a class="seeAlso" href="#1.3">查看原理演示 · 电感 ↗</a><section data-model-place></section>
 
 
 <p><strong>工作原理</strong>：磁芯选定之后，剩余的自由度只有匝数与气隙。匝数由饱和条件唯一确定——在峰值电流下把磁通压到 B<sub>max</sub> 以下所需的匝数，是一个下限；匝数取多了磁通更安全，但窗口与铜损变差。气隙则由电感量反推——磁芯本身的磁导率很高，不切气隙时同样匝数得到的电感量往往远大于设计值，必须用气隙把有效磁导率降下来。</p>
@@ -5221,7 +5221,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 <template id="p-2.12"><p>确定磁件与功率器件后，检查电压电流换流时的重叠损耗。降频能减少单位时间的开关次数，同时改变纹波和磁通摆幅。</p>
 <h3>2.12.1 从电压和电流交叠估算开关损耗</h3>
 <p>先观察栅极电流流向哪个电容，特别留意漏源电压变化时，为什么栅压几乎停在原处。</p>
-<section class="scene" data-scene="miller"></section>
+<a class="seeAlso" href="#5.4">查看原理演示 · Qgd（米勒电荷）与 Miller 效应 ↗</a><section data-model-place></section>
 
 
 <p>硬开关时，漏极电压尚未降至导通压降，电流就已开始建立。把实测 VDS 与 ID 对齐后相乘，积分得到一次转换的能量。若以 Buck 为例，忽略纹波、反向恢复和输出电容效应，将开通和关断的交叠功率分别近似为三角形，先求面积再乘开关频率，得到</p>
@@ -5316,7 +5316,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 </blockquote>
 <h3>2.13.1 效率的分解</h3>
 <p>输入与输出功率之差最终大部分变成热。保持芯片功耗相同，只改变铜层与热过孔，就能分开讨论损耗大小和散热能力。</p>
-<section class="scene" data-scene="heat"></section>
+<a class="seeAlso" href="#validation">查看原理演示 · 热设计、故障响应与整机验证 ↗</a><section data-model-place></section>
 
 
 <p>开关电源的效率可以按损耗来源分解：</p>
@@ -5446,7 +5446,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 </tbody></table></div>
 <h3>2.15.2 纹波大</h3>
 <p>先辨认负载突变引起的跌落。若异常只在负载切换时出现，应先排查供电回路，再单独测量稳态纹波。</p>
-<section class="scene" data-scene="pi"></section>
+<a class="seeAlso" href="#8.6">查看原理演示 · 电源完整性：把 PDN 当成一个阻抗 ↗</a><section data-model-place></section>
 
 
 <div class="table"><table>
@@ -6153,7 +6153,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 </ul>
 <h3>2.16.3 参数计算</h3>
 <p>以同步降压为例，先标出高侧、死区和低侧各自的通路，再为这三个区间分别核算电流和损耗。</p>
-<section class="scene" data-scene="sync"></section>
+<a class="seeAlso" href="#2.10">查看原理演示 · Buck 功率级与元件选型 ↗</a><section data-model-place></section>
 
 
 <ol>
@@ -6188,7 +6188,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 <p>设计流程的每一步，都是在回答&quot;能量如何传递、如何损耗、如何稳定&quot;这三个问题。拓扑回答&quot;如何传递&quot;，元件回答&quot;损耗多少&quot;，环路回答&quot;如何稳定&quot;。</p>
 <p class="case">最低输入满载常暴露占空比不足，最高输入轻载容易暴露最短导通限制。分别记录频率、峰值电流和纹波才便于复现。</p></template>
 <template id="p-2.17"><p>用一个开关周期回顾本章。试着先判断电感电压的符号，再预测波形的斜率和导通器件。</p>
-<section class="scene" data-scene="buck"></section>
+<a class="seeAlso" href="#2.2.1">查看原理演示 · Buck 降压电路 ↗</a><section data-model-place></section>
 
 
 <p>回顾一条完整的设计链，需求决定拓扑，电流路径决定应力，器件和布局决定可实现的效率，实测波形检验模型。</p>
@@ -6285,7 +6285,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 </ul>
 <h3>5.2.2 宽禁带材料的物理优势</h3>
 <p>从反偏结区理解耐压。反向电场足够强时会发生碰撞电离，临界电场越高，相同耐压下所需漂移区可做得越薄。动画仅以 PN 结为例。</p>
-<section class="scene" data-scene="avalanche"></section>
+<a class="seeAlso" href="#5.10">查看原理演示 · 雪崩参数（深入） ↗</a><section data-model-place></section>
 
 
 <p>硅（Si）的禁带宽度与临界击穿场强已经接近其理论极限，要继续提升耐压与频率，必须换材料。<strong>碳化硅（SiC）</strong> 与 <strong>氮化镓（GaN）</strong> 属于宽禁带半导体，其材料的临界击穿场强远高于硅。</p>
@@ -6891,7 +6891,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 <li>高压应用 Q<sub>gd</sub> 更大（平台随 V<sub>DS</sub> 增高而变长）</li>
 </ul>
 <p class="case">15 nC 用 0.5 A 抽走约需 30 ns。这个时间只描述平台，不能直接当作从逻辑输入到完全关断的延迟。</p></template>
-<template id="p-5.5"><p class="lead">米勒平台只占开关过程的一部分。平台前后还有栅源电压的建立和释放，必须把驱动路径的等效阻抗一同考虑。</p><section class="scene" data-scene="gate"></section>
+<template id="p-5.5"><p class="lead">米勒平台只占开关过程的一部分。平台前后还有栅源电压的建立和释放，必须把驱动路径的等效阻抗一同考虑。</p><a class="seeAlso" href="#6.3">查看原理演示 · 栅极电荷与漏源电压的变化 ↗</a><section data-model-place></section>
 
 
 <p>栅极回路的电流（驱动电流 I<sub>g</sub>）给 C<sub>iss</sub> 充电：</p>
@@ -6906,7 +6906,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 </ul>
 <p class="case">10 V 驱动、4 V 平台、总电阻 6 Ω 时平台电流约 1 A。芯片标称峰值电流再高也要受回路电阻限制。</p></template>
 <template id="p-5.6"><p class="lead">把开关时间换成损耗后，可以比较不同工况下的主导项。重载保持和高频轻载通常不会选出完全相同的最优器件。</p><p>以电阻体类比完全增强的沟道。在阻值近似固定时，电流增加一倍会使导通损耗变为四倍。再对照下表判断何时开关损耗更关键。</p>
-<section class="scene" data-scene="shunt"></section>
+<a class="seeAlso" href="#1.4">查看原理演示 · 电阻 ↗</a><section data-model-place></section>
 
 
 <div class="table"><table>
@@ -6964,7 +6964,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 </blockquote>
 <h3>5.7.1 P1：特性、封装、极限值</h3>
 <p>阅读极限电流之前，先找热量从芯片到环境的路径。相同的芯片功耗和不同的安装条件可能对应不同结温。</p>
-<section class="scene" data-scene="heat"></section>
+<a class="seeAlso" href="#validation">查看原理演示 · 热设计、故障响应与整机验证 ↗</a><section data-model-place></section>
 
 
 <section class="scene" data-scene="mos_datasheet_p1"></section><details class="reference"><summary>原始资料 · 规格书 P1：特性、封装、绝对最大额定值</summary><img loading="lazy" src="images/mos_datasheet_p1.png" alt="规格书 P1：特性、封装、绝对最大额定值"></details>
@@ -7227,7 +7227,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 <p>这个临界点叫 <strong>ZTC 点（零温度系数点）</strong>。所以 SOA 在&quot;低电流、高压&quot;区域会<strong>收缩</strong>，选型/校验时必须注意。</p>
 <h3>5.8.2 SOA 的温度降额</h3>
 <p>安全工作区随起始温度和持续时间变化。下面只比较板级散热路径，不能据此换算出具体器件的脉冲额定值。</p>
-<section class="scene" data-scene="heat"></section>
+<a class="seeAlso" href="#validation">查看原理演示 · 热设计、故障响应与整机验证 ↗</a><section data-model-place></section>
 
 
 <p>SOA 默认 <strong>T<sub>c</sub>=25℃、单脉冲</strong>。如果壳温更高，要按&quot;允许温升&quot;比例降额：</p>
@@ -7249,7 +7249,7 @@ L_m=\frac{V_{in}D}{f_s I_{pk}}\approx591\,\mu\mathrm H</div>
 <p>总损耗 = 导通 + 开关 + 驱动 + 电容 + 死区。下面逐项<strong>先从物理过程说起，再引出公式，最后参数说明</strong>。</p>
 <h3>5.9.2 导通损耗：沟道电阻上的焦耳热</h3>
 <p>先用阻值固定的分流器观察电流平方项。换成沟道时，还必须使用实际栅压与结温下的导通电阻。</p>
-<section class="scene" data-scene="shunt"></section>
+<a class="seeAlso" href="#1.4">查看原理演示 · 电阻 ↗</a><section data-model-place></section>
 
 
 <p>MOS 完全导通时，沟道像一个电阻 R<sub>DS(on)</sub>。电流流过它，按焦耳定律 P = I²R 发热。</p>
@@ -7428,7 +7428,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p><strong>核心</strong>：<strong>NMOS 性能好、便宜，是主力；PMOS 胜在&quot;高边驱动简单&quot;</strong>（源极接高电位，栅极拉低就导通）。</p>
 <p class="case">高侧 NMOS 源极升至 12 V 后，若要保持 8 V 栅源电压，栅极对地必须达到 20 V。判断开通应看两端之差。</p></template>
 <template id="p-5.12"><p class="lead">把相同器件放进同步整流、反接保护和线性预充，限制条件会分别转向换流、反向阻断与线性区耐量。</p><p>以串联调整管为例。若器件长期同时承受较大电流与压差，应先校核直流安全工作区。</p>
-<section class="scene" data-scene="linear"></section>
+<a class="seeAlso" href="#2.4">查看原理演示 · LDO 与低噪声供电 ↗</a><section data-model-place></section>
 
 
 <div class="table"><table>
@@ -7461,7 +7461,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 </tbody></table></div>
 <p class="case">给 1 mF 电容从零充到 24 V，理想恒压源经串联调整管约有 0.288 J 落在管上，低导通电阻不足以保证安全。</p></template>
 <template id="p-5.13"><p class="lead">最后用一份工况矩阵把器件候选逐个筛掉。凡是依赖典型参数才满足的工况，都应标出仍需验证的裕量。</p><p>用封装散热做最后一次检查。数据表给出的热阻对应特定测试板，不能直接代表实际装配。</p>
-<section class="scene" data-scene="heat"></section>
+<a class="seeAlso" href="#validation">查看原理演示 · 热设计、故障响应与整机验证 ↗</a><section data-model-place></section>
 
 
 <ol>
@@ -7474,7 +7474,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 </ol>
 <p class="case">若热阻 40 K/W、损耗 2 W，结温比环境高约 80 K。再按该温度更新导通电阻，检查热平衡是否收敛。</p></template>
 <template id="p-8.1"><p class="lead">为同一项指标指定激励、测量位置和仪器设置，才能把不同版本的结果放在一起比较。</p><p>同一测点换一根更短的回线，读到的尖峰可能就会变化。先区分板上真实信号与测量环路引入的误差。</p>
-<section class="scene" data-scene="probe"></section>
+<a class="seeAlso" href="#2.14">查看原理演示 · Buck 波形与纹波测试 ↗</a><section data-model-place></section>
 
 
 <p>设计流程通常写成&quot;设计 → 仿真 → 打样 → 测试 → 整改&quot;，好像测试只是最后一道关。实际做下来，测试在三个阶段都在起作用：确认指标有没有达到规格、暴露仿真没有覆盖的寄生效用、为认证提供依据。这三件事的性质不同，前两件靠自测，第三件必须送第三方实验室。</p>
@@ -7483,7 +7483,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p class="case">纹波测试若没规定带宽、测点和负载，同块板的结果也难以比较。记录原始波形并另存限带结果。</p></template>
 <template id="p-8.2"><p class="lead">先在稳定工作点建立效率、纹波与调整率基线。之后看到负载跃变，才能判断偏差来自固定损耗还是动态响应。</p><h3>8.2.1 效率</h3>
 <p>以线性稳压器为例。固定电流时，输入和输出的功率差可以直接从调整管的压差与温升追踪。</p>
-<section class="scene" data-scene="linear"></section>
+<a class="seeAlso" href="#2.4">查看原理演示 · LDO 与低噪声供电 ↗</a><section data-model-place></section>
 
 
 <p>效率是输出功率与输入功率之比：</p>
@@ -7515,7 +7515,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>两个指标背后是同一个量：环路的直流增益。负载从空载到满载，输出只掉 1%，意味着环路把扰动压到了 1/100，也就是直流增益约 40 dB。所以调整率差，先去看环路增益够不够，而不是去换电容。</p>
 <p class="case">同步读取 12 V、2 A 输入与 5 V、4.5 A 输出，效率为 93.75%。若两端功率误差各 1%，小幅优化可能被测量误差覆盖。</p></template>
 <template id="p-8.3"><p class="lead">将负载从一个稳态推到另一个稳态，检查过渡期间的电压、峰值电流和温升是否越过设计边界。</p><h3>8.3.1 负载瞬态</h3>
-<section class="scene" data-scene="pi"></section>
+<a class="seeAlso" href="#8.6">查看原理演示 · 电源完整性：把 PDN 当成一个阻抗 ↗</a><section data-model-place></section>
 
 
 <p>负载从 10% 跳到 90%，输出电压会先跌一个坑，再被环路拉回来。坑的深度由两件事决定：环路来不及响应之前，电流差全部由输出电容提供，于是 ΔV ≈ ΔI·t<sub>resp</sub>/C；环路开始响应之后，恢复的快慢由带宽决定。</p>
@@ -7658,7 +7658,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>完整的电源/地平面是一对天然的平板电容，虽然容量不大（nF 级），但它的 ESL 极小，在几百兆赫兹上仍然有效。平面的价值不在容量，而在于&quot;回流有路可走&quot;。</p>
 <p>过孔连接不同铜层，其电感与孔长和回流几何有关。若按 1 nH 估算，信号换层时如果旁边没有回流过孔，回流就得绕行，环路面积立刻变大。两个参考面均为地时，可在信号换层处布置就近回流过孔。若参考网络不同，应重新规划回流，不能用过孔短接不同网络。</p>
 <p class="case">允许 30 mV 波动、阶跃 3 A，目标为 10 mΩ。若某频段出现反谐振峰，增加同类电容未必能压低该峰。</p></template>
-<template id="p-8.7"><p class="lead">接收端判断的是信号相对本地参考的电压。把信号与参考电位一起测量，才能分清导线串扰和供电噪声。</p><section class="scene" data-scene="shared"></section>
+<template id="p-8.7"><p class="lead">接收端判断的是信号相对本地参考的电压。把信号与参考电位一起测量，才能分清导线串扰和供电噪声。</p><a class="seeAlso" href="#1.1">查看原理演示 · 电源符号辨析 ↗</a><section data-model-place></section>
 
 
 <p>当一组输出同时翻转，即使一根受扰线没有切换，本地地电位也可能在接收器的判决窗口内移动。下图固定电流变化率，单独改变公共回路的电感，观察参考电位如何变化。</p>
@@ -7669,7 +7669,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>所以 EMI 整改到后期，往往要回到 SI 与 PI：回流路径是否完整、平面是否被分割、去耦是否到位、过孔是否给了回流一条路。这三类问题的物理根源是同一个——高频电流的环路。</p>
 <p class="case">多路输出同时翻转使回流电流叠加。比较单路和多路翻转时的接收端眼图，可分辨串扰和供电噪声。</p></template>
 <template id="p-8.8"><p class="lead">确认干扰路径后，还要保证治具没有引入新的回路。先记录空载基线与连接损耗，再固定测点和布线。</p><p>以治具上的一段串联铜箔为例。改变取样点，检查仪器读数中包含了哪些额外压降。</p>
-<section class="scene" data-scene="kelvin"></section>
+<a class="seeAlso" href="#sensing">查看原理演示 · 关节传感器与模拟前端 ↗</a><section data-model-place></section>
 
 
 <p>流程分四段，每一段的目的不同。</p>
@@ -7721,7 +7721,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 </tbody></table></div>
 <p class="case">10 A 流经 20 mΩ 线缆损失 0.2 V。负载端读数和板端读数应分别保留，避免把线损归给稳压器。</p></template>
 <template id="p-8.9"><p class="lead">改变单个设计变量，再用同样的条件复测。抑制干扰的修改还可能影响开关损耗和温升，需要一并评估。</p><p>遇到开关边沿引发的误导通，可以先固定边沿速度、只改变下拉回路的阻抗，观察干扰是否减弱。</p>
-<section class="scene" data-scene="injection"></section>
+<a class="seeAlso" href="#6.4">查看原理演示 · Miller 振荡的电路本质 ↗</a><section data-model-place></section>
 
 
 <p>EMI 的优化围绕&quot;小环路、慢边沿、滤波、屏蔽&quot;四件事。环路面积决定辐射效率，边沿速度决定高频分量，滤波把残余干扰旁路掉，屏蔽切断最后的耦合路径。四者的代价依次上升，所以优先做前两件。</p>
@@ -7729,7 +7729,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>热与可靠性是同一件事的两面：结温每降 10 °C，电解电容寿命约翻倍，MOSFET 的失效率也显著下降。降额、散热、均温，本质都是把结温压下来。</p>
 <p class="case">若调大栅阻让干扰下降，仍要复测效率与温升。换流变慢可能把电磁问题转移到热设计上。</p></template>
 <template id="p-8.10"><p class="lead">将每个测试结论对应到一个明确的工况与证据，让下一轮整机验证能够复现问题并判断改动效果。</p><p>用一个容易复现的对照实验结束本章。保持电路、负载和探头带宽不变，仅改变测量回路面积，检验尖峰是否来自磁场拾取。</p>
-<section class="scene" data-scene="probe"></section>
+<a class="seeAlso" href="#2.14">查看原理演示 · Buck 波形与纹波测试 ↗</a><section data-model-place></section>
 
 
 <p>测试是设计的另一半。稳态指标回答&quot;输出干不干净&quot;，动态指标回答&quot;扰动来了扛不扛得住&quot;，EMI/EMC 回答&quot;会不会干扰别人、会不会被别人干扰&quot;，而 SI/PI 回答的是&quot;在高频下，这块板子还是不是你以为的那个电路&quot;。</p>
@@ -7783,7 +7783,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 </ul>
 <h3>6.1.2 换向原理：为什么需要&quot;三相 120°&quot;</h3>
 <p>先看正弦电流产生的连续旋转磁场，再与下方的分步换相比较。</p>
-<section class="scene" data-scene="motor"></section>
+<a class="seeAlso" href="#foc">查看原理演示 · FOC 算法架构 ↗</a><section data-model-place></section>
 
 
 <ul>
@@ -7796,7 +7796,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <template id="p-6.2"><p class="lead">为了让三相电流按预期变化，需要把驱动命令变成真实的栅源电压。先分清门极电流、功率电流与测量参考的回流路径。</p><p>在电机驱动板设计中，<strong>栅极驱动参数、半桥参数、Layout 功率回流</strong>这三部分，与整板的效率、温升、EMI、可靠性强相关。</p>
 <h3>6.2.1 栅极驱动参数</h3>
 <p>共用回流阻抗会抬高本地参考电位。将图中的采样参考换成栅极驱动器的参考端，同样的压降会直接改变有效栅源电压。</p>
-<section class="scene" data-scene="shared"></section>
+<a class="seeAlso" href="#1.1">查看原理演示 · 电源符号辨析 ↗</a><section data-model-place></section>
 
 
 <p>栅极驱动电流决定了 <strong>MOS 栅极电压的上升速度</strong>。不同预驱给定的驱动电流不同，本质是通过 R<sub>g</sub> 与驱动能力控制 V<sub>gs</sub> 的斜率，从而控制：</p>
@@ -8028,7 +8028,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>这就是&quot;<strong>GS 振铃</strong>&quot;——栅极电压受到一次激励，来回振荡。</p>
 <h3>6.5.2 V<sub>gs</sub> 为什么振铃</h3>
 <p>先把寄生电感和栅极电容简化成一个 LC 回路。比较有无阻尼时剩余的能量，再追踪一次换向如何激发它。</p>
-<section class="scene" data-scene="lcEnergy"></section>
+<a class="seeAlso" href="#4.7">查看原理演示 · 一阶系统与二阶系统 ↗</a><section data-model-place></section>
 
 
 <p>V<sub>gs</sub> 振铃是<strong>两个因素叠加</strong>的结果：</p>
@@ -8177,7 +8177,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p><strong>结论</strong>：R<sub>g</sub> 从 5Ω 减到 1Ω，开关更快，但<strong>阻尼比从 1.77 掉到 0.35</strong>，振铃变严重——这正是&quot;开关速度 vs 振铃&quot;的定量矛盾。</p>
 <p class="case">10 nH 与 1 nF 的理想共振约 50 MHz。改变栅阻若主要改变衰减而频率变化小，符合阻尼变化的特征。</p></template>
 <template id="p-6.6"><p class="lead">最后用一组同步记录核对从逻辑输入到相电流的全过程，判断器件、布局和定时器参数能否同时满足要求。</p><p>在最终核对时序前，分别沿两种电流方向找出死区内首先导电的器件。</p>
-<section class="scene" data-scene="dead"></section>
+<a class="seeAlso" href="#pwm">查看原理演示 · 电机驱动的 PWM 边界 ↗</a><section data-model-place></section>
 
 
 <ol>
@@ -8213,7 +8213,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>绕开的办法分两步。第一步是<strong>平均</strong>：在一个开关周期内对状态变量取平均，把&quot;通/断&quot;换成连续的占空比 d，时变系统变成时不变系统。第二步是<strong>小信号线性化</strong>：平均后的方程里仍有 d 与 v<sub>g</sub> 相乘这样的非线性项，在工作点附近做一阶泰勒展开，把非线性换成线性。两步之后，开关电源就变成了一个可以用 s 域分析的线性系统。</p>
 <p>这样做之所以合理，是因为关心的频段与开关频率分得很开。环路带宽取 10 kHz 时，它看到的是 10 个开关周期的平均效果；开关纹波在 100 kHz 及其谐波上，恰好落在环路增益已经被压得很低的频段。平均模型丢掉的是纹波，保留的正是环路要处理的那部分动态。</p>
 <h3>4.2.2 把一个开关周期平均掉</h3>
-<section class="scene" data-scene="buck"></section>
+<a class="seeAlso" href="#2.2.1">查看原理演示 · Buck 降压电路 ↗</a><section data-model-place></section>
 
 
 <p>先以 Buck 为例走一遍。开关管导通时，电感接在输入与输出之间，电容由电感电流与负载电流之差充放电；开关管关断时，电感经二极管续流，端电压反了过来。两种状态下分别有</p>
@@ -8482,7 +8482,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p class="case">10 kHz 处新增 5 µs 延迟会再损失 18°。原来 50° 的裕度只剩约 32°，即使幅频曲线几乎没变。</p></template>
 <template id="p-4.4"><p class="lead">知道裕度不足的位置后，可以选择零点和极点改变该频段的相位与增益。两者会同时变化，因此每次调整都要重新找交越点。</p><h3>4.4.1 环路缺的那一环，只能由补偿器补上</h3>
 <p>从关节定位的例子看调节器的作用。降低增益可以缓和振荡，也可能牺牲速度，因此需要在特定频段调整增益和相位。</p>
-<section class="scene" data-scene="servo"></section>
+<a class="seeAlso" href="#4.1">查看原理演示 · 为什么从"环路"角度看开关电源 ↗</a><section data-model-place></section>
 
 
 <p>4.3 节把稳定性压缩成一句话：穿越频率处要有足够的相位裕度。可是被控对象并不配合。Buck 的输出 LC 在谐振频率附近给出接近 −180° 的相位跌落，而且跌落集中在很窄的一段频率上；若把穿越点正放在这一段里，相位裕度所剩无几，负载一跳，输出就是长时间的振铃。</p>
@@ -8726,7 +8726,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>所以环路测量不是&quot;验证一下&quot;的收尾动作，而是设计的最后一道关。要测的是开环增益 T(s) 的幅频与相频——注意是开环，但电路必须闭环工作，否则工作点不对，测出来的东西没有意义。这个看似矛盾的要求，正是注入法要解决的问题。</p>
 <h3>4.5.2 电压注入：在反馈通路上开一道口子</h3>
 <p>两个测量通道若有额外时差，就会引入相位误差。图中两支箭头分别代表当前信号与经测量链延迟后的信号。</p>
-<section class="scene" data-scene="delay"></section>
+<a class="seeAlso" href="#4.3">查看原理演示 · 稳定性分析 ↗</a><section data-model-place></section>
 
 
 <p>做法是在反馈分压节点与误差放大器输入之间串一只小电阻 R<sub>inj</sub>，再用隔离变压器在这个电阻两端注入小幅交流扰动 v<sub>inj</sub>，同时测电阻两端的电压 v<sub>A</sub>、v<sub>B</sub>。测得的环路增益是</p>
@@ -8768,7 +8768,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>式 (4.58) 表示理想 Boost 的右半平面零点。反相 Buck-Boost 的相应角频率还需除以 D。这个零点很特殊：幅频上它以 +20 dB/dec 抬增益，相位上却贡献 −90°，两者方向相反。这意味着不能用补偿器的零点去抵消它——抵消了幅频，相位反而更差。常规电压环设计通常把交越频率选在最坏工况零点频率以下，并核对实际相位裕度。</p>
 <h3>4.6.2 穿越频率定在哪里</h3>
 <p>把延迟单独取出来，比较不同交越频率下留给补偿器的相位预算。</p>
-<section class="scene" data-scene="delay"></section>
+<a class="seeAlso" href="#4.3">查看原理演示 · 稳定性分析 ↗</a><section data-model-place></section>
 
 
 <p>f<sub>c</sub> 是环路带宽，直接决定负载跳变时的恢复速度：f<sub>c</sub> 越高，环路对扰动的响应越快，输出跌落越小。但三条约束同时压在它上面。</p>
@@ -8914,7 +8914,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>环路设计做到最后，落到的就是这几个数：一个 33 µH 的电感、一个 330 µF 的电容、一个 3.16 的 Q、两个放在 1 kHz 与 3 kHz 的零点。把它们摆对位置，Bode 图上那条曲线自然就平顺了。</p>
 <p class="case">第二极点在交越频率十倍处，仍贡献约 5.7° 滞后。若只在三倍处，滞后约 18.4°，一阶近似会过于乐观。</p></template>
 <template id="p-0.1"><p class="lead">计算出关节所需的电流之后，还要知道绕组在给定电压下多久能达到该电流。这就需要同时描述数值和变化过程。</p><p>以 ADC 采样为例，看看还没来得及充满就断开开关会发生什么。后面的 RC 方程将用来计算这段等待时间。</p>
-<section class="scene" data-scene="sample"></section>
+<a class="seeAlso" href="#7.11">查看原理演示 · 小结 ↗</a><section data-model-place></section>
 
 
 <p>电路里真正难处理的部分都不是静态的。电阻上的欧姆定律可以直接算出，但只要电路里有电容或电感，输出就不再由&quot;此刻的输入&quot;单独决定：电容记着充进去的电荷，电感记着正在流过的电流。这种&quot;输出取决于历史&quot;的行为写不进代数式，只能写成微分方程。</p>
@@ -8958,7 +8958,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>这个写法解决了一个具体麻烦：三角函数求导要换名（sin 变 cos）还要加负号，而指数求导只是乘一个常数。阶跃、指数、正弦这几类信号在指数形式下用同一套规则处理，这也是后面能把它们统一到 s 域的原因。</p>
 <h3>0.2.4 相量：只留下幅值和相位</h3>
 <p>先跟着箭头旋转一周。只要保留矢量的长度和初始方向，就能用同一把旋转的坐标尺恢复瞬时投影。</p>
-<section class="scene" data-scene="phasor"></section>
+<a class="seeAlso" href="#0.3">查看原理演示 · 三角函数与正弦稳态 ↗</a><section data-model-place></section>
 
 
 <p>正弦稳态下，电路里所有电压电流频率相同，彼此只差幅值和初相。既然频率人人一样，就不必每次写出 ωt：v(t) = V<sub>m</sub>·cos(ωt + φ) 简记为相量 V = V<sub>m</sub>∠φ。对 e<sup>jωt</sup> 求导：</p>
@@ -9153,7 +9153,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 
 <p>推导只用一步：|1 + jωRC| = √2 要求 ωRC = 1，于是 ω<sub>c</sub> = 1/(RC) = 10 krad/s，换成赫兹除以 2π，得 1.59 kHz。式中的 2π 是角频率与频率之间的固定换算，与电路参数无关。两个常见错误都出在这里：写成 1/(RC) 是漏了 2π，写成 1/(2π√(RC)) 则是量纲不成立（0.5.5 会专门说这件事）。</p>
 <h3>0.5.3 阶跃响应：63% 与五个 τ</h3>
-<section class="scene" data-scene="store"></section>
+<a class="seeAlso" href="#1.2">查看原理演示 · 电容的种类与作用 ↗</a><section data-model-place></section>
 
 
 <p>给一个从 0 跳到 V 的阶跃，把 (0.21) 代回 (0.18)：</p>
@@ -9429,7 +9429,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>指数那一对最值得记住，因为一阶系统的极点 s = −a 与时间常数 τ = 1/a 是同一个数的两种写法。看到 1/(s+1000)，就该立刻反应过来这是一个 τ = 1 ms 的一阶环节；看到 τ = 1 ms，也该知道极点落在 s = −1000。后面判断稳定性、画 Bode 图，用的都是这个对应。</p>
 <h3>0.7.4 传递函数是电路自己的属性</h3>
 <p>极点位置会改变真实物体的运动。比较小车往复摆动和直接回到平衡点的差异，再看传递函数的分母。</p>
-<section class="scene" data-scene="spring"></section>
+<a class="seeAlso" href="#0.6">查看原理演示 · 二阶系统 ↗</a><section data-model-place></section>
 
 
 <p>零初始条件下，输出与输入的拉普拉斯变换之比定义为传递函数：</p>
@@ -9561,7 +9561,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>零点之所以出现，是因为系统里存在两条并联路径：一条经过储能元件（慢），一条不经过（快）。两条路径相减，分子上就长出 (1 − s/ω<sub>z</sub>)。Buck-Boost 的“先降后升”正是这两条路径在时域上的叠加（见<a href="#2">第二章 2.2.3</a>）。</p>
 <h3>0.9.4 Buck 的输出滤波器长什么样</h3>
 <p>先看 LC 网络的自然振荡。扫频接近该交换频率时，阻尼会决定输出是否出现明显的谐振峰。</p>
-<section class="scene" data-scene="lcEnergy"></section>
+<a class="seeAlso" href="#4.7">查看原理演示 · 一阶系统与二阶系统 ↗</a><section data-model-place></section>
 
 
 <p>Buck 的占空比到输出电压传递函数 G<sub>vd</sub>(s) 的骨架是 LC 双极点加一个 ESR 零点。代入实际数值：L = 10 µH、C = 100 µF、ESR = 10 mΩ，双极点落在 f<sub>0</sub> = 1/(2π√(L·C)) ≈ 5 kHz，ESR 零点在 1/(2π·ESR·C) ≈ 159 kHz。</p>
@@ -9578,7 +9578,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>到这里，频域的工具已经齐了：极点与零点给出斜率，Q 与 ζ 给出峰的形状，Bode 图把它们画在一起。剩下的问题是怎么把这些工具落到具体电路的参数上。</p>
 <p class="case">在截止频率，电压幅值还剩七成，同一电阻上的功率却已减半。把幅值和功率分开就能解释 −3 dB。</p></template>
 <template id="p-0.10"><p class="lead">读完频率响应，还要能从拐点反推元件。把公式中的时间常数、极点和阻尼与元件值逐一对应，才能据此修改电路。</p><p>从采样电容开始，把时间常数和真实的采集窗口对应起来。</p>
-<section class="scene" data-scene="sample"></section>
+<a class="seeAlso" href="#7.11">查看原理演示 · 小结 ↗</a><section data-model-place></section>
 
 
 <p>回过头看，本章每一个数学对象都能在电路里找到落点，而且落点往往不止一个。</p>
@@ -9588,7 +9588,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 <p>拉普拉斯与傅里叶是两套观察方式。前者在复平面上看，得到传递函数、极点与稳定性；后者在虚轴上看，得到频谱、谐波与 EMI。极点决定响应速度与稳定裕度，零点决定相位是超前还是滞后，ζ 与 Q 决定超调与谐振峰，τ 决定建立时间——这些量在后续章节里会以不同的名字反复出现，来源都是本章这几个式子。</p>
 <p class="case">把抗混叠电容扩大十倍会把极点压低十倍，也会将建立时间拉长十倍。先比较采样间隔再决定滤波量。</p></template>
 <template id="p-0.11"><p class="lead">以一次实测阶跃为例，把初始斜率、振铃周期和最终偏差分别对应到前面的工具，避免仅凭波形外观猜原因。</p><p>试着用同一个 LC 回路回答三个问题。电流何时最大，能量存在哪里，阻尼为什么会改变峰值？</p>
-<section class="scene" data-scene="lcEnergy"></section>
+<a class="seeAlso" href="#4.7">查看原理演示 · 一阶系统与二阶系统 ↗</a><section data-model-place></section>
 
 
 <p>这一章的工具各自回答一个问题。复数与相量把正弦变成复平面上的旋转矢量，使交流电路可以像直流电路一样计算；微积分回答&quot;变化多快&quot;；一阶系统回答&quot;惯性多大&quot;；二阶系统回答&quot;会不会振&quot;；拉普拉斯回答&quot;这个系统本身是什么&quot;；傅里叶回答&quot;信号里含哪些频率&quot;；Bode 图把这些答案画在同一张图上，相位裕度与穿越频率都从它读出。它们不是彼此独立的知识，而是一条链上的几段：时域方程、s 域代数、由极点判断稳定性、在虚轴上读频谱、回到 Bode 图设计补偿。</p>
@@ -9608,7 +9608,7 @@ t_{av}\simeq\frac{LI_0}{V_{av}-V_{DD}}</div>
 
 
 <p>以下波形以正向电流为例，比较指令与实际的高电平宽度。</p>
-<section class="scene" data-scene="foc_deadtime"></section><details class="reference"><summary>原始资料 · 正电流下的死区误差</summary><img loading="lazy" src="images/foc_deadtime.png" alt="正电流下的死区误差"></details>
+<a class="seeAlso" href="#9.3">查看原理演示 · 硬件误差与补偿 ↗</a><details class="reference"><summary>原始资料 · 正电流下的死区误差</summary><img loading="lazy" src="images/foc_deadtime.png" alt="正电流下的死区误差"></details>
 <p>原始时序图中两条门极信号同时为低时，电流使中点钳位到相应电源轨。正向流出时，实际高电平面积减少。20 kHz、1 µs、24 V 时单桥臂平均电压误差幅值约 0.48 V。电流换向后误差也换向，过零附近应给补偿设置平滑区，避免噪声使符号跳变。</p>
 <h3>再给最窄脉冲留出采样时间</h3>
 <p>以下专指一个周期内上下管各有一个连续指令脉冲、仅延迟各自开通沿的互补 PWM。D 是插入死区前的上管指令。低侧指令长度 (1−D)Ts，死区之后还要等低管可靠接通、振铃与放大器稳定，再完成 ADC 采样保持。转换可在窗口外结束时无需扣掉完整转换时间。</p>
@@ -9636,7 +9636,7 @@ compare = clamp(round(request * period_steps), min_compare, max_compare)
 <p>用中心对齐的数值，分别输入 0%、50%、100%，预期为 33、1250、2422。再把两个最短时间的和调到超过周期，预期得到不可行状态。在实现中需防止无符号减法下溢，先检查各最短时间是否大于完整周期。停机和故障关断走独立路径，不能让 0% 的关断命令被普通调制限幅抬高到 1.32%。</p>
 </template>
 <template id="p-motors"><p class="lead">传动比把输出端需求映射成了电机轴上的转矩和速度。接下来要根据工作区间、反馈方式和散热条件选择产生转矩的方式。</p><h3>先看磁场从哪里来</h3>
-<section class="scene" data-scene="motor"></section><details class="reference"><summary>原始资料 · 定子与转子的空间关系</summary><img loading="lazy" src="images/foc_motor.png" alt="定子与转子的空间关系"></details>
+<a class="seeAlso" href="#foc">查看原理演示 · FOC 算法架构 ↗</a><details class="reference"><summary>原始资料 · 定子与转子的空间关系</summary><img loading="lazy" src="images/foc_motor.png" alt="定子与转子的空间关系"></details>
 <p>看这张永磁电机截面图时，先找到固定绕组，再看随轴转动的磁极。定子电流创造的磁场想把转子拉到对齐位置。若磁场停住，转子到达平衡点后就没有持续转矩了。各种电机的区别，首先在于谁来推动磁场继续转、转子靠什么产生磁场。</p>
 <p>有刷直流电机靠换向器随转角翻转绕组电流。永磁励磁下，端电压约为 Ri+L·di/dt+Ke·ω，转矩约为 Kt·i。起动时反电势接近零，堵转电流主要受电阻限制。若 12 V 电机绕组电阻 0.6 Ω，忽略电刷压降，堵转稳态估算可达 20 A，不能用额定运行电流直接挑 H 桥。</p>
 <h3>永磁同步、无刷直流和感应电机</h3>
@@ -9720,7 +9720,7 @@ compare = clamp(round(request * period_steps), min_compare, max_compare)
 <section class="scene" data-scene="inverter"></section>
 
 
-<section class="scene" data-scene="foc_svpwm"></section><details class="reference"><summary>原始资料 · 空间矢量与扇区</summary><img loading="lazy" src="images/foc_svpwm.png" alt="空间矢量与扇区"></details>
+<a class="seeAlso" href="#9.2">查看原理演示 · FOC：把三相电流变成两个直流量 ↗</a><details class="reference"><summary>原始资料 · 空间矢量与扇区</summary><img loading="lazy" src="images/foc_svpwm.png" alt="空间矢量与扇区"></details>
 <p>六个非零矢量围成六边形，其内切圆半径为 Vdc/√3，表示在线性区所有方向都可以实现的相电压峰值。若三相统一可用区间为 [a,b]，保守圆半径再乘 (b−a)。24 V、[0.03,0.97] 时约 13.03 V。请求 (12,9) V 的模长为 15 V，按同一比例缩至约 (10.42,7.82) V 保持方向。</p>
 <p>积分状态可按 x←x+Ts[Ki·e+Kaw·(v实际−v请求)] 回算，Kaw 单位为每秒。差值要在同一个坐标系内计算，包括前馈与最终调制限制。速度环也应知道电流已限幅，避免解除负载后长时间加速。</p>
 <p>逆 Park 把电压转回静止系。令 ua=vα，ub,c=−vα/2±√3vβ/2，共模偏置 u0=−(max(u)+min(u))/2。占空比 dk=0.5+(uk+u0)/Vdc。若三相指令为 (6,−3,−3) V、母线 24 V，偏置为 −1.5 V，占空比为 (68.75%,31.25%,31.25%)，AB 线电压仍为 9 V。</p>
@@ -9749,7 +9749,7 @@ compare = clamp(round(request * period_steps), min_compare, max_compare)
 </template>
 <template id="p-isr"><p class="lead">采样窗口确定后，下一项限制是计算截止时间。只有赶在寄存器同步装载之前完成计算，当前采样才会作用到预期的开关周期。</p><h3>怎样确定计算截止时间</h3>
 <p>假设周期 50 µs，采样转换在第 3 µs 结束，比较值在第 25 µs 统一装载。真正的预算只有 22 µs。若等待中断 2 µs、计算 13 µs，则剩余 7 µs。即使平均耗时 10 µs，一次高优先级抢占 9 µs 也可能让新值迟一拍。用硬件计数器记录触发、入口和出口，在通信繁忙时比较最大值与截止时间。</p>
-<section class="scene" data-scene="isr"></section>
+<section class="scene" data-scene="isr"></section><section data-model-place></section>
 
 
 <h3>任务之间怎样共享数据</h3>
@@ -9761,7 +9761,7 @@ compare = clamp(round(request * period_steps), min_compare, max_compare)
 <p>设 i=ωm/ωL。把负载动能 JL·ωL²/2 改用电机转速表示，就有反射惯量 Jref=JL/i²。扭矩只按速比放大一次，惯量按平方缩小，因为角加速度也随速比变化。效率影响功率损失，几何动能折算与损耗要分开。</p>
 <h3>计算一次加速</h3>
 <p>负载惯量 0.02 kg·m²、速比 10，折算为 0.0002 kg·m²。加上电机与输入侧齿轮合计 0.0001 kg·m²，0.2 s 内从静止升到 3000 r/min，平均角加速度 1571 rad/s²。忽略加速附加损耗，惯性转矩约 0.471 N·m。若另有恒定阻力折算 0.235 N·m，合计约 0.706 N·m，已是匀速需求的三倍。</p>
-<section class="scene" data-scene="gear"></section>
+<section class="scene" data-scene="gear"></section><section data-model-place></section>
 
 
 <h3>减速比增大总是更好吗</h3>
@@ -9834,16 +9834,13 @@ compare = clamp(round(request * period_steps), min_compare, max_compare)
 </template>
 <template id="p-energy"><p class="lead">板内电源级通过验证后，把电池、线束和所有关节接到同一母线。一个关节的制动功率可能就是另一个关节的输入，也可能把母线抬到过压阈值。</p><p>让两台关节同时急停，母线电压上升，随后主控重启。示波器触发在重启时可能只看见低压。把记录向前拉几十毫秒，才会看见电机回馈、过压保护切断、低压电源失去输入这一整段过程。配电架构需要同时考虑能量流入和流出。</p>
 <h3>从母线预充到支路配电</h3>
-<section class="scene" data-scene="resistor"></section>
-
-
+<p><a href="#3.3">先看预充支路与主触点的接管顺序</a></p>
 <p>图中的负载可以代表一个逆变器，也可以代表多个关节共享的配电支路。位置传感器与计算平台通过辅助电源取电。先定义最低工作电压、最高充电电压、每段导线和连接器的电阻，再逐支路标出峰值电流与持续时间。逻辑电源是否需要在主驱动撤电后继续记录故障，要由停机策略决定。若存在第二路供电，检查它会不会经通信口或保护二极管给已下电的板反向供电。</p>
 <p>以三个关节的同时机械输出 240、180、90 W 为例，合并机电效率假设 80%，低压负载 60 W、转换效率 90%，电池侧需求约为 704 W。按 40 V 端口电压估算 17.6 A。若 40 V 指开路电压而线束与电池等效串联 0.12 Ω，应解 P=I(Voc−IR)。低电流工作解约 18.65 A，端口只剩 37.76 V，串联发热约 41.7 W。恒功率负载电压下降时会增大电流，不能用一次标称电流算完所有压降。</p>
 <p>电池容量要按任务积分。若任务平均输入 180 W、运行 1.5 h、允许使用标称能量的 80%，至少需要 337.5 Wh，再用低温、老化和放电倍率数据校核。峰值放电、允许充电电流和支路短路分断能力是另外三项约束。优先核实保护元件的直流分断能力、预期短路电流与线束耐受，不能只按持续电流选保险丝。</p>
 <h3>上电瞬间为何要区分峰值、能量与重试</h3>
 <p>假设母线有 2200 µF，初始无电压，最高输入 54.6 V。若通过 47 Ω 等效预充路径且负载暂时关闭，初始电流约 1.16 A，峰值功率约 63.4 W，时间常数 103 ms，到 95% 约 310 ms。电阻单次理想耗能 CV²/2≈3.28 J。热设计要查脉冲能量曲线和重复间隔，单凭平均功率无法判断是否能承受最初几毫秒。</p>
-<div class="lab" data-lab="precharge"></div>
-
+<p><a href="#3.3">在电阻预充实验中调整电阻和负载，检查能否达到 95%</a></p>
 <p>预充过程中同时观察电池端与母线端。若辅助负载提前取 0.1 A，47 Ω 上持续损失 4.7 V，母线最终只能接近 49.9 V，95% 判据永远不满足。若母线在预充命令前已跟随电池电压，要区分剩余电荷、旁路反灌和主触点异常。超时后连续重试会把单次焦耳数累加为热故障，策略必须明确锁存、冷却和人工检查条件。</p>
 <h3>制动能量能否全部留在电容里</h3>
 <div class="lab" data-lab="regen"></div>
@@ -9894,7 +9891,7 @@ compare = clamp(round(request * period_steps), min_compare, max_compare)
 <p>若 6 个关节每毫秒各发 1 帧状态、接收 1 帧指令，每帧 8 B，净载荷已是 6×2×8×8×1000=768 kbit/s。经典 CAN 标准数据帧在 8 B 载荷和 11 位标识符下，连帧间隔、未计位填充时约 111 bit。每秒 12000 帧需要约 1.332 Mbit/s，超过 1 Mbit/s 总线。此时提高主控频率无法补足物理带宽。</p>
 <p>可选择降低状态率、合并命令、把电流环留在关节，或改用 CAN FD、分段网络、实时以太网。CAN FD 的仲裁段与数据段应按各自速率计时，再计入位填充、重传和优先级阻塞。高优先级帧也需等待已发出的低优先级帧结束。用突发诊断流量测试最坏到达时间，不能只看平均利用率。</p>
 <p>以关节电机为例，同一条位置报文若延迟到达，控制器看到的磁链方向会落后于真实方向。下面用电角度显示这种偏差。</p>
-<section class="scene" data-scene="rotorLag"></section>
+<a class="seeAlso" href="#9.3">查看原理演示 · 硬件误差与补偿 ↗</a>
 
 
 <div class="lab" data-lab="timing"></div>
@@ -10049,4 +10046,4 @@ compare = clamp(round(request * period_steps), min_compare, max_compare)
 </tbody></table></div>
 <p>尽量从仿真、记录回放和硬件在环开始验证失效响应。涉及人员、重力轴和高能量设备的实机验证应具备风险评估、独立防护和合格人员。工业机器人本体可查阅 <a href="https://www.iso.org/standard/73933.html">ISO 10218-1:2025 的适用范围</a>，整机集成与其他类型机器人应根据用途另行确定适用要求。</p>
 </template>
-<script>const db={"0":{"title":"数学基础","parent":"hw","heads":[]},"1":{"title":"电路基础常识","parent":"hw","heads":[]},"2":{"title":"开关电源设计","parent":"hw","heads":[]},"3":{"title":"常见保护电路设计","parent":"hw","heads":[]},"4":{"title":"系统环路","parent":"hw","heads":[]},"5":{"title":"MOSFET 特性与选型","parent":"hw","heads":[]},"6":{"title":"电机驱动硬件环路设计","parent":"hw","heads":[]},"7":{"title":"运算放大器","parent":"hw","heads":[]},"8":{"title":"测试与 SI / PI","parent":"hw","heads":[]},"9":{"title":"FOC 控制基础","parent":"hw","heads":[]},"hw":{"title":"硬件","parent":null,"heads":[]},"sw":{"title":"软件","parent":null,"heads":[]},"me":{"title":"机械","parent":null,"heads":[]},"refs":{"title":"资料索引","parent":null,"heads":[]},"guide":{"title":"阅读指南","parent":"refs","heads":["四条阅读路线","章节地图","逐章导读","第零章 数学基础","第一章 电路基础常识","第二章 开关电源设计","第三章 常见保护电路设计","第四章 系统环路","第五章 MOSFET 特性与选型","第六章 电机驱动硬件环路设计","第七章 运算放大器","第八章 测试、SI 与 PI","第九章 磁场定向控制（FOC）","主要参考"]},"style":{"title":"写作规范","parent":"refs","heads":["一、内容结构（每章必须包含）","二、章节编号","三、公式规范（重点）","四、格式规范","五、图片规范","六、写作风格","七、按用途分类（元器件章节）","八、交付流程","九、章节清单（当前）","十、配图规范","十一、行文连贯（避免清单化）"]},"terms":{"title":"概念索引","parent":"refs","heads":["机器人架构与电源保护","专题入口","怎么用","一、数学与频域","二、器件与磁件","三、拓扑与变换器","四、控制与环路","五、驱动与布局","六、电机与 FOC","七、测试与完整性","附一：容易混淆的几对","附二：已知的“先用后定义”"]},"1.1":{"title":"电源符号辨析","parent":"1","heads":["1.1.1 各符号含义","1.1.2 为什么要分这么多电源域"]},"1.2":{"title":"电容的种类与作用","parent":"1","heads":["1.2.1 电容如何建立电场","1.2.2 去耦 / 旁路电容","1.2.3 馈通电容","1.2.4 电容选型要点","1.2.5 按介质分类：结构决定特性","1.2.6 安规电容：X 电容与 Y 电容","1.2.7 多层陶瓷电容的工程特性","1.2.8 纹波电流、ESR 与电解电容寿命","1.2.9 为什么去耦电容要&quot;近&quot;和&quot;小&quot;","1.2.10 布局要点","1.2.11 从电荷需求回到电容选型"]},"1.3":{"title":"电感","parent":"1","heads":["1.3.1 为什么电感&quot;阻碍电流突变&quot;","1.3.2 电感量由什么决定","1.3.3 磁芯材料与频率特性","1.3.4 按用途分类","1.3.5 选型要点","1.3.6 从导线到电感：结构如何决定参数","1.3.7 变压器是不是电感：互感与耦合电感","1.3.8 磁通、饱和与气隙"]},"1.4":{"title":"电阻","parent":"1","heads":["1.4.1 电流为什么会在电阻上产生压降和热量","1.4.2 按用途分类","1.4.3 按工艺 / 材料分类","1.4.4 特殊功能电阻","1.4.5 选型要点"]},"1.5":{"title":"固态继电器与信号继电器","parent":"1","heads":["1.5.1 固态继电器","1.5.2 信号继电器"]},"1.6":{"title":"二极管","parent":"1","heads":["1.6.1 PN 结","1.6.2 工艺 → 功能（核心）","1.6.3 按用途分类","1.6.4 选型要点"]},"1.7":{"title":"常用滤波电路","parent":"1","heads":["1.7.1 阻抗分压与频率选择","1.7.2 RC 低通滤波器","1.7.3 RC 高通滤波器","1.7.4 LC 低通滤波器","1.7.5 π 型滤波器","1.7.6 磁珠滤波","1.7.7 共模与差模滤波","1.7.8 选型与布局要点"]},"1.8":{"title":"导体中的高频效应：集肤效应、邻近效应与寄生电容","parent":"1","heads":["1.8.1 集肤效应：同一根铜线，内外层怎样换向","1.8.2 邻近效应：把回流线移到旁边","1.8.3 寄生电容：两条线没有接触，电流从哪里来","1.8.4 设计时怎样区分三种影响"]},"1.9":{"title":"关联阅读：元件如何服务电路","parent":"1","heads":[]},"7.1":{"title":"运放的工作原理","parent":"7","heads":["7.1.1 什么是运算放大器","7.1.2 内部结构","7.1.3 高增益 + 负反馈"]},"7.2":{"title":"理想运放模型","parent":"7","heads":["7.2.1 五条理想假设","7.2.2 虚短与虚断"]},"7.3":{"title":"基本电路","parent":"7","heads":["7.3.1 同相放大器","7.3.2 反相放大器","7.3.3 加法器","7.3.4 差分放大器","7.3.5 积分器与微分器","7.3.6 电压跟随器（缓冲器）"]},"7.4":{"title":"实际运放参数","parent":"7","heads":["7.4.1 输入失调电压 VOS","7.4.2 输入偏置电流 IB 与失调电流 IOS","7.4.3 开环增益 AOL","7.4.4 增益带宽积 GBW 与闭环带宽","7.4.5 压摆率 SR 与全功率带宽","7.4.6 共模抑制比 CMRR","7.4.7 电源抑制比 PSRR","7.4.8 输入共模电压范围","7.4.9 输出摆幅","7.4.10 噪声","7.4.11 其他参数","7.4.12 参数总表"]},"7.5":{"title":"单电源设计","parent":"7","heads":["7.5.1 单电源 vs 双电源","7.5.2 偏置（虚拟地）","7.5.3 单电源电路示例"]},"7.6":{"title":"反馈与稳定性","parent":"7","heads":["7.6.1 反馈方程","7.6.2 相位裕度与稳定性","7.6.3 容性负载","7.6.4 补偿"]},"7.7":{"title":"电压反馈 vs 电流反馈","parent":"7","heads":["7.7.1 电压反馈（VFA）","7.7.2 电流反馈（CFA）","7.7.3 对比"]},"7.8":{"title":"典型应用","parent":"7","heads":["7.8.1 比较器","7.8.2 有源滤波器","7.8.3 电流检测","7.8.4 仪表放大器","顺着 ADC 的信号链读图"]},"7.9":{"title":"选型与布局","parent":"7","heads":["7.9.1 选型要点","7.9.2 布局要点"]},"7.10":{"title":"实战诊断：换运放后精度变差怎么查","parent":"7","heads":["7.10.1 先把&quot;浮动&quot;定性","7.10.2 读 0.1 Hz～10 Hz 噪声图：看&quot;慢速时有多准&quot;","7.10.3 读噪声密度曲线：看&quot;全频段的噪声底&quot;","7.10.4 读 PSRR 曲线：看&quot;电源纹波漏了多少&quot;","7.10.5 重点对比清单","7.10.6 定位流程","7.10.7 小结"]},"7.11":{"title":"小结","parent":"7","heads":[]},"3.1":{"title":"防反接与反向电流阻断","parent":"3","heads":["从体二极管推断上电过程","何时选理想二极管或背靠背开关"]},"3.2":{"title":"过压保护：瞬态钳位与持续切断","parent":"3","heads":["TVS、串联开关和并联泄放如何分工","把阈值误差和传播时间一起算进去"]},"3.3":{"title":"电阻式预充：选择阻值与旁路时刻","parent":"3","heads":["阻值同时受峰值电流和最长等待时间限制","为什么到达 95% 仍可能不能合闸"]},"3.4":{"title":"电感式预充：谐振与受控充电","parent":"3","heads":["仅串一个电感，为什么可能过冲到两倍","主动预充如何控制电感电流"]},"3.5":{"title":"软启动、过流保护与故障恢复","parent":"3","heads":["斜率控制、限流与功率限制分别改变什么","线性通路为什么会在软启动时损坏","短路时保护如何接管"]},"9.1":{"title":"电机为什么转起来","parent":"9","heads":["9.1.1 定子、转子与气隙里的磁场","9.1.2 绕组接法：星形与三角形","9.1.3 力矩从哪来","9.1.4 转速由什么决定"]},"9.2":{"title":"FOC：把三相电流变成两个直流量","parent":"9","heads":["9.2.1 Clarke 变换：三相变两相","9.2.2 Park 变换：跟着转子一起转","9.2.3 电流环怎样跟踪给定值","9.2.4 SVPWM：三个桥臂怎么合成一个矢量","9.2.5 DPCC：一拍算完的电流控制"]},"9.3":{"title":"硬件误差与补偿","parent":"9","heads":["9.3.1 死区：为了防直通而引入的误差","9.3.2 ADC 采样窗口：什么时候采、采多久","9.3.3 编码器滞后：角度差了多少","9.3.4 齿槽与摩擦：模型之外的力矩"]},"9.4":{"title":"两个现场问题","parent":"9","heads":["9.4.1 运放的噪声，决定了阈值能开多小","9.4.2 用换向时序确定死区下限"]},"9.5":{"title":"小结","parent":"9","heads":[]},"2.1":{"title":"开关变换与伏秒平衡","parent":"2","heads":["2.1.1 为什么短脉冲能产生平稳的直流电压","2.1.2 如何读懂下一张开关电源图"]},"2.2":{"title":"三种基本拓扑","parent":"2","heads":[]},"2.2.1":{"title":"Buck 降压电路","parent":"2.2","heads":["工作原理与电感电流","轻载时的断续导通","占空比上限究竟由谁决定","掉压、损耗与实测排查"]},"2.2.2":{"title":"Boost 升压电路","parent":"2.2","heads":["轻载时的断续导通"]},"2.2.3":{"title":"Buck-Boost 升降压电路","parent":"2.2","heads":["反相拓扑如何搬运电荷","从负载倒推峰值与电容","轻载边界与右半平面零点","四开关为什么要分区调制"]},"2.2.4":{"title":"三种拓扑对比","parent":"2.2","heads":[]},"2.3":{"title":"Ćuk 与连续端口电流","parent":"2","heads":["2.3.1 电路结构","2.3.2 工作原理（两个状态）","2.3.3 从电流连续性到器件选型"]},"2.4":{"title":"LDO 与低噪声供电","parent":"2","heads":["2.4.1 工作原理","2.4.2 LDO 与 Buck 的对比","2.4.3 LDO 的关键参数","2.4.4 PSRR 与噪声","2.4.5 LDO 选型与应用","2.4.6 LDO 与 DC-DC 的组合"]},"2.5":{"title":"反激变换器","parent":"2","heads":["2.5.1 为什么需要反激","2.5.2 反激的工作原理","2.5.3 退磁时间怎样决定输出与应力","2.5.4 怎样从波形辨认连续和断续模式","2.5.5 RCD 钳位电路","2.5.6 反激的优缺点","2.5.7 反激的设计流程","2.5.8 从一个 24 W 例子验证断续导通"]},"2.6":{"title":"正激、推挽与桥式变换","parent":"2","heads":["2.6.1 正激变换器如何传能和复位","2.6.2 推挽如何使磁通往返变化","2.6.3 半桥如何用分压中点降低开关耐压","2.6.4 全桥如何利用完整母线电压","2.6.5 按约束选择隔离拓扑"]},"2.7":{"title":"PFC 与输入电流整形","parent":"2","heads":["2.7.1 从整流桥的电流波形说起","2.7.2 主动 PFC 要做的事","2.7.3 三个时间尺度看 PFC 的工作","2.7.4 器件参数越界时会发生什么","2.7.5 控制架构为什么长这样","2.7.6 一个实际电路","2.7.7 小结"]},"2.8":{"title":"PFC 后级与 LLC 谐振","parent":"2","heads":["2.8.1 PFC 把输入整理好之后，难题才真正开始","2.8.2 谐振腔如何把方波滤成正弦波","2.8.3 增益曲线：为什么工作点要落在谐振点附近","2.8.4 母线不是理想电压源","2.8.5 磁性元件的设计顺序","2.8.6 常见问题：从轻载失控到容性区","2.8.7 小结","从整流桥折算到谐振腔"]},"2.9":{"title":"按需求选择拓扑","parent":"2","heads":[]},"2.10":{"title":"Buck 功率级与元件选型","parent":"2","heads":["2.10.1 场景判断","2.10.2 同步与二极管续流损耗","2.10.3 并联 MOS 方案","2.10.4 Buck 的电感与电容选择","2.10.5 Buck 的输入电容"]},"2.11":{"title":"磁性元件设计","parent":"2","heads":["2.11.1 从电路需求到磁参数","2.11.2 磁芯选择：面积积法","2.11.3 匝数与气隙","2.11.4 线径、趋肤效应与并绕","2.11.5 损耗与温升估算","2.11.6 绕制工艺、漏感与分布电容","2.11.7 绝缘、安规与耐压","2.11.8 反激变压器的工程校核"]},"2.12":{"title":"开关损耗与频率选择","parent":"2","heads":["2.12.1 从电压和电流交叠估算开关损耗","2.12.2 开关损耗的定量估算","2.12.3 软开关（ZVS/ZCS）","2.12.4 驱动损耗"]},"2.13":{"title":"效率与热损耗预算","parent":"2","heads":["2.13.1 效率的分解","2.13.2 效率优化","2.13.3 效率曲线"]},"2.14":{"title":"Buck 波形与纹波测试","parent":"2","heads":["2.14.1 谐振现象","2.14.2 纹波测试要点","2.14.3 测试安全与注意事项"]},"2.15":{"title":"常见失效与排查","parent":"2","heads":["2.15.1 效率不达标","2.15.2 纹波大","2.15.3 环路不稳定","2.15.4 温升过高","2.15.5 输入支路与保护配合","2.15.6 启动、软启动与预偏置","2.15.7 轻载效率与工作模式","2.15.8 布局与走线","2.15.9 反馈与采样网络","2.15.10 热设计与降额","2.15.11 EMC 与滤波","2.15.12 测试、调试与量产"]},"2.16":{"title":"从规格到样机验收","parent":"2","heads":["2.16.1 需求分析","2.16.2 拓扑选择","2.16.3 参数计算","2.16.4 元件选型","2.16.5 环路设计","2.16.6 布局与验证","2.16.7 设计流程总结"]},"2.17":{"title":"本章小结","parent":"2","heads":[]},"5.1":{"title":"MOSFET 的结构与工作区","parent":"5","heads":["5.1.1 结构","5.1.2 工作原理：栅压如何建立导电沟道","5.1.3 三个工作区"]},"5.2":{"title":"工艺与材料：从硅到宽禁带","parent":"5","heads":["5.2.1 硅基 MOSFET 的工艺演进","5.2.2 宽禁带材料的物理优势","5.2.3 SiC MOSFET","5.2.4 GaN HEMT","5.2.5 IGBT 与 MOSFET 的边界","5.2.6 工艺 → 性能指标对照表","5.2.7 按器件类型区分用途"]},"5.3":{"title":"规格书参数详解","parent":"5","heads":["5.3.1 极限值（Limiting values）","5.3.2 静态特性","5.3.3 动态特性","5.3.4 体二极管","5.3.5 热特性","5.3.6 雪崩特性"]},"5.4":{"title":"Qgd（米勒电荷）与 Miller 效应","parent":"5","heads":["5.4.1 栅极电荷曲线的三段","5.4.2 米勒平台的形成机理","5.4.3 Qgd 的影响"]},"5.5":{"title":"Cgs / Ciss 与开关时间","parent":"5","heads":[]},"5.6":{"title":"不同工况下看重哪些参数","parent":"5","heads":[]},"5.7":{"title":"规格书分析：HGN033N10SH（100 V N-MOS）","parent":"5","heads":["5.7.1 P1：特性、封装、极限值","5.7.2 P2：静态 / 动态 / 体二极管特性","5.7.3 P3：输出特性、转移特性、RDS(on) 曲线","5.7.4 P4：栅极电荷、电容、SOA、热阻","5.7.5 用这颗管子做一个算例"]},"5.8":{"title":"SOA 曲线的解读","parent":"5","heads":["5.8.1 为什么区域 (5) 会&quot;凹进去&quot;","5.8.2 SOA 的温度降额"]},"5.9":{"title":"MOS 损耗计算","parent":"5","heads":["5.9.1 先理解：MOS 的损耗从哪来","5.9.2 导通损耗：沟道电阻上的焦耳热","5.9.3 开关损耗：V-I 交叠的那段","5.9.4 驱动损耗：给栅极电容充电的能量","5.9.5 输出电容损耗：Coss 的充放电","5.9.6 死区体二极管损耗","5.9.7 总损耗与结温"]},"5.10":{"title":"雪崩参数（深入）","parent":"5","heads":["5.10.1 什么是雪崩","5.10.2 电源连接方式为什么会改变雪崩能量","5.10.3 单次额定值与重复应力"]},"5.11":{"title":"PMOS 与 NMOS","parent":"5","heads":["5.11.1 沟道与驱动极性","5.11.2 用途区别"]},"5.12":{"title":"按用途选型","parent":"5","heads":[]},"5.13":{"title":"选型流程总结","parent":"5","heads":[]},"8.1":{"title":"测试为什么是设计的一部分","parent":"8","heads":[]},"8.2":{"title":"稳态指标：效率、纹波与调整率","parent":"8","heads":["8.2.1 效率","8.2.2 输出纹波","8.2.3 负载调整率与线性调整率"]},"8.3":{"title":"动态、保护与热","parent":"8","heads":["8.3.1 负载瞬态","8.3.2 保护","8.3.3 温升"]},"8.4":{"title":"EMI 与 EMC","parent":"8","heads":["8.4.1 三个概念与一个模型","8.4.2 传导发射","8.4.3 辐射发射","8.4.4 抗扰度与标准"]},"8.5":{"title":"信号完整性：导线不是理想连接","parent":"8","heads":["8.5.1 上升沿决定了你看到的频率","8.5.2 什么时候必须把它当传输线","8.5.3 反射与终端","8.5.4 串扰与回流路径","8.5.5 眼图与抖动"]},"8.6":{"title":"电源完整性：把 PDN 当成一个阻抗","parent":"8","heads":["8.6.1 目标阻抗","8.6.2 电容不是理想电容","8.6.3 选型与摆放","8.6.4 测量","8.6.5 平面与过孔"]},"8.7":{"title":"SI 与 PI 在同一个问题上会合","parent":"8","heads":[]},"8.8":{"title":"测试流程与治具","parent":"8","heads":[]},"8.9":{"title":"优化方向","parent":"8","heads":[]},"8.10":{"title":"小结","parent":"8","heads":[]},"6.1":{"title":"电机的工作原理","parent":"6","heads":["6.1.1 常见电机类型","6.1.2 换向原理：为什么需要&quot;三相 120°&quot;"]},"6.2":{"title":"硬件环路设计的三个部分","parent":"6","heads":["6.2.1 栅极驱动参数","6.2.1.1 驱动电流与 Rg 决定 dV/dt","6.2.1.2 快驱动引起 Miller 振荡的原因（核心）","6.2.1.3 dV/dt 与开关损耗的权衡","6.2.1.4 死区时间","6.2.1.5 Miller 钳位与负压关断","6.2.1.6 驱动芯片选型要点","6.2.2 半桥参数","6.2.3 Layout 功率回流"]},"6.3":{"title":"栅极电荷与漏源电压的变化","parent":"6","heads":[]},"6.4":{"title":"Miller 振荡的电路本质","parent":"6","heads":[]},"6.5":{"title":"GS 振铃（栅极振铃）的详细分析","parent":"6","heads":["6.5.1 现象","6.5.2 Vgs 为什么振铃","6.5.3 谐振频率与阻尼","6.5.4 与 Miller 平台的区别与联系","6.5.5 危害","6.5.6 抑制方法","6.5.7 分析示例"]},"6.6":{"title":"设计流程 checklist","parent":"6","heads":[]},"4.1":{"title":"为什么从\"环路\"角度看开关电源","parent":"4","heads":["4.1.1 固定占空比为什么站不住","4.1.2 一圈环路是怎样闭合的","4.1.3 精度、稳定、速度：三个互相牵制的指标"]},"4.2":{"title":"环路建模：从开关波形到小信号模型","parent":"4","heads":["4.2.1 开关电路为什么必须先平均、再线性化","4.2.2 把一个开关周期平均掉","4.2.3 小信号线性化：工作点附近的第一次近似","4.2.4 三个受控源从哪里来","4.2.5 功率级传递函数 Gvd(s)","4.2.6 Boost 与 Buck-Boost 的平均模型","4.2.7 更一般的推导：状态空间平均与规范模型","4.2.8 电容 ESR 与电感 DCR：寄生参数把曲线改成了什么样","4.2.9 把传递函数读成斜率与相位：Bode 图回顾"]},"4.3":{"title":"稳定性分析","parent":"4","heads":["4.3.1 负反馈把传递函数改成了什么样","4.3.2 1/(1+T) 为什么决定了一切","4.3.3 扰动绕环路走一圈会怎样","4.3.4 从 Bode 图读出裕度","4.3.5 相位裕度落到阶跃响应上是什么样","4.3.6 右半平面零点：幅频看不见的相位债","4.3.7 高频极点与采样延迟：带宽的天花板","4.3.8 什么时候才真的需要奈奎斯特判据"]},"4.4":{"title":"补偿器设计","parent":"4","heads":["4.4.1 环路缺的那一环，只能由补偿器补上","4.4.2 三种基本形态：超前、滞后、以及两者的叠加","4.4.3 Type I / II / III：同一件事的三种叫法","4.4.4 超前补偿：先把相位抬起来，再把高频压回去","4.4.5 滞后补偿：用积分换取零静差","4.4.6 组合补偿：两个零点对付两个极点","4.4.7 一个 12 V 到 5 V 的算例","4.4.8 从传递函数到电路：运放加 RC 怎么长出来","4.4.9 几条不能越的边界","读出超前网络的相位峰值"]},"4.5":{"title":"环路测量与验证","parent":"4","heads":["4.5.1 纸面裕度与实物裕度之间差着什么","4.5.2 电压注入：在反馈通路上开一道口子","4.5.3 电流注入、测不了的环路，以及几条操作纪律","4.5.4 一条 Bode 曲线怎么读","4.5.5 单点测量不够：全工况与仿真"]},"4.6":{"title":"环路设计流程","parent":"4","heads":["4.6.1 先把被控对象拿到手","4.6.2 穿越频率定在哪里","4.6.3 把相位补回来","4.6.4 验证不止相位裕度","4.6.5 实测回来之后改什么","4.6.6 怎样用实测结果修正模型","4.6.7 七类故障的因果链"]},"4.7":{"title":"一阶系统与二阶系统","parent":"4","heads":["4.7.1 一阶：一个储能元件，一条指数曲线","4.7.2 二阶：两个储能元件之间的能量往返","4.7.3 阶数、阻尼比与相位裕度是同一件事","4.7.4 回到 Buck：33 µH 与 330 µF 构成的二阶环节"]},"0.1":{"title":"为什么要先学这些数学","parent":"0","heads":[]},"0.2":{"title":"复数与相量","parent":"0","heads":["0.2.1 一个平方为 −1 的数","0.2.2 乘法为什么是&quot;缩放加旋转&quot;","0.2.3 欧拉公式：把旋转写成指数","0.2.4 相量：只留下幅值和相位","0.2.5 阻抗：把 jω 塞进欧姆定律","0.2.6 用阻抗分压看一次 RC 低通"]},"0.3":{"title":"三角函数与正弦稳态","parent":"0","heads":["0.3.1 一条正弦由三个数决定","0.3.2 相位差决定功率往哪走","0.3.3 相位差就是时间差","0.3.4 有效值（RMS）：为什么除以 √2","0.3.5 为什么偏偏用正弦做基准"]},"0.4":{"title":"微积分","parent":"0","heads":["0.4.1 导数：变化率","0.4.2 积分：累积","0.4.3 微分方程：动态系统的语言","0.4.4 一次 RC 充电的完整求解"]},"0.5":{"title":"一阶系统","parent":"0","heads":["0.5.1 判据在结构，不在曲线","0.5.2 从 KVL 到传递函数：一条不依赖输入的路","0.5.3 阶跃响应：63% 与五个 τ","0.5.4 频率响应：一个转折点，两条渐近线","0.5.5 截止频率为什么定在 −3 dB","0.5.6 硬件中的一阶系统"]},"0.6":{"title":"二阶系统","parent":"0","heads":["0.6.1 两个储能元件，能量可以来回倒","0.6.2 从 KVL 到标准形式","0.6.3 ζ 落在哪个区间，决定它像什么","0.6.4 超调量与振铃","0.6.5 谐振峰：自然频率附近的放大","0.6.6 硬件中的二阶系统"]},"0.7":{"title":"拉普拉斯变换","parent":"0","heads":["0.7.1 定义：给每个复频率配一个权重","0.7.2 微分为什么变成乘法","0.7.3 常用变换对","0.7.4 传递函数是电路自己的属性","0.7.5 同一件事的第二条路","0.7.6 s 平面：为什么“左”就是稳定","0.7.7 极点和零点各自管什么","0.7.8 稳定性就是极点落在哪半边"]},"0.8":{"title":"傅里叶变换","parent":"0","heads":["0.8.1 周期信号拆成谐波","0.8.2 方波为什么谐波丰富","0.8.3 非周期信号与连续谱","0.8.4 傅里叶是拉普拉斯在虚轴上的切片","0.8.5 傅里叶落到电路上"]},"0.9":{"title":"频率响应与 Bode 图","parent":"0","heads":["0.9.1 把 s 换成 jω 得到什么","0.9.2 为什么用对数坐标","0.9.3 极点与零点在图上留下的痕迹","0.9.4 Buck 的输出滤波器长什么样","0.9.5 在 Bode 图上量品质因数 Q"]},"0.10":{"title":"数学与硬件的对应","parent":"0","heads":[]},"0.11":{"title":"本章小结","parent":"0","heads":[]},"pwm":{"title":"电机驱动的 PWM 边界","parent":"6","heads":["先判定上下管会不会直通","再给最窄脉冲留出采样时间","三相调制怎样保住可测窗口","从占空比到定时器计数值"]},"motors":{"title":"电机种类与选型","parent":"me","heads":["先看磁场从哪里来","永磁同步、无刷直流和感应电机","步进、磁阻与伺服","把机械负载折算到电机"]},"foc":{"title":"FOC 算法架构","parent":"sw","heads":["一次指令怎样到达三相桥","上电状态机和电角度","电流采样与 Clarke、Park","从转矩指令到双 PI","电压圆、抗饱和与 SVPWM","一次快速中断的执行顺序","调试时怎样定位错误"]},"isr":{"title":"实时控制与中断调度","parent":"sw","heads":["怎样确定计算截止时间","任务之间怎样共享数据","怎样复现偶发抖动"]},"gear":{"title":"减速器与负载惯量","parent":"me","heads":["为什么惯量按速比平方折算","计算一次加速","减速比增大总是更好吗","工作循环与等效转矩"]},"architecture":{"title":"机器人硬件架构：从末端任务到整机验收","parent":"hw","heads":["从一条动作描述得到可核算的关节规格","把力、能量和信息画在同一张图上","什么时候把驱动放到关节里","用一次验收把计算闭合"]},"energy":{"title":"整机供电：电池、预充、配电与制动回馈","parent":"hw","heads":["从母线预充到支路配电","上电瞬间为何要区分峰值、能量与重试","制动能量能否全部留在电容里"]},"kinematics":{"title":"多轴机械臂：从末端轨迹反推关节载荷","parent":"me","heads":["改变肘角，观察哪一个关节最吃力","靠近奇异位置，速度和力为什么表现不同","把轨迹转成电机的时间序列"]},"mobile":{"title":"移动底盘：驱动力、坡道与轮速分配","parent":"me","heads":["把坡度与加速度同时计入","左右轮指令怎样生成转弯半径","下坡和停车怎样影响母线"]},"network":{"title":"分布式关节：通信、时钟与线束","parent":"hw","heads":["先核算帧在总线上占多久","接线图必须包含参考电位与终端","失联后怎样避免执行过期命令"]},"sensing":{"title":"关节传感器与模拟前端","parent":"hw","heads":["双向电流如何映射到单电源 ADC","采到的是稳定值还是开关边沿","编码器精度与关节力矩不是同一个量"]},"structure":{"title":"关节结构：连杆、轴承、连接与精度","parent":"me","heads":["为什么两只轴承的载荷会超过工件重量","末端误差到底消耗在哪一段","装配与温升怎样破坏图纸精度"]},"transmission":{"title":"关节传动：减速器、回差与柔性","parent":"me","heads":["从齿面运动理解传动形式","反向时，先走掉的是间隙还是弹性","为什么提高位置增益反而振动"]},"validation":{"title":"热设计、故障响应与整机验证","parent":"hw","heads":["将电路损耗换成外壳和结温","从故障发生追踪到机械运动停止"]}}</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js?v=447e500c8d"></script><script src="web/models.js?v=6b62577a40"></script><script src="web/engineering.js?v=72f41824cd"></script><script src="web/labs.js?v=bb359f4443"></script><script src="web/waves.js?v=a827bc2ff0"></script><script src="web/matter.js?v=435eb16f22"></script><script src="web/signals.js?v=9c52395844"></script><script src="web/motion.js?v=8378952330"></script><script src="web/player.js?v=f4d3aeb599"></script><script src="web/app.js?v=d34ba172c4"></script></body></html>
+<script>const db={"0":{"title":"数学基础","parent":"hw","heads":[]},"1":{"title":"电路基础常识","parent":"hw","heads":[]},"2":{"title":"开关电源设计","parent":"hw","heads":[]},"3":{"title":"常见保护电路设计","parent":"hw","heads":[]},"4":{"title":"系统环路","parent":"hw","heads":[]},"5":{"title":"MOSFET 特性与选型","parent":"hw","heads":[]},"6":{"title":"电机驱动硬件环路设计","parent":"hw","heads":[]},"7":{"title":"运算放大器","parent":"hw","heads":[]},"8":{"title":"测试与 SI / PI","parent":"hw","heads":[]},"9":{"title":"FOC 控制基础","parent":"hw","heads":[]},"hw":{"title":"硬件","parent":null,"heads":[]},"sw":{"title":"软件","parent":null,"heads":[]},"me":{"title":"机械","parent":null,"heads":[]},"refs":{"title":"资料索引","parent":null,"heads":[]},"guide":{"title":"阅读指南","parent":"refs","heads":["四条阅读路线","章节地图","逐章导读","第零章 数学基础","第一章 电路基础常识","第二章 开关电源设计","第三章 常见保护电路设计","第四章 系统环路","第五章 MOSFET 特性与选型","第六章 电机驱动硬件环路设计","第七章 运算放大器","第八章 测试、SI 与 PI","第九章 磁场定向控制（FOC）","主要参考"]},"style":{"title":"写作规范","parent":"refs","heads":["一、内容结构（每章必须包含）","二、章节编号","三、公式规范（重点）","四、格式规范","五、图片规范","六、写作风格","七、按用途分类（元器件章节）","八、交付流程","九、章节清单（当前）","十、配图规范","十一、行文连贯（避免清单化）"]},"terms":{"title":"概念索引","parent":"refs","heads":["机器人架构与电源保护","专题入口","怎么用","一、数学与频域","二、器件与磁件","三、拓扑与变换器","四、控制与环路","五、驱动与布局","六、电机与 FOC","七、测试与完整性","附一：容易混淆的几对","附二：已知的“先用后定义”"]},"1.1":{"title":"电源符号辨析","parent":"1","heads":["1.1.1 各符号含义","1.1.2 为什么要分这么多电源域"]},"1.2":{"title":"电容的种类与作用","parent":"1","heads":["1.2.1 电容如何建立电场","1.2.2 去耦 / 旁路电容","1.2.3 馈通电容","1.2.4 电容选型要点","1.2.5 按介质分类：结构决定特性","1.2.6 安规电容：X 电容与 Y 电容","1.2.7 多层陶瓷电容的工程特性","1.2.8 纹波电流、ESR 与电解电容寿命","1.2.9 为什么去耦电容要&quot;近&quot;和&quot;小&quot;","1.2.10 布局要点","1.2.11 从电荷需求回到电容选型"]},"1.3":{"title":"电感","parent":"1","heads":["1.3.1 为什么电感&quot;阻碍电流突变&quot;","1.3.2 电感量由什么决定","1.3.3 磁芯材料与频率特性","1.3.4 按用途分类","1.3.5 选型要点","1.3.6 从导线到电感：结构如何决定参数","1.3.7 变压器是不是电感：互感与耦合电感","1.3.8 磁通、饱和与气隙"]},"1.4":{"title":"电阻","parent":"1","heads":["1.4.1 电流为什么会在电阻上产生压降和热量","1.4.2 按用途分类","1.4.3 按工艺 / 材料分类","1.4.4 特殊功能电阻","1.4.5 选型要点"]},"1.5":{"title":"固态继电器与信号继电器","parent":"1","heads":["1.5.1 固态继电器","1.5.2 信号继电器"]},"1.6":{"title":"二极管","parent":"1","heads":["1.6.1 PN 结","1.6.2 工艺 → 功能（核心）","1.6.3 按用途分类","1.6.4 选型要点"]},"1.7":{"title":"常用滤波电路","parent":"1","heads":["1.7.1 阻抗分压与频率选择","1.7.2 RC 低通滤波器","1.7.3 RC 高通滤波器","1.7.4 LC 低通滤波器","1.7.5 π 型滤波器","1.7.6 磁珠滤波","1.7.7 共模与差模滤波","1.7.8 选型与布局要点"]},"1.8":{"title":"导体中的高频效应：集肤效应、邻近效应与寄生电容","parent":"1","heads":["1.8.1 集肤效应：同一根铜线，内外层怎样换向","1.8.2 邻近效应：把回流线移到旁边","1.8.3 寄生电容：两条线没有接触，电流从哪里来","1.8.4 设计时怎样区分三种影响"]},"1.9":{"title":"关联阅读：元件如何服务电路","parent":"1","heads":[]},"7.1":{"title":"运放的工作原理","parent":"7","heads":["7.1.1 什么是运算放大器","7.1.2 内部结构","7.1.3 高增益 + 负反馈"]},"7.2":{"title":"理想运放模型","parent":"7","heads":["7.2.1 五条理想假设","7.2.2 虚短与虚断"]},"7.3":{"title":"基本电路","parent":"7","heads":["7.3.1 同相放大器","7.3.2 反相放大器","7.3.3 加法器","7.3.4 差分放大器","7.3.5 积分器与微分器","7.3.6 电压跟随器（缓冲器）"]},"7.4":{"title":"实际运放参数","parent":"7","heads":["7.4.1 输入失调电压 VOS","7.4.2 输入偏置电流 IB 与失调电流 IOS","7.4.3 开环增益 AOL","7.4.4 增益带宽积 GBW 与闭环带宽","7.4.5 压摆率 SR 与全功率带宽","7.4.6 共模抑制比 CMRR","7.4.7 电源抑制比 PSRR","7.4.8 输入共模电压范围","7.4.9 输出摆幅","7.4.10 噪声","7.4.11 其他参数","7.4.12 参数总表"]},"7.5":{"title":"单电源设计","parent":"7","heads":["7.5.1 单电源 vs 双电源","7.5.2 偏置（虚拟地）","7.5.3 单电源电路示例"]},"7.6":{"title":"反馈与稳定性","parent":"7","heads":["7.6.1 反馈方程","7.6.2 相位裕度与稳定性","7.6.3 容性负载","7.6.4 补偿"]},"7.7":{"title":"电压反馈 vs 电流反馈","parent":"7","heads":["7.7.1 电压反馈（VFA）","7.7.2 电流反馈（CFA）","7.7.3 对比"]},"7.8":{"title":"典型应用","parent":"7","heads":["7.8.1 比较器","7.8.2 有源滤波器","7.8.3 电流检测","7.8.4 仪表放大器","顺着 ADC 的信号链读图"]},"7.9":{"title":"选型与布局","parent":"7","heads":["7.9.1 选型要点","7.9.2 布局要点"]},"7.10":{"title":"实战诊断：换运放后精度变差怎么查","parent":"7","heads":["7.10.1 先把&quot;浮动&quot;定性","7.10.2 读 0.1 Hz～10 Hz 噪声图：看&quot;慢速时有多准&quot;","7.10.3 读噪声密度曲线：看&quot;全频段的噪声底&quot;","7.10.4 读 PSRR 曲线：看&quot;电源纹波漏了多少&quot;","7.10.5 重点对比清单","7.10.6 定位流程","7.10.7 小结"]},"7.11":{"title":"小结","parent":"7","heads":[]},"3.1":{"title":"防反接与反向电流阻断","parent":"3","heads":["从体二极管推断上电过程","何时选理想二极管或背靠背开关"]},"3.2":{"title":"过压保护：瞬态钳位与持续切断","parent":"3","heads":["TVS、串联开关和并联泄放如何分工","把阈值误差和传播时间一起算进去"]},"3.3":{"title":"电阻式预充：选择阻值与旁路时刻","parent":"3","heads":["阻值同时受峰值电流和最长等待时间限制","为什么到达 95% 仍可能不能合闸"]},"3.4":{"title":"电感式预充：谐振与受控充电","parent":"3","heads":["仅串一个电感，为什么可能过冲到两倍","主动预充如何控制电感电流"]},"3.5":{"title":"软启动、过流保护与故障恢复","parent":"3","heads":["斜率控制、限流与功率限制分别改变什么","线性通路为什么会在软启动时损坏","短路时保护如何接管"]},"9.1":{"title":"电机为什么转起来","parent":"9","heads":["9.1.1 定子、转子与气隙里的磁场","9.1.2 绕组接法：星形与三角形","9.1.3 力矩从哪来","9.1.4 转速由什么决定"]},"9.2":{"title":"FOC：把三相电流变成两个直流量","parent":"9","heads":["9.2.1 Clarke 变换：三相变两相","9.2.2 Park 变换：跟着转子一起转","9.2.3 电流环怎样跟踪给定值","9.2.4 SVPWM：三个桥臂怎么合成一个矢量","9.2.5 DPCC：一拍算完的电流控制"]},"9.3":{"title":"硬件误差与补偿","parent":"9","heads":["9.3.1 死区：为了防直通而引入的误差","9.3.2 ADC 采样窗口：什么时候采、采多久","9.3.3 编码器滞后：角度差了多少","9.3.4 齿槽与摩擦：模型之外的力矩"]},"9.4":{"title":"两个现场问题","parent":"9","heads":["9.4.1 运放的噪声，决定了阈值能开多小","9.4.2 用换向时序确定死区下限"]},"9.5":{"title":"小结","parent":"9","heads":[]},"2.1":{"title":"开关变换与伏秒平衡","parent":"2","heads":["2.1.1 为什么短脉冲能产生平稳的直流电压","2.1.2 如何读懂下一张开关电源图"]},"2.2":{"title":"三种基本拓扑","parent":"2","heads":[]},"2.2.1":{"title":"Buck 降压电路","parent":"2.2","heads":["工作原理与电感电流","轻载时的断续导通","占空比上限究竟由谁决定","掉压、损耗与实测排查"]},"2.2.2":{"title":"Boost 升压电路","parent":"2.2","heads":["轻载时的断续导通"]},"2.2.3":{"title":"Buck-Boost 升降压电路","parent":"2.2","heads":["反相拓扑如何搬运电荷","从负载倒推峰值与电容","轻载边界与右半平面零点","四开关为什么要分区调制"]},"2.2.4":{"title":"三种拓扑对比","parent":"2.2","heads":[]},"2.3":{"title":"Ćuk 与连续端口电流","parent":"2","heads":["2.3.1 电路结构","2.3.2 工作原理（两个状态）","2.3.3 从电流连续性到器件选型"]},"2.4":{"title":"LDO 与低噪声供电","parent":"2","heads":["2.4.1 工作原理","2.4.2 LDO 与 Buck 的对比","2.4.3 LDO 的关键参数","2.4.4 PSRR 与噪声","2.4.5 LDO 选型与应用","2.4.6 LDO 与 DC-DC 的组合"]},"2.5":{"title":"反激变换器","parent":"2","heads":["2.5.1 为什么需要反激","2.5.2 反激的工作原理","2.5.3 退磁时间怎样决定输出与应力","2.5.4 怎样从波形辨认连续和断续模式","2.5.5 RCD 钳位电路","2.5.6 反激的优缺点","2.5.7 反激的设计流程","2.5.8 从一个 24 W 例子验证断续导通"]},"2.6":{"title":"正激、推挽与桥式变换","parent":"2","heads":["2.6.1 正激变换器如何传能和复位","2.6.2 推挽如何使磁通往返变化","2.6.3 半桥如何用分压中点降低开关耐压","2.6.4 全桥如何利用完整母线电压","2.6.5 按约束选择隔离拓扑"]},"2.7":{"title":"PFC 与输入电流整形","parent":"2","heads":["2.7.1 从整流桥的电流波形说起","2.7.2 主动 PFC 要做的事","2.7.3 三个时间尺度看 PFC 的工作","2.7.4 器件参数越界时会发生什么","2.7.5 控制架构为什么长这样","2.7.6 一个实际电路","2.7.7 小结"]},"2.8":{"title":"PFC 后级与 LLC 谐振","parent":"2","heads":["2.8.1 PFC 把输入整理好之后，难题才真正开始","2.8.2 谐振腔如何把方波滤成正弦波","2.8.3 增益曲线：为什么工作点要落在谐振点附近","2.8.4 母线不是理想电压源","2.8.5 磁性元件的设计顺序","2.8.6 常见问题：从轻载失控到容性区","2.8.7 小结","从整流桥折算到谐振腔"]},"2.9":{"title":"按需求选择拓扑","parent":"2","heads":[]},"2.10":{"title":"Buck 功率级与元件选型","parent":"2","heads":["2.10.1 场景判断","2.10.2 同步与二极管续流损耗","2.10.3 并联 MOS 方案","2.10.4 Buck 的电感与电容选择","2.10.5 Buck 的输入电容"]},"2.11":{"title":"磁性元件设计","parent":"2","heads":["2.11.1 从电路需求到磁参数","2.11.2 磁芯选择：面积积法","2.11.3 匝数与气隙","2.11.4 线径、趋肤效应与并绕","2.11.5 损耗与温升估算","2.11.6 绕制工艺、漏感与分布电容","2.11.7 绝缘、安规与耐压","2.11.8 反激变压器的工程校核"]},"2.12":{"title":"开关损耗与频率选择","parent":"2","heads":["2.12.1 从电压和电流交叠估算开关损耗","2.12.2 开关损耗的定量估算","2.12.3 软开关（ZVS/ZCS）","2.12.4 驱动损耗"]},"2.13":{"title":"效率与热损耗预算","parent":"2","heads":["2.13.1 效率的分解","2.13.2 效率优化","2.13.3 效率曲线"]},"2.14":{"title":"Buck 波形与纹波测试","parent":"2","heads":["2.14.1 谐振现象","2.14.2 纹波测试要点","2.14.3 测试安全与注意事项"]},"2.15":{"title":"常见失效与排查","parent":"2","heads":["2.15.1 效率不达标","2.15.2 纹波大","2.15.3 环路不稳定","2.15.4 温升过高","2.15.5 输入支路与保护配合","2.15.6 启动、软启动与预偏置","2.15.7 轻载效率与工作模式","2.15.8 布局与走线","2.15.9 反馈与采样网络","2.15.10 热设计与降额","2.15.11 EMC 与滤波","2.15.12 测试、调试与量产"]},"2.16":{"title":"从规格到样机验收","parent":"2","heads":["2.16.1 需求分析","2.16.2 拓扑选择","2.16.3 参数计算","2.16.4 元件选型","2.16.5 环路设计","2.16.6 布局与验证","2.16.7 设计流程总结"]},"2.17":{"title":"本章小结","parent":"2","heads":[]},"5.1":{"title":"MOSFET 的结构与工作区","parent":"5","heads":["5.1.1 结构","5.1.2 工作原理：栅压如何建立导电沟道","5.1.3 三个工作区"]},"5.2":{"title":"工艺与材料：从硅到宽禁带","parent":"5","heads":["5.2.1 硅基 MOSFET 的工艺演进","5.2.2 宽禁带材料的物理优势","5.2.3 SiC MOSFET","5.2.4 GaN HEMT","5.2.5 IGBT 与 MOSFET 的边界","5.2.6 工艺 → 性能指标对照表","5.2.7 按器件类型区分用途"]},"5.3":{"title":"规格书参数详解","parent":"5","heads":["5.3.1 极限值（Limiting values）","5.3.2 静态特性","5.3.3 动态特性","5.3.4 体二极管","5.3.5 热特性","5.3.6 雪崩特性"]},"5.4":{"title":"Qgd（米勒电荷）与 Miller 效应","parent":"5","heads":["5.4.1 栅极电荷曲线的三段","5.4.2 米勒平台的形成机理","5.4.3 Qgd 的影响"]},"5.5":{"title":"Cgs / Ciss 与开关时间","parent":"5","heads":[]},"5.6":{"title":"不同工况下看重哪些参数","parent":"5","heads":[]},"5.7":{"title":"规格书分析：HGN033N10SH（100 V N-MOS）","parent":"5","heads":["5.7.1 P1：特性、封装、极限值","5.7.2 P2：静态 / 动态 / 体二极管特性","5.7.3 P3：输出特性、转移特性、RDS(on) 曲线","5.7.4 P4：栅极电荷、电容、SOA、热阻","5.7.5 用这颗管子做一个算例"]},"5.8":{"title":"SOA 曲线的解读","parent":"5","heads":["5.8.1 为什么区域 (5) 会&quot;凹进去&quot;","5.8.2 SOA 的温度降额"]},"5.9":{"title":"MOS 损耗计算","parent":"5","heads":["5.9.1 先理解：MOS 的损耗从哪来","5.9.2 导通损耗：沟道电阻上的焦耳热","5.9.3 开关损耗：V-I 交叠的那段","5.9.4 驱动损耗：给栅极电容充电的能量","5.9.5 输出电容损耗：Coss 的充放电","5.9.6 死区体二极管损耗","5.9.7 总损耗与结温"]},"5.10":{"title":"雪崩参数（深入）","parent":"5","heads":["5.10.1 什么是雪崩","5.10.2 电源连接方式为什么会改变雪崩能量","5.10.3 单次额定值与重复应力"]},"5.11":{"title":"PMOS 与 NMOS","parent":"5","heads":["5.11.1 沟道与驱动极性","5.11.2 用途区别"]},"5.12":{"title":"按用途选型","parent":"5","heads":[]},"5.13":{"title":"选型流程总结","parent":"5","heads":[]},"8.1":{"title":"测试为什么是设计的一部分","parent":"8","heads":[]},"8.2":{"title":"稳态指标：效率、纹波与调整率","parent":"8","heads":["8.2.1 效率","8.2.2 输出纹波","8.2.3 负载调整率与线性调整率"]},"8.3":{"title":"动态、保护与热","parent":"8","heads":["8.3.1 负载瞬态","8.3.2 保护","8.3.3 温升"]},"8.4":{"title":"EMI 与 EMC","parent":"8","heads":["8.4.1 三个概念与一个模型","8.4.2 传导发射","8.4.3 辐射发射","8.4.4 抗扰度与标准"]},"8.5":{"title":"信号完整性：导线不是理想连接","parent":"8","heads":["8.5.1 上升沿决定了你看到的频率","8.5.2 什么时候必须把它当传输线","8.5.3 反射与终端","8.5.4 串扰与回流路径","8.5.5 眼图与抖动"]},"8.6":{"title":"电源完整性：把 PDN 当成一个阻抗","parent":"8","heads":["8.6.1 目标阻抗","8.6.2 电容不是理想电容","8.6.3 选型与摆放","8.6.4 测量","8.6.5 平面与过孔"]},"8.7":{"title":"SI 与 PI 在同一个问题上会合","parent":"8","heads":[]},"8.8":{"title":"测试流程与治具","parent":"8","heads":[]},"8.9":{"title":"优化方向","parent":"8","heads":[]},"8.10":{"title":"小结","parent":"8","heads":[]},"6.1":{"title":"电机的工作原理","parent":"6","heads":["6.1.1 常见电机类型","6.1.2 换向原理：为什么需要&quot;三相 120°&quot;"]},"6.2":{"title":"硬件环路设计的三个部分","parent":"6","heads":["6.2.1 栅极驱动参数","6.2.1.1 驱动电流与 Rg 决定 dV/dt","6.2.1.2 快驱动引起 Miller 振荡的原因（核心）","6.2.1.3 dV/dt 与开关损耗的权衡","6.2.1.4 死区时间","6.2.1.5 Miller 钳位与负压关断","6.2.1.6 驱动芯片选型要点","6.2.2 半桥参数","6.2.3 Layout 功率回流"]},"6.3":{"title":"栅极电荷与漏源电压的变化","parent":"6","heads":[]},"6.4":{"title":"Miller 振荡的电路本质","parent":"6","heads":[]},"6.5":{"title":"GS 振铃（栅极振铃）的详细分析","parent":"6","heads":["6.5.1 现象","6.5.2 Vgs 为什么振铃","6.5.3 谐振频率与阻尼","6.5.4 与 Miller 平台的区别与联系","6.5.5 危害","6.5.6 抑制方法","6.5.7 分析示例"]},"6.6":{"title":"设计流程 checklist","parent":"6","heads":[]},"4.1":{"title":"为什么从\"环路\"角度看开关电源","parent":"4","heads":["4.1.1 固定占空比为什么站不住","4.1.2 一圈环路是怎样闭合的","4.1.3 精度、稳定、速度：三个互相牵制的指标"]},"4.2":{"title":"环路建模：从开关波形到小信号模型","parent":"4","heads":["4.2.1 开关电路为什么必须先平均、再线性化","4.2.2 把一个开关周期平均掉","4.2.3 小信号线性化：工作点附近的第一次近似","4.2.4 三个受控源从哪里来","4.2.5 功率级传递函数 Gvd(s)","4.2.6 Boost 与 Buck-Boost 的平均模型","4.2.7 更一般的推导：状态空间平均与规范模型","4.2.8 电容 ESR 与电感 DCR：寄生参数把曲线改成了什么样","4.2.9 把传递函数读成斜率与相位：Bode 图回顾"]},"4.3":{"title":"稳定性分析","parent":"4","heads":["4.3.1 负反馈把传递函数改成了什么样","4.3.2 1/(1+T) 为什么决定了一切","4.3.3 扰动绕环路走一圈会怎样","4.3.4 从 Bode 图读出裕度","4.3.5 相位裕度落到阶跃响应上是什么样","4.3.6 右半平面零点：幅频看不见的相位债","4.3.7 高频极点与采样延迟：带宽的天花板","4.3.8 什么时候才真的需要奈奎斯特判据"]},"4.4":{"title":"补偿器设计","parent":"4","heads":["4.4.1 环路缺的那一环，只能由补偿器补上","4.4.2 三种基本形态：超前、滞后、以及两者的叠加","4.4.3 Type I / II / III：同一件事的三种叫法","4.4.4 超前补偿：先把相位抬起来，再把高频压回去","4.4.5 滞后补偿：用积分换取零静差","4.4.6 组合补偿：两个零点对付两个极点","4.4.7 一个 12 V 到 5 V 的算例","4.4.8 从传递函数到电路：运放加 RC 怎么长出来","4.4.9 几条不能越的边界","读出超前网络的相位峰值"]},"4.5":{"title":"环路测量与验证","parent":"4","heads":["4.5.1 纸面裕度与实物裕度之间差着什么","4.5.2 电压注入：在反馈通路上开一道口子","4.5.3 电流注入、测不了的环路，以及几条操作纪律","4.5.4 一条 Bode 曲线怎么读","4.5.5 单点测量不够：全工况与仿真"]},"4.6":{"title":"环路设计流程","parent":"4","heads":["4.6.1 先把被控对象拿到手","4.6.2 穿越频率定在哪里","4.6.3 把相位补回来","4.6.4 验证不止相位裕度","4.6.5 实测回来之后改什么","4.6.6 怎样用实测结果修正模型","4.6.7 七类故障的因果链"]},"4.7":{"title":"一阶系统与二阶系统","parent":"4","heads":["4.7.1 一阶：一个储能元件，一条指数曲线","4.7.2 二阶：两个储能元件之间的能量往返","4.7.3 阶数、阻尼比与相位裕度是同一件事","4.7.4 回到 Buck：33 µH 与 330 µF 构成的二阶环节"]},"0.1":{"title":"为什么要先学这些数学","parent":"0","heads":[]},"0.2":{"title":"复数与相量","parent":"0","heads":["0.2.1 一个平方为 −1 的数","0.2.2 乘法为什么是&quot;缩放加旋转&quot;","0.2.3 欧拉公式：把旋转写成指数","0.2.4 相量：只留下幅值和相位","0.2.5 阻抗：把 jω 塞进欧姆定律","0.2.6 用阻抗分压看一次 RC 低通"]},"0.3":{"title":"三角函数与正弦稳态","parent":"0","heads":["0.3.1 一条正弦由三个数决定","0.3.2 相位差决定功率往哪走","0.3.3 相位差就是时间差","0.3.4 有效值（RMS）：为什么除以 √2","0.3.5 为什么偏偏用正弦做基准"]},"0.4":{"title":"微积分","parent":"0","heads":["0.4.1 导数：变化率","0.4.2 积分：累积","0.4.3 微分方程：动态系统的语言","0.4.4 一次 RC 充电的完整求解"]},"0.5":{"title":"一阶系统","parent":"0","heads":["0.5.1 判据在结构，不在曲线","0.5.2 从 KVL 到传递函数：一条不依赖输入的路","0.5.3 阶跃响应：63% 与五个 τ","0.5.4 频率响应：一个转折点，两条渐近线","0.5.5 截止频率为什么定在 −3 dB","0.5.6 硬件中的一阶系统"]},"0.6":{"title":"二阶系统","parent":"0","heads":["0.6.1 两个储能元件，能量可以来回倒","0.6.2 从 KVL 到标准形式","0.6.3 ζ 落在哪个区间，决定它像什么","0.6.4 超调量与振铃","0.6.5 谐振峰：自然频率附近的放大","0.6.6 硬件中的二阶系统"]},"0.7":{"title":"拉普拉斯变换","parent":"0","heads":["0.7.1 定义：给每个复频率配一个权重","0.7.2 微分为什么变成乘法","0.7.3 常用变换对","0.7.4 传递函数是电路自己的属性","0.7.5 同一件事的第二条路","0.7.6 s 平面：为什么“左”就是稳定","0.7.7 极点和零点各自管什么","0.7.8 稳定性就是极点落在哪半边"]},"0.8":{"title":"傅里叶变换","parent":"0","heads":["0.8.1 周期信号拆成谐波","0.8.2 方波为什么谐波丰富","0.8.3 非周期信号与连续谱","0.8.4 傅里叶是拉普拉斯在虚轴上的切片","0.8.5 傅里叶落到电路上"]},"0.9":{"title":"频率响应与 Bode 图","parent":"0","heads":["0.9.1 把 s 换成 jω 得到什么","0.9.2 为什么用对数坐标","0.9.3 极点与零点在图上留下的痕迹","0.9.4 Buck 的输出滤波器长什么样","0.9.5 在 Bode 图上量品质因数 Q"]},"0.10":{"title":"数学与硬件的对应","parent":"0","heads":[]},"0.11":{"title":"本章小结","parent":"0","heads":[]},"pwm":{"title":"电机驱动的 PWM 边界","parent":"6","heads":["先判定上下管会不会直通","再给最窄脉冲留出采样时间","三相调制怎样保住可测窗口","从占空比到定时器计数值"]},"motors":{"title":"电机种类与选型","parent":"me","heads":["先看磁场从哪里来","永磁同步、无刷直流和感应电机","步进、磁阻与伺服","把机械负载折算到电机"]},"foc":{"title":"FOC 算法架构","parent":"sw","heads":["一次指令怎样到达三相桥","上电状态机和电角度","电流采样与 Clarke、Park","从转矩指令到双 PI","电压圆、抗饱和与 SVPWM","一次快速中断的执行顺序","调试时怎样定位错误"]},"isr":{"title":"实时控制与中断调度","parent":"sw","heads":["怎样确定计算截止时间","任务之间怎样共享数据","怎样复现偶发抖动"]},"gear":{"title":"减速器与负载惯量","parent":"me","heads":["为什么惯量按速比平方折算","计算一次加速","减速比增大总是更好吗","工作循环与等效转矩"]},"architecture":{"title":"机器人硬件架构：从末端任务到整机验收","parent":"hw","heads":["从一条动作描述得到可核算的关节规格","把力、能量和信息画在同一张图上","什么时候把驱动放到关节里","用一次验收把计算闭合"]},"energy":{"title":"整机供电：电池、预充、配电与制动回馈","parent":"hw","heads":["从母线预充到支路配电","上电瞬间为何要区分峰值、能量与重试","制动能量能否全部留在电容里"]},"kinematics":{"title":"多轴机械臂：从末端轨迹反推关节载荷","parent":"me","heads":["改变肘角，观察哪一个关节最吃力","靠近奇异位置，速度和力为什么表现不同","把轨迹转成电机的时间序列"]},"mobile":{"title":"移动底盘：驱动力、坡道与轮速分配","parent":"me","heads":["把坡度与加速度同时计入","左右轮指令怎样生成转弯半径","下坡和停车怎样影响母线"]},"network":{"title":"分布式关节：通信、时钟与线束","parent":"hw","heads":["先核算帧在总线上占多久","接线图必须包含参考电位与终端","失联后怎样避免执行过期命令"]},"sensing":{"title":"关节传感器与模拟前端","parent":"hw","heads":["双向电流如何映射到单电源 ADC","采到的是稳定值还是开关边沿","编码器精度与关节力矩不是同一个量"]},"structure":{"title":"关节结构：连杆、轴承、连接与精度","parent":"me","heads":["为什么两只轴承的载荷会超过工件重量","末端误差到底消耗在哪一段","装配与温升怎样破坏图纸精度"]},"transmission":{"title":"关节传动：减速器、回差与柔性","parent":"me","heads":["从齿面运动理解传动形式","反向时，先走掉的是间隙还是弹性","为什么提高位置增益反而振动"]},"validation":{"title":"热设计、故障响应与整机验证","parent":"hw","heads":["将电路损耗换成外壳和结温","从故障发生追踪到机械运动停止"]}}</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js?v=447e500c8d"></script><script src="web/models.js?v=87d7996499"></script><script src="web/physical.js?v=4fd88c8ce9"></script><script src="web/bench.js?v=f4fcdc027d"></script><script src="web/engineering.js?v=9ec753b947"></script><script src="web/labs.js?v=32bff3afe9"></script><script src="web/waves.js?v=a827bc2ff0"></script><script src="web/matter.js?v=055b23bbbf"></script><script src="web/signals.js?v=9c52395844"></script><script src="web/motion.js?v=db5fed25a5"></script><script src="web/experiments.js?v=6951c46e8b"></script><script src="web/stages.js?v=44a25e51af"></script><script src="web/player.js?v=52cb0cd691"></script><script src="web/app.js?v=b983f2cb18"></script></body></html>
