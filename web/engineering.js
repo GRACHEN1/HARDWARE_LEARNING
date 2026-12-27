@@ -185,7 +185,11 @@ function engineering(el, key) {
         for (let i = 0; i < 16; i++) {
           if (i < x * 1.6) {
             text(144 + i * 18, 65, "+", "white");
-            if (x > 2.5) circle(149 + i * 17, 101, 2.5, "#fff");
+            if (x > 2.5)
+              s +=
+                '<circle class="carrier" cx="' +
+                (149 + i * 17) +
+                '" cy="100" r="2.6" fill="#fff"/>';
           }
         }
         for (let i = 0; i < 12; i++) {
@@ -210,7 +214,7 @@ function engineering(el, key) {
           "平面单元示意，假设 VTH = 2.5 V。" +
           (x <= 2.5
             ? "未达到强反型条件，仍可能存在亚阈值电流。"
-            : `过驱动电压 ${fmt(x - 2.5)} V。${x <= 2.6 ? "漏端可能夹断。" : "小 VDS 下形成连续沟道。"}`);
+            : `白点表示电子由源极漂移至漏极，约定漏极电流方向相反。过驱动电压 ${fmt(x - 2.5)} V。${x <= 2.6 ? "漏端可能夹断。" : "小 VDS 下形成连续沟道。"}`);
         break;
       }
       case "arm":

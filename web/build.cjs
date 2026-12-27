@@ -213,7 +213,7 @@ fs.writeFileSync(
     pages +
     "<script>const db=" +
     JSON.stringify(meta).replaceAll("<", "\\u003c") +
-    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/waves.js"></script><script src="web/signals.js"></script><script src="web/motion.js"></script><script src="web/player.js"></script><script src="web/app.js"></script></body></html>',
+    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/waves.js"></script><script src="web/matter.js"></script><script src="web/signals.js"></script><script src="web/motion.js"></script><script src="web/player.js"></script><script src="web/app.js"></script></body></html>',
 );
 const html = fs.readFileSync("index.html", "utf8");
 fs.writeFileSync(

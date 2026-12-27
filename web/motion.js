@@ -74,7 +74,41 @@ function motionScene(key, state, phase) {
     labels = modes;
     note = info;
   };
-  if (["buck", "boost", "inv", "pfc"].includes(key)) {
+  if (key === "sync") {
+    H(
+      "同步 Buck · 正电流的换流过程",
+      ["上管供电", "死区续流", "下管接管"],
+      [
+        "高侧导通，电感左端接近输入电压，电流向右增加。",
+        "两管都关断。开关节点下降，低侧体二极管先向上承接电流，电流仍然向右。",
+        "低侧沟道导通，正向电感电流经低侧从源极流向漏极。若沟道压降低于体二极管压降，二极管基本退出导通。",
+      ],
+    );
+    art =
+      path(
+        "M38 212V38H148V63M148 95V149M148 181V212H38M148 121H256M336 121H424V212H148M215 121V212",
+      ) +
+      src(38) +
+      sw(148, 79, "QH", state === 0) +
+      sw(148, 165, "QL", state === 2) +
+      diode(215, 165, -90, state === 1 ? b : m) +
+      coil(256, 121) +
+      tx(295, 94, "L") +
+      load(424, 165) +
+      tx(53, 25, "Vin") +
+      tx(408, 98, "Vo") +
+      tx(253, 171, "D");
+    art += flow(
+      [
+        "M38 212V38H148V121H424V212H38",
+        "M215 212V121H424V212H215",
+        "M148 212V121H424V212H148",
+      ][state],
+      state === 0 ? a : b,
+      6,
+    );
+    art += tx(238, 246, "主导电回路 · 省略输出旁路电容", m, 15);
+  } else if (["buck", "boost", "inv", "pfc"].includes(key)) {
     const buck = key === "buck",
       boost = key === "boost" || key === "pfc";
     H(

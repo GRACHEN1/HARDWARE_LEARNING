@@ -5,7 +5,14 @@ const fs = require("node:fs"),
 process.chdir(__dirname + "/..");
 const html = fs.readFileSync("index.html", "utf8");
 const context = vm.createContext({});
-for (const file of ["art", "engineering", "waves", "signals", "motion"]) {
+for (const file of [
+  "art",
+  "engineering",
+  "waves",
+  "matter",
+  "signals",
+  "motion",
+]) {
   vm.runInContext(fs.readFileSync("web/" + file + ".js", "utf8"), context, {
     filename: file + ".js",
   });
@@ -14,6 +21,16 @@ const ids = new Set(
   [...html.matchAll(/<template id="p-([^"]+)"/g)].map((m) => m[1]),
 );
 const scenes = [...html.matchAll(/data-scene="(\w+)"/g)].map((m) => m[1]);
+for (const [frequency, expected] of [
+  [1000, 1],
+  [100000, 0.414],
+  [1000000, 0.004],
+]) {
+  const { data, depth } = context.copperProfile(frequency);
+  assert(Math.abs(Math.hypot(...data[0]) - expected) < 0.001);
+  assert(Math.abs(Math.hypot(...data[40]) - 1) < 1e-8);
+  assert(Math.abs(depth * Math.sqrt(frequency) - 66.01) < 0.02);
+}
 let modes = 0;
 for (const k of scenes) {
   const labels = context.motionScene(k, 0, 0).labels;

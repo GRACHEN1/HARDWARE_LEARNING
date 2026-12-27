@@ -78,7 +78,8 @@ function signalScene(key, state, t, h) {
     let N = state === 2 ? 5 : state === 1 ? 2 : 1;
     art =
       path("M44 109V40H158M238 40H423M44 109H423M330 40V60M330 92V109") +
-      src(44, 74) +
+      dot(44, 74, 21, "#2a4863") +
+      tx(44, 80, "∿", a, 23) +
       tx(86, 25, "Vin", a) +
       tx(416, 25, "Vo", b);
     if (pi)
@@ -102,38 +103,105 @@ function signalScene(key, state, t, h) {
         path("M330 60V71M330 81V92") +
         cap(330, 76) +
         tx(360, 80, pi ? "C2" : "C");
-    if (state === 3) {
-      const [mh, ph] = response(5);
-      const mixed = (x, out) =>
-        0.68 * (out ? mag : 1) * sin(F * (x - t) - (out ? phi : 0)) +
-        0.32 * (out ? mh : 1) * sin(25 * F * (x - t) - (out ? ph : 0));
-      art +=
-        wave((u) => mixed(u, false), 24, 175, 432, 43, a) +
-        wave((u) => mixed(u, true), 24, 175, 432, 43, b) +
-        tx(
-          236,
-          249,
-          "低频增益 " + mag.toFixed(3) + "  ·  高频增益 " + mh.toFixed(3),
+    // Right edge is the present. With a normalized load, R*iC = Q*k*|H|*cos(wt+phi).
+    const oscillators =
+      state === 3
+        ? [
+            [0.68, 0.2, 1],
+            [0.32, 5, 25],
+          ]
+        : [[1, [0.2, 1, 5][state], 1]];
+    const tones = oscillators.map(([amplitude, k, n]) => {
+      const [gain, phase] = response(k);
+      return { amplitude, k, n, gain, phase };
+    });
+    const instant = (u, output) =>
+      tones.reduce(
+        (sum, z) =>
+          sum +
+          z.amplitude *
+            (output ? z.gain : 1) *
+            sin(
+              F * (z.n * t + z.n * (u - 1) * (state === 3 ? 1 : N)) +
+                (output ? z.phase : 0),
+            ),
+        0,
+      );
+    const vin = instant(1, false),
+      vo = instant(1, true),
+      vc = hp ? vin - vo : vo;
+    let ic = hp ? vo : vin - vo,
+      il = ic,
+      i1 = 0;
+    if (lc) {
+      ic = tones.reduce(
+        (s, z) =>
+          s +
+          z.amplitude *
+            z.k *
+            Math.SQRT1_2 *
+            z.gain *
+            cos(F * z.n * t + z.phase),
+        0,
+      );
+      il = ic + vo;
+      if (pi)
+        i1 = tones.reduce(
+          (s, z) => s + z.amplitude * z.k * Math.SQRT1_2 * cos(F * z.n * t),
+          0,
         );
-    } else {
-      art +=
-        path("M23 175H457", m, 1, "3 6") +
-        wave((u) => sin(F * (N * u - t)), 24, 175, 432, 43, a) +
-        wave((u) => mag * sin(F * (N * u - t) - phi), 24, 175, 432, 43, b);
-      art += tx(
-        236,
-        249,
-        "幅值比 " +
-          mag.toFixed(3) +
-          "   ·   相位 " +
-          ((phi * 360) / F).toFixed(1) +
-          "°",
-        w,
+    }
+    function indicate(x, y, u, v, i, c) {
+      if (Math.abs(i) < 0.015) return "";
+      return (
+        '<g opacity="' +
+        Math.min(1, 0.3 + Math.abs(i)) +
+        '">' +
+        (i > 0 ? arrow(x, y, u, v, c) : arrow(u, v, x, y, c)) +
+        "</g>"
       );
     }
+
+    art +=
+      indicate(53, 40, 95, 40, il + i1, a) +
+      indicate(245, 40, 302, 40, il, a) +
+      indicate(291, 109, 152, 109, il, b);
+    if (pi) art += indicate(111, 43, 111, 67, i1, violet);
+    if (lc) art += indicate(357, 40, 404, 40, vo, b);
+    if (!hp) art += indicate(330, 44, 330, 64, ic, violet);
+    else art += indicate(330, 44, 330, 59, ic, b);
+    const pol = vc > 0 ? "+" : "−",
+      other = vc > 0 ? "−" : "+";
+    if (Math.abs(vc) > 0.02)
+      art += hp
+        ? tx(179, 30, pol, violet, 15) + tx(218, 30, other, violet, 15)
+        : tx(301, 71, pol, violet, 16) + tx(301, 92, other, violet, 16);
+    art +=
+      path("M23 175H457", m, 1, "3 6") +
+      wave((u) => instant(u, false), 24, 175, 432, 43, a) +
+      wave((u) => instant(u, true), 24, 175, 432, 43, b) +
+      dot(456, 175 - 43 * vin, 5, a) +
+      dot(456, 175 - 43 * vo, 4.5, b);
+    art += tx(
+      236,
+      249,
+      state === 3
+        ? "低频增益 " +
+            mag.toFixed(3) +
+            " · 高频增益 " +
+            response(5)[0].toFixed(3)
+        : "幅值比 " +
+            mag.toFixed(3) +
+            " · 相位 " +
+            ((phi * 360) / F).toFixed(1) +
+            "°",
+      w,
+    );
     note[state] += lc
       ? " 模型取理想源、阻性负载与 Q=0.707。" +
-        (pi ? "输入电容改变源电流，理想电压源下不改变后级增益。" : "")
+        (pi
+          ? "这里 C1=C2，输入电容改变源电流，理想电压源下不改变后级增益。"
+          : "")
       : " 频率按 1/(2πRC) 归一化。";
   } else if (key === "reflection") {
     H(
@@ -517,6 +585,6 @@ function signalScene(key, state, t, h) {
         tx(x, 235, Math.round(300 * t * (j ? 1 : i)) + " r/min", c, 18);
     }
     note[state] += " 两轴在相同时间内匀加速，转动按比例慢放。";
-  } else return waveScene(key, state, t, h);
+  } else return matterScene(key, state, t, h);
   return { title, labels, note, art, live, period };
 }

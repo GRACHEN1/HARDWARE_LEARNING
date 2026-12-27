@@ -1371,3 +1371,28 @@ footer .row strong {
     overflow-wrap: anywhere;
   }
 }
+
+.screen input[type="range"] {
+  display: block;
+  margin: 0 auto 12px;
+  width: 85%;
+  max-width: 448px;
+  accent-color: #63e2ce;
+  height: 24px;
+  cursor: ew-resize;
+}
+
+@keyframes carrierDrift {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+.carrier {
+  animation: carrierDrift 0.7s linear infinite;
+}
+.lab[data-lab="channel"] .viz svg {
+  overflow: hidden;
+}

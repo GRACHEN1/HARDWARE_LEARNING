@@ -7,8 +7,10 @@ function mountScene(el) {
     initial = motionScene(key, 0, 0);
   if (!initial) throw Error(key);
   const { title, labels, period, live } = initial;
+  const paired = key === "wire" || key === "skin_effect";
+
   let manual = false,
-    i = 0,
+    i = paired ? 1 : 0,
     time = 0,
     last = 0,
     handle,
@@ -21,10 +23,60 @@ function mountScene(el) {
     modes = [...el.querySelectorAll(".modes button")],
     control = el.querySelector(".pauseMotion"),
     caption = el.querySelector("p");
+  let seek;
+  if (
+    live &&
+    [
+      "low",
+      "high",
+      "lcfilter",
+      "pifilter",
+      "wire",
+      "nearwire",
+      "crosscap",
+      "store",
+      "ramp",
+      "sample",
+      "startup",
+      "spring",
+      "lcEnergy",
+      "core",
+      "relay",
+      "junction",
+      "avalanche",
+      "recover",
+      "miller",
+      "gate",
+      "injection",
+      "highgate",
+      "rotorLag",
+      "servo",
+      "motor",
+      "skin_effect",
+    ].includes(key)
+  ) {
+    seek = document.createElement("input");
+    seek.type = "range";
+    seek.min = 0;
+    seek.max = 999;
+    seek.value = 0;
+    seek.setAttribute("aria-label", "拖动暂停，逐帧查看" + title);
+    seek.title = "拖动暂停，逐帧查看";
+    seek.addEventListener("input", () => {
+      paused = true;
+      time = (period * Number(seek.value)) / 1000;
+      paint(false);
+      update();
+    });
+    el.querySelector(".screen").append(seek);
+  }
+  const canvas = document.createElement("div");
+  svg.prepend(canvas);
   function paint(full) {
+    if (seek) seek.value = Math.round((time / period) * 1000);
     const scene = motionScene(key, i, time / period);
-    svg.innerHTML = `<svg viewBox="0 0 480 266" role="img" aria-label="${title} · ${labels[i]}">${scene.art}</svg>`;
-    if (paused || !visible) svg.firstChild.pauseAnimations();
+    canvas.innerHTML = `<svg viewBox="0 0 480 266" role="img" aria-label="${title} · ${labels[i]}">${scene.art}</svg>`;
+    if (paused || !visible) canvas.firstChild.pauseAnimations();
     if (full) {
       caption.textContent = scene.note[i];
       modes.forEach((m, n) => m.setAttribute("aria-pressed", n === i));
@@ -51,9 +103,9 @@ function mountScene(el) {
     last = 0;
     control.textContent = paused ? "▷ 播放" : "Ⅱ 暂停";
     if (visible && !paused) {
-      svg.firstChild.unpauseAnimations();
+      canvas.firstChild.unpauseAnimations();
       handle = requestAnimationFrame(frame);
-    } else svg.firstChild.pauseAnimations();
+    } else canvas.firstChild.pauseAnimations();
   }
   control.onclick = () => {
     paused = !paused;
@@ -64,11 +116,21 @@ function mountScene(el) {
       (btn.onclick = () => {
         manual = true;
         i = j;
-        time = 0;
+        if (!seek) time = 0;
         paint(true);
         update();
+        if (paired)
+          el.dispatchEvent(
+            new CustomEvent("frequency", { bubbles: true, detail: j }),
+          );
       }),
   );
+  if (paired)
+    el.addEventListener("pair", (e) => {
+      i = e.detail;
+      paint(true);
+      update();
+    });
   if (!live) {
     const auto = document.createElement("button");
     auto.className = "auto";
@@ -183,6 +245,16 @@ function playback(el) {
   }
 }
 function installMotion(a) {
+  function syncFreq(event) {
+    a.querySelectorAll(
+      '[data-scene="wire"],[data-scene="skin_effect"]',
+    ).forEach((el) => {
+      if (el !== event.target)
+        el.dispatchEvent(new CustomEvent("pair", { detail: event.detail }));
+    });
+  }
+  a.addEventListener("frequency", syncFreq);
+  activeMotion.push(() => a.removeEventListener("frequency", syncFreq));
   a.querySelectorAll("[data-scene]").forEach(mountScene);
   a.querySelectorAll('.lab:not([data-lab="switch"]),.calculation').forEach(
     (el) => {
