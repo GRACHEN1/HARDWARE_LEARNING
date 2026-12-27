@@ -189,9 +189,12 @@ function reader(k) {
 }
 function go(i) {
   const lab = /^lab(\d+)$/.exec(i);
-  let h = lab
-    ? $("article").querySelectorAll(".bench,.lab")[Number(lab[1])]
-    : $("article").querySelectorAll("h2,h3,h4")[i];
+  let h =
+    i === "drive"
+      ? $(".focLab")
+      : lab
+        ? $("article").querySelectorAll(".bench,.lab")[Number(lab[1])]
+        : $("article").querySelectorAll("h2,h3,h4")[i];
   if (h)
     h.scrollIntoView({
       behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
@@ -231,6 +234,7 @@ function render() {
     );
     a.querySelectorAll(".lab").forEach(lab);
     installMotion(a);
+    if (a.querySelector(".focLab")) mountDrive(a.querySelector(".focLab"));
     if (models[k]) {
       let chart =
         a.querySelector("[data-model-place]") ||
@@ -266,7 +270,15 @@ function render() {
           "</a>",
       )
       .join("");
-    if (demos) toc = '<div class="demoLinks">' + demos + "</div>" + toc;
+    if (demos)
+      toc =
+        '<div class="demoLinks">' +
+        (k === "foc"
+          ? '<a class="demoLink" href="#foc~drive">▶ FOC 全流程联动</a>'
+          : "") +
+        demos +
+        "</div>" +
+        toc;
     if (toc) {
       $(".toc").innerHTML = "<b>本页目录</b>" + toc;
       $("#mobile").insertAdjacentHTML("beforeend", toc);

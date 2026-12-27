@@ -8,6 +8,7 @@ const context = vm.createContext({});
 for (const file of [
   "art",
   "engineering",
+  "foc",
   "models",
   "physical",
   "bench",
@@ -21,6 +22,51 @@ for (const file of [
     filename: file + ".js",
   });
 }
+// Check the same controller and averaged plant used by the browser.
+const drive = vm.runInContext("FocDrive", context);
+const closeTo = (a, b, tol = 1e-8) =>
+  assert(Math.abs(a - b) < tol, a + " vs " + b);
+const atZero = drive.sample(drive.initial(), drive.defaults);
+assert.deepEqual(Array.from(atZero.adc), [2048, 2478, 1618]);
+assert.equal(atZero.pwm.sector, 1);
+closeTo(atZero.torque, 0.6);
+closeTo(atZero.pwm.duty[0], 0.45325, 0.00001);
+for (let i = 0; i < 360; i++) {
+  const a = (i * Math.PI) / 180;
+  const input = [13 * Math.cos(a), 13 * Math.sin(a)];
+  const pwm = drive.modulate(input, 24);
+  assert(pwm.duty.every((d) => d >= 0.03 && d <= 0.97));
+  closeTo(pwm.t1 + pwm.t2 + pwm.t0, 1);
+  assert(Math.min(pwm.t1, pwm.t2, pwm.t0) > -1e-10);
+  for (let j = 0; j < 2; j++) closeTo(pwm.applied[j], input[j]);
+  const pair = drive.rotate(drive.clarke(drive.abc(input)), -a);
+  closeTo(pair[0], 13);
+  closeTo(pair[1], 0);
+}
+function response(options, count) {
+  let s = drive.initial(),
+    c = { ...drive.defaults, ...options },
+    f;
+  for (let i = 0; i <= count; i++) {
+    f = drive.sample(s, c);
+    s = f.next;
+    assert(!f.clipped && Number.isFinite(f.torque));
+    assert(f.pwm.duty.every((d) => d >= 0.03 - 1e-9 && d <= 0.97 + 1e-9));
+  }
+  return f;
+}
+closeTo(response({ q: 6, bus: 36 }, 1).q, 4.314, 0.001);
+closeTo(response({ q: 6, bus: 36 }, 80).torque, 0.9, 0.001);
+const biased = response({ angle: 45, bus: 36 }, 1000);
+closeTo(biased.dq[1], 4, 0.01);
+closeTo(biased.torque, 0.6 / Math.sqrt(2), 0.002);
+assert(response({ bus: 16 }, 0).ratio < 1);
+const brake = response({ q: -3 }, 50);
+assert(brake.w > 0 && brake.torque < 0);
+closeTo(response({ d: -3 }, 250).torque, 0.6, 0.001);
+assert(response({ offset: 45 }, 0).curr.reduce((a, b) => a + b, 0) > 0.36);
+assert.equal(html.split('class="focLab"').length, 2);
+assert(html.includes('href="#foc~drive"'));
 const ids = new Set(
   [...html.matchAll(/<template id="p-([^"]+)"/g)].map((m) => m[1]),
 );
@@ -141,7 +187,7 @@ for (const k of scenes) {
 }
 for (const [, path] of html.matchAll(/src="(images\/[^"]+)"/g))
   assert(fs.existsSync(path), path);
-for (const [, id] of html.matchAll(/href="#([^"~]+)(?:~\d+)?"/g))
+for (const [, id] of html.matchAll(/href="#([^"~]+)(?:~(?:\d+|drive))?"/g))
   assert(
     ids.has(id) ||
       [

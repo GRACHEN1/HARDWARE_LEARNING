@@ -1662,3 +1662,298 @@ footer .row strong {
 .bench button[hidden] {
   display: none;
 }
+
+.focLab {
+  container-type: inline-size;
+  scroll-margin-top: 80px;
+  padding: clamp(10px, 1.5vw, 19px);
+  font:
+    14px/1.55 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(ellipse at 25% 14%, #153c54, transparent 70%), #091c30;
+  border-radius: 16px;
+  margin: 24px 0;
+  color: #e1effb;
+  border: 1px solid #29506d;
+}
+.fdHead,
+.fdActions,
+.fdPresets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fdHead strong {
+  font-size: 19px;
+  color: #ecfaff;
+}
+.fdHead span,
+.fdFoot {
+  color: #a7c0d5;
+  font-size: 13px;
+}
+.fdHead button,
+.fdActions span {
+  margin-left: auto;
+}
+.fdActions {
+  margin: 12px 0;
+}
+.fdActions span {
+  color: #59e4ce;
+}
+.focLab button,
+.focLab select {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid #355977;
+  background: #102b44;
+  color: #d1e7f6;
+  cursor: pointer;
+  border-radius: 7px;
+  min-height: 32px;
+  padding: 5px 10px;
+}
+.focLab button:hover,
+.focLab button:focus-visible,
+.focLab button[aria-pressed="true"] {
+  border-color: #55dcca;
+  color: #75f2dc;
+  background: #164444;
+}
+.focLab button[data-act="run"] {
+  background: #55e5c6;
+  color: #072636;
+  font-weight: 650;
+  min-width: 77px;
+}
+.fdKpi,
+.fdParams,
+.fdMain,
+.fdDetail,
+.fdChain {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fdKpi div {
+  background: #061928a8;
+  color: #a7c5db;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.fdKpi b {
+  display: block;
+  color: #eaf6ff;
+  font-size: 21px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.fdKpi div:first-child b {
+  color: #56e1c2;
+}
+.fdKpi .warn {
+  color: #ffbb67;
+}
+.fdMain {
+  grid-template-columns: 1fr 1fr;
+  background: #071a2acc;
+  border-radius: 10px;
+  margin: 9px 0 12px;
+  padding: 6px;
+}
+.fdMain svg,
+.fdDetail svg {
+  width: 100%;
+  display: block;
+}
+.fdParams {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+.fdParams label {
+  display: block;
+  color: #dcecf9;
+  font-size: 14px;
+}
+.fdParams output {
+  color: #77ebd5;
+  float: right;
+  padding: 0;
+  font-size: 14px;
+}
+.fdParams input {
+  width: 100%;
+  display: block;
+  height: 23px;
+  margin: 0;
+  accent-color: #5ce4cc;
+  cursor: ew-resize;
+}
+.fdParams.more {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 22px;
+  margin-bottom: 10px;
+}
+.focLab summary {
+  color: #a7c5db;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 6px 0;
+}
+.fdPresets {
+  margin: 5px 0 8px;
+}
+.fdHint {
+  padding: 8px 12px;
+  border-left: 2px solid #f5b561;
+  background: #0d2a40;
+  color: #cfe3f3;
+  font-size: 13px;
+}
+.fdChain {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 12px 0 8px;
+}
+.fdChain button {
+  padding: 7px 3px;
+  font-size: 13px;
+}
+.fdChain span,
+.fdChain b {
+  display: block;
+}
+.fdChain b {
+  font-weight: 400;
+  font-size: 12px;
+  font-family: Consolas, monospace;
+  color: #a6d2e6;
+}
+.fdDetail {
+  grid-template-columns: 0.95fr 1.2fr;
+  background: #071a2acc;
+  padding: 13px;
+  align-items: center;
+  border-radius: 9px;
+  min-height: 216px;
+}
+.fdMath div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px 0;
+  color: #a9c2d7;
+  font-size: 13px;
+}
+.fdMath b {
+  color: #e2f7ff;
+  font-weight: 550;
+}
+.focLab .fdMath p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b8cedf;
+  margin: 7px 0 0;
+}
+.fdFoot {
+  margin-top: 9px;
+}
+@container (max-width:650px) {
+  .fdMain,
+  .fdDetail {
+    grid-template-columns: 1fr;
+  }
+  .fdMain svg,
+  .fdGraphic svg {
+    max-width: 410px;
+    margin: auto;
+  }
+  .fdKpi {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fdChain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fdChain b {
+    font-size: 11px;
+  }
+  .fdParams,
+  .fdParams.more {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .fdHead span {
+    order: 3;
+    width: 100%;
+  }
+  .fdPresets,
+  .fdActions {
+    gap: 5px;
+  }
+  .focLab button,
+  .focLab select {
+    padding: 6px;
+  }
+}
+@container (max-width:365px) {
+  .fdChain {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fdKpi div {
+    padding: 5px;
+  }
+  .fdKpi b {
+    font-size: 18px;
+  }
+  .fdActions span {
+    margin-left: 0;
+  }
+}
+
+.focLab .fdChain button {
+  display: block;
+  position: relative;
+}
+.fdChain button + button:before {
+  content: "›";
+  position: absolute;
+  left: -6px;
+  top: 25%;
+  color: #7bd8c6;
+  font-size: 16px;
+}
+.fdChain {
+  gap: 10px;
+}
+.fdChain button + button:before {
+  left: -9px;
+}
+.focLab button[data-act="walk"][aria-pressed="true"] {
+  background: #184941;
+  color: #7aebcc;
+}
+.fdActions span {
+  min-width: 76px;
+  text-align: right;
+}
+.fdKpi b.warn {
+  color: #ffb25b;
+}
+@container (max-width:650px) {
+  .focLab .fdChain {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fdChain button + button:before {
+    display: none;
+  }
+  .fdChain button:last-child {
+    grid-column: 1/-1;
+  }
+}
