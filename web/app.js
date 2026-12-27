@@ -3,11 +3,101 @@ const $ = (s) => document.querySelector(s),
   modal = $("dialog");
 const ids = Object.keys(db),
   domains = ["hw", "sw", "me"],
-  featured = ["buck", "bb", "pwm", "foc", "motors", "isr", "gear"];
-const children = (id) =>
-  ids
-    .filter((k) => db[k].parent === id)
-    .sort((a, b) => +featured.includes(b) - +featured.includes(a));
+  featured = [
+    "architecture",
+    "3",
+    "kinematics",
+    "transmission",
+    "structure",
+    "energy",
+    "sensing",
+    "network",
+    "validation",
+    "mobile",
+    "2.2.1",
+    "2.2.3",
+    "pwm",
+    "foc",
+    "motors",
+    "gear",
+    "isr",
+  ];
+const aliases = {
+  buck: "2.2.1",
+  bb: "2.2.3",
+  "timer-clock": "pwm",
+  "duty-cycle": "gear",
+};
+const syllabus = {
+  hw: [
+    "architecture",
+    "0",
+    "1",
+    "2",
+    "energy",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "sensing",
+    "network",
+    "8",
+    "9",
+    "validation",
+  ],
+  me: ["kinematics", "structure", "transmission", "motors", "gear", "mobile"],
+  sw: ["isr", "foc"],
+  refs: ["guide", "terms", "style"],
+  6: ["6.1", "6.2", "6.3", "6.4", "6.5", "pwm", "6.6"],
+};
+const children = (id) => {
+  const ordered = syllabus[id] || [];
+  return [
+    ...ordered,
+    ...ids.filter((k) => db[k].parent === id && !ordered.includes(k)),
+  ];
+};
+const walk = (k) => [k, ...children(k).flatMap(walk)];
+const stages = [
+  ["01", "设计输入", "architecture"],
+  [
+    "02",
+    "运动与载荷",
+    "kinematics",
+    "structure",
+    "transmission",
+    "motors",
+    "gear",
+    "mobile",
+  ],
+  ["03", "基础与供电", "0", "1", "2", "energy", "3"],
+  ["04", "闭环与驱动", "4", "5", "6", "7", "sensing"],
+  ["05", "控制与通信", "isr", "foc", "9", "network"],
+  ["06", "验证与交付", "8", "validation"],
+];
+const sequence = stages.flatMap((s) => s.slice(2).flatMap(walk));
+function course() {
+  return (
+    '<div class="course">' +
+    stages
+      .map(
+        ([n, name, ...parts]) =>
+          "<section><b>" +
+          n +
+          "　" +
+          name +
+          "</b>" +
+          parts
+            .map((k) => '<a href="#' + k + '">' + title(k) + "</a>")
+            .join("") +
+          "</section>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+
 function trail(id) {
   return db[id] ? [...trail(db[id].parent), id] : [];
 }
@@ -27,7 +117,9 @@ function write(k, v) {
     localStorage.setItem("isle." + k, JSON.stringify(v));
   } catch {}
 }
-let saves = read("saved", []),
+let saves = read("saved", [])
+    .map((k) => aliases[k] || k)
+    .filter((k) => db[k]),
   dark = read("dark", false),
   current,
   spot;
@@ -38,28 +130,28 @@ function theme() {
 }
 function header() {
   $("header").innerHTML =
-    `<div class="wrap bar"><a class="logo" href="#home"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M2 11 18 3l16 8-16 8Z" fill="#129880"/><path d="M2 18l5-2.5L18 21l11-5.5 5 2.5-16 8Z" fill="#41b69c"/><path d="M2 25l5-2.5L18 28l11-5.5 5 2.5-16 8Z" fill="#116f62"/></svg>知屿</a><nav>${["home", "all", "saved"].map((k) => `<a href="#${k}" class="${current == k ? "active" : ""}">${title(k)}</a>`).join("")}</nav><button class="search" onclick="findPage()">${icon("search", 17)}<span>搜索知识点</span><kbd>/</kbd></button><button id="theme" aria-label="切换主题" onclick="dark=!dark;theme()"></button></div><i id="progress"></i>`;
+    `<div class="wrap bar"><a class="logo" href="#home"><svg width="32" height="32" viewBox="0 0 36 36"><path d="M6 4v28h6V4zm8 14L26 4h8L22 18l12 14h-8z" fill="currentColor"/><circle cx="9" cy="18" r="5" fill="#ef702d" stroke="var(--card)" stroke-width="2"/></svg>kinet</a><nav>${["home", "all", "saved"].map((k) => `<a href="#${k}" class="${current == k ? "active" : ""}">${title(k)}</a>`).join("")}</nav><button class="search" onclick="findPage()">${icon("search", 17)}<span>搜索知识点</span><kbd>/</kbd></button><button id="theme" aria-label="切换主题" onclick="dark=!dark;theme()"></button></div><i id="progress"></i>`;
   theme();
 }
 function row(k, subtitle = "") {
   return `<a href="#${k}" class="row"><div><strong>${title(k)}</strong><small>${subtitle || trail(k).slice(0, -1).map(title).join("　/　")}</small></div>${icon("arrow", 18)}</a>`;
 }
 const desc = [
-  "从电路基础到开关电源与电机驱动",
+  "配电保护、关节驱动与传感器",
   "从实时调度到 FOC 控制算法",
-  "从电机选型到传动与负载分析",
+  "运动学、传动、轴承与移动底盘",
 ];
 function home() {
-  let last = read("last", ""),
+  let last = aliases[read("last", "")] || read("last", ""),
     resume = db[last];
-  return `<div class="wrap home"><section class="hero"><div><label>ENGINEERING LIBRARY</label><h1>我的工程知识库<span>.</span></h1><p>从电路到代码，从算法到机械，记录每一次工程探索。</p><div class="actions"><a class="btn" href="#all">浏览知识目录 ${icon("arrow", 18)}</a><a class="outline" href="#${resume ? last : "guide"}" title="${resume ? title(last) : "原书导读"}">${icon("book", 18)}${resume ? "继续阅读" : "阅读指南"}</a></div></div>${illustration()}</section>
+  return `<div class="wrap home"><section class="hero"><canvas aria-hidden="true"></canvas><button class="pause"></button><div><label>ROBOTICS  /  ENGINEERING</label><h1>机器人工程知识库<span>.</span></h1><p>从末端负载反推关节设计，贯通传动、供电与控制。</p><div class="actions"><a class="btn" href="#architecture">从整机架构开始 ${icon("arrow", 18)}</a><a class="outline" href="#${resume ? last : "all"}" title="${resume ? title(last) : "学习路线"}">${icon("book", 18)}${resume ? "继续阅读" : "学习路线"}</a></div></div>${illustration()}</section>
 <div class="sectiontitle"><h2>知识领域</h2><a href="#terms">概念索引 ${icon("arrow", 16)}</a></div>
 <div class="domains">${domains.map((k, i) => `<a href="#${k}" class="domain ${k}"><div class="symbol">${icon(k, 29)}</div><div><h3>${title(k)} <em>${["Hardware", "Software", "Mechanics"][i]}</em></h3><p>${desc[i]}</p></div>${icon("up", 18)}</a>`).join("")}</div>
 <div class="sectiontitle"><h2>专题精读</h2><a href="#all">全部章节 ${icon("arrow", 16)}</a></div>
-<div class="picks">${featured.map((k, i) => `<a href="#${k}"><b>0${i + 1}</b><div><strong>${title(k)}</strong><small>${["伏秒平衡、占空比上限与掉压", "反相变换、器件应力与四开关调制", "开关延迟、死区与 ADC 采样窗口", "从三相采样到双 PI 与 SVPWM", "磁场、转差与轴端转矩", "采样、计算与同步装载", "从动能到加速转矩"][i]}</small></div>${icon("arrow", 17)}</a>`).join("")}</div></div>`;
+<div class="picks">${featured.map((k, i) => `<a href="#${k}"><b>${String(i + 1).padStart(2, "0")}</b><div><strong>${title(k)}</strong><small>${["用一台俯仰关节串起力、电与控制", "防反接、过压、两种预充和软启动", "运动学、奇异位置与力矩映射", "行星轮系、传动误差与扭转共振", "轴承反力、结构挠度与装配误差", "电池边界、支路压降与再生制动", "电流采样、编码器与力传感", "总线负载、分布式时钟与回流", "温升、故障响应与停止距离", "差速转向、坡道与牵引力", "伏秒平衡、占空比上限与掉压", "反相变换、器件应力与四开关调制", "开关延迟、死区与 ADC 采样窗口", "从三相采样到双 PI 与 SVPWM", "磁场、转差与轴端转矩", "从动能到加速转矩", "采样、计算与同步装载"][i]}</small></div>${icon("arrow", 17)}</a>`).join("")}</div></div>`;
 }
 function branch(k) {
-  const links = db[k].heads
+  const links = (current === "all" && !children(k).length ? db[k].heads : [])
     .map((h, i) => '<a href="#' + k + "~" + i + '">' + h + "</a>")
     .join("");
   let kids = children(k),
@@ -90,9 +182,10 @@ function toggle() {
 }
 function reader(k) {
   let kids = children(k),
-    peers = children(db[k].parent),
-    next = peers[peers.indexOf(k) + 1];
-  return `<div class="layout"><aside><a class="directory" href="#all">${icon("menu", 17)} 知识目录</a>${[...domains, "refs"].map(branch).join("")}</aside><div class="paper">${crumbs(k)}<div class="headline"><h1>${title(k)}</h1><button id="save" onclick="toggle()"></button></div><details id="mobile"><summary>本页目录</summary></details><article></article>${kids.length ? `<h2>下级目录</h2>${kids.map((x) => row(x, children(x).length ? children(x).length + " 个子主题" : /^\d/.test(x) ? "第 " + x + " 节" : "专题精读")).join("")}` : ""}${next ? `<footer>下一篇${row(next)}</footer>` : ""}<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" class="top">↑ 返回顶部</a></div><aside class="toc"></aside></div>`;
+    index = sequence.indexOf(k),
+    next = index >= 0 ? sequence[index + 1] : null,
+    prev = index > 0 ? sequence[index - 1] : null;
+  return `<div class="layout"><aside><a class="directory" href="#all">${icon("menu", 17)} 知识目录</a>${[...domains, "refs"].map(branch).join("")}</aside><div class="paper">${crumbs(k)}<div class="headline"><h1>${title(k)}</h1><button id="save" onclick="toggle()"></button></div><details id="mobile"><summary>本页目录</summary></details><article></article>${kids.length ? `<h2>本章内容</h2>${kids.map((x) => row(x, children(x).length ? children(x).length + " 个子主题" : /^\d/.test(x) ? "第 " + x + " 节" : "专题精读")).join("")}` : ""}${next ? `<footer>${prev ? row(prev, "上一篇") : ""}${row(next, "继续阅读　→")}</footer>` : prev ? row(prev, "上一篇") : ""}<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" class="top">↑ 返回顶部</a></div><aside class="toc"></aside></div>`;
 }
 function go(i) {
   let h = $("article").querySelectorAll("h2,h3,h4")[i];
@@ -106,18 +199,20 @@ function go(i) {
 function render() {
   modal.close();
   let [k, n] = location.hash.slice(1).split("~");
+  k = aliases[k] || k;
   current = db[k] || k == "all" || k == "saved" ? k : "home";
-  document.title = title(current) + " · 知屿工程知识库";
+  document.title = title(current) + " · kinet 机器人工程知识库";
   header();
   main.innerHTML =
     current == "home"
       ? home()
       : current == "all"
-        ? `<div class="wrap list"><label>LIBRARY INDEX</label><h1>知识目录</h1><div class="tree">${[...domains, "refs"].map(branch).join("")}</div></div>`
+        ? `<div class="wrap list"><label>LIBRARY INDEX</label><h1>机器人工程学习路线</h1>${course()}<h2>按领域查阅</h2><div class="tree">${[...domains, "refs"].map(branch).join("")}</div></div>`
         : current == "saved"
           ? `<div class="wrap list"><h1>我的收藏</h1>${saves.length ? saves.map((x) => row(x)).join("") : '<p>阅读时点击标题旁的「收藏」，就能在这里找到文章。</p><a class="btn" href="#all">浏览知识目录</a>'}</div>`
           : reader(current);
   window.scrollTo(0, 0);
+  if (current === "home") atmosphere();
   let a = $("article");
   if (a) {
     bookmark();
@@ -131,6 +226,11 @@ function render() {
       }),
     );
     a.querySelectorAll(".lab").forEach(lab);
+    if (models[k]) {
+      let chart = document.createElement("section");
+      a.append(chart);
+      modelPlot(chart, k);
+    }
     a.querySelectorAll("img").forEach((im) => {
       im.onclick = () => {
         modal.innerHTML =

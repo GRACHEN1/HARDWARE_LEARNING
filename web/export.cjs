@@ -1,7 +1,7 @@
 // Portable offline edition, built from the same HTML as the regular site.
 require("./build.cjs");
 const fs = require("fs");
-const get = (f) => fs.readFileSync(f, "utf8");
+const get = (f) => fs.readFileSync(f.split("?")[0], "utf8");
 function data(file, mime) {
   return "data:" + mime + ";base64," + fs.readFileSync(file).toString("base64");
 }
@@ -32,4 +32,4 @@ let html = get("index.html")
     "</html>",
     () => "\n<!--\n" + get("web/vendor/KATEX-LICENSE") + "\n-->\n</html>",
   );
-fs.writeFileSync(process.argv[2] || "知屿工程知识库.html", html);
+fs.writeFileSync(process.argv[2] || "kinet.html", html);

@@ -1,5 +1,6 @@
 function lab(el) {
   const key = el.dataset.lab;
+  if (engineering(el, key)) return;
   if (key === "switch") return switchDemo(el);
   const sliders = {
     buck: [

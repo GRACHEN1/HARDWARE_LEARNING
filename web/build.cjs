@@ -46,6 +46,9 @@ function flow(s) {
   );
 }
 function add(id, title, parent, src = "") {
+  if (id === "3")
+    src +=
+      "\n\n[配电与回馈](#energy) · [MOSFET 工作原理](#5.1) · [整机故障验证](#validation)";
   if (extras[id]) src += "\n\n" + extras[id];
   if (id !== "style")
     src = src.replace(
@@ -65,16 +68,16 @@ function add(id, title, parent, src = "") {
     .replaceAll("</table>", "</table></div>")
     .replaceAll("<img ", '<img loading="lazy" ');
   html = html.replace(/\*\*([^*\n<>]+)\*\*/g, "<strong>$1</strong>");
-  if (boxes[id]) {
+  if (boxes[id] && !id.startsWith("3.")) {
     count++;
     let [steps, note] = boxes[id];
     html =
+      html +
       '<section class="example"><small>图解推演</small>' +
       flow(steps) +
       "<p>" +
       note +
-      "</p></section>" +
-      html;
+      "</p></section>";
   }
   if (db[id]) throw Error(id);
   db[id] = { title, parent, html };
@@ -93,47 +96,15 @@ for (let [id, title] of Object.entries({
   add(id, title, null);
 for (const [file, id] of Object.entries(files)) {
   let src = read(file)
-    .replace(/^# .*\n/, "")
-    .replace(
-      "0.05×24 ≈ 1.2 V——相对于 24 V 母线是 5%",
-      "0.02×24 ≈ 0.48 V——相对于 24 V 母线是 2%",
-    )
-    .replace(
-      "而米勒电容就是 Q<sub>gd</sub>",
-      "而米勒平台对应的栅漏电荷是 Q<sub>gd</sub>",
-    )
-    .replace(
-      "关断时上升（L_o 放能）",
-      "关断时接管电感电流并逐渐下降（L_o 放能）",
-    )
-    .replace(
-      "Q1 为开关管（对地），L_o 为电感（接在 Q1 与输出之间）",
-      "Q1 为输入侧开关，L_o 接在开关节点与公共端之间",
-    )
-    .replace("Q1 在输入侧对地", "Q1 在输入侧")
-    .replace("(-V_{out}) = 0", "(-|V_{out}|) = 0")
-    .replace("**三种工作模式**", "**三种工作模式**（表中 Vout 指幅值）")
-    .replace(
-      "R(1−D)²/L 给出（式 4.18）",
-      "R(1−D)²/(LD) 给出（反相 Buck-Boost，区别于式 4.18 的 Boost）",
-    )
-    .replace("越高，反转越快被淹没", "越低，补偿越困难")
-    .replace(
-      "导通时间变长，电感电流的斜率变大",
-      "导通时间变长，导通段电流斜率不变",
-    )
-    .replace("电感电流立刻换了个更陡的斜率", "电感电流的周期平均值开始上升");
-  if (id === "2")
-    src = src
-      .replace(/^#### 1\.10\./gm, "#### 2.11.")
-      .replace(/^#### 1\.11\./gm, "#### 2.12.");
+    .replace(/^<!--lab (\w+)-->$/gm, "@lab $1")
+    .replace(/^# .*\n/, "");
   if (id === "9")
     src =
       "相关专题　[电机种类与选型](#motors) · [FOC 算法架构](#foc) · [半桥时序](#pwm)\n\n" +
       src;
   if (id === "terms")
     src =
-      "## 专题入口\n\n[最短关断与掉压](#buck) · [反相变换与四开关](#bb) · [死区与采样时序](#pwm) · [极对数和转差](#motors) · [抗饱和与调制](#foc) · [中断截止时间](#isr) · [反射惯量](#gear)\n\n" +
+      "## 机器人架构与电源保护\n\n[整机设计](#architecture) · [防反接](#3.1) · [过压](#3.2) · [电阻预充](#3.3) · [电感预充](#3.4) · [软启动](#3.5) · [传动](#transmission) · [支承](#structure)\n\n## 专题入口\n\n[最短关断与掉压](#2.2.1) · [反相变换与四开关](#2.2.3) · [死区与采样时序](#pwm) · [极对数和转差](#motors) · [抗饱和与调制](#foc) · [中断截止时间](#isr) · [反射惯量](#gear)\n\n" +
       src;
   if (!chapters[id]) {
     add(
@@ -162,8 +133,6 @@ for (let file of ["专题", "跨学科"])
       id,
       title,
       {
-        buck: "2",
-        bb: "2",
         pwm: "6",
         motors: "me",
         foc: "sw",
@@ -201,7 +170,19 @@ for (const id of Object.keys(db)) {
   }
 }
 
-if (count !== 94) throw Error(count);
+// Keep focused application notes in their parent articles. Old URLs still resolve.
+for (const id of ["timer-clock", "duty-cycle"]) {
+  const item = db[id];
+  db[item.parent].html +=
+    "<h3>" +
+    item.title +
+    "</h3>" +
+    item.html
+      .replaceAll("<h3>", "<p><strong>")
+      .replaceAll("</h3>", "</strong></p>");
+  delete db[id];
+}
+if (count !== 89) throw Error(count);
 let pages = "",
   meta = {};
 for (let [key, { title, parent, html }] of Object.entries(db)) {
@@ -216,10 +197,26 @@ for (let [key, { title, parent, html }] of Object.entries(db)) {
 }
 fs.writeFileSync(
   "index.html",
-  '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知屿 · 工程知识库</title><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css"><body><header></header><main></main><dialog></dialog>' +
+  '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kinet · 机器人工程知识库</title><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css"><body><header></header><main></main><dialog></dialog>' +
     pages +
     "<script>const db=" +
-    JSON.stringify(meta) +
-    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/labs.js"></script><script src="web/app.js"></script></body></html>',
+    JSON.stringify(meta).replaceAll("<", "\\u003c") +
+    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/app.js"></script></body></html>',
+);
+const html = fs.readFileSync("index.html", "utf8");
+fs.writeFileSync(
+  "index.html",
+  html.replace(
+    /(web\/[a-z]+\.(?:js|css))"/g,
+    (_, file) =>
+      file +
+      "?v=" +
+      require("crypto")
+        .createHash("sha256")
+        .update(fs.readFileSync(file))
+        .digest("hex")
+        .slice(0, 10) +
+      '"',
+  ),
 );
 console.log(count, Object.keys(db).length);
