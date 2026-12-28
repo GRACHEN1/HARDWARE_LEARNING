@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="650" viewBox="0 0 1440 650" role="img" aria-labelledby="title desc">
+  <title id="title">下管关断时的两条耦合路径</title>
+  <desc id="desc">开关节点经栅漏电容向栅极注入电流。栅源电容直接跨接 G 与 S。共源电感位于器件源极 S 与驱动器参考端 COM 之间，功率电流变化会造成源极跳动。</desc>
+  <rect width="1440" height="650" fill="white"/>
+  <rect x="32" y="25" width="9" height="40" rx="4" fill="#00796a"/>
+  <path d="M32 92H1408" stroke="#d9e5ee" stroke-width="2"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" fill="#173450">
+    <text x="59" y="59" font-size="35" font-weight="bold">下管关断时的两条耦合路径</text>
+    <text x="1404" y="57" text-anchor="end" font-size="24" fill="#496985">等效电路　/　箭头表示参考方向</text>
+    <g stroke-width="4" fill="none" stroke-linejoin="round">
+      <path d="M962 162V284M962 352V516H550M390 516H132V436" stroke="#173450"/>
+      <path d="M962 162H726V221M682 221H770M682 239H770M726 239V318" stroke="#c4470a"/>
+      <path d="M726 318V406M682 406H770M682 424H770M726 424V516" stroke="#173450"/>
+      <path d="M726 318H626m-120 0H430m-138 0H132V376M506 318
+        a15 15 0 0 1 30 0a15 15 0 0 1 30 0a15 15 0 0 1 30 0a15 15 0 0 1 30 0" stroke="#0865bb"/>
+      <path d="M390 516a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0" stroke="#7146bd"/>
+      <path d="M265 516V585" stroke="#7146bd"/>
+      <rect x="292" y="292" width="138" height="52" rx="5" stroke="#0865bb"/>
+      <rect x="38" y="376" width="188" height="60" rx="6" stroke="#0865bb"/>
+      <rect x="873" y="284" width="178" height="68" rx="6" stroke="#496985"/>
+    </g>
+    <circle cx="962" cy="162" r="7" fill="#c4470a"/>
+    <circle cx="726" cy="318" r="8" fill="#c4470a"/>
+    <circle cx="726" cy="516" r="7" fill="#173450"/>
+    <circle cx="962" cy="516" r="8" fill="#7146bd"/>
+    <circle cx="265" cy="516" r="7" fill="#173450"/>
+    <circle cx="132" cy="516" r="7" fill="#173450"/>
+    <path d="M716 268h20l-10 21Z" fill="#c4470a"/>
+    <path d="M665 308v20l-21-10ZM204 308v20l-21-10Z" fill="#0865bb"/>
+    <path d="M660 506v20l-21-10ZM275 566h-20l10 21Z" fill="#7146bd"/>
+    <g text-anchor="middle" font-weight="bold">
+      <g fill="#c4470a">
+        <text x="850" y="143">SW 上升</text>
+        <text x="628" y="239">Cgd</text>
+        <text x="786" y="328">G ＋</text>
+      </g>
+      <g fill="#0865bb">
+        <text x="363" y="193">栅极电流沿关断回路流向驱动器</text>
+        <text x="361" y="327">Roff</text>
+        <text x="566" y="278">Lg</text>
+        <text x="132" y="415">驱动下拉</text>
+      </g>
+      <text x="132" y="565">COM</text>
+      <text x="265" y="622" font-weight="normal">母线负端</text>
+      <text x="628" y="425">Cgs</text>
+      <text x="962" y="327">下管关断</text>
+      <text x="996" y="207">D</text>
+      <text x="1020" y="525" fill="#7146bd">S −</text>
+      <text x="470" y="565" fill="#7146bd">共源电感 Ls</text>
+      <text x="415" y="409">测量 G 对 S 的电压</text>
+      <text x="415" y="453" font-size="23" font-weight="normal" fill="#496985">同时检查 S 对 COM 的跳变</text>
+      <rect x="1104" y="154" width="294" height="70" rx="12" fill="#fff0df"/>
+      <text x="1251" y="199" fill="#b44208">①　漏极电压变化</text>
+      <text x="1251" y="273" fill="#b44208" font-weight="normal">经 Cgd 影响 G</text>
+      <rect x="1104" y="347" width="294" height="70" rx="12" fill="#f2eeff"/>
+      <text x="1251" y="392" fill="#6941b2">②　源极电流变化</text>
+      <text x="1251" y="466" fill="#6941b2" font-weight="normal">经 Ls 影响 S</text>
+    </g>
+  </g>
+</svg>

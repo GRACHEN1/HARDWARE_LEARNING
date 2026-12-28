@@ -64,14 +64,14 @@ function dragTrace(host, range) {
     if (host.hasPointerCapture(e.pointerId)) set(e);
   };
 }
-const intX = new Set(["2.6", "2.11", "8.7", "8.10"]),
-  intQ = new Set(["4.7", "7.11", "8.4", "9.1"]);
+const intX = new Set(["5.6", "5.11", "8.7", "8.10"]),
+  intQ = new Set(["6.7", "2.11", "8.4", "10.1"]);
 function modelPlot(el, k) {
   const [label, lo, hi, unit, rule, note, control, low, high, initial] =
     models[k];
   const step = intX.has(k)
     ? 1
-    : { 1.8: 1, "2.10": 0.01, 0.8: 1, 9.2: 0.1, 0.4: 0.001 }[k] ||
+    : { 1.8: 1, "5.10": 0.01, 0.8: 1, 10.2: 0.1, 0.4: 0.001 }[k] ||
       Math.pow(10, Math.floor(Math.log10(hi - lo)) - 2);
   const inc = intQ.has(k)
     ? 1
@@ -80,43 +80,47 @@ function modelPlot(el, k) {
       : Math.pow(10, Math.floor(Math.log10(high - low)) - 2);
   const slider = (n, low, high, s, v) =>
     `<label><span>${n}</span><input type="range" min="${low}" max="${high}" step="${s}" value="${v}"><output></output></label>`;
-  const third = k === "2.10";
+  const third = k === "5.10";
   el.className = "bench";
   el.dataset.bench = k;
   const x0 =
     {
+      "4.1": 5,
+      "4.2": 100,
+      "4.3": 10,
       gear: 10,
       isr: 0,
-      "2.2.2": 50,
-      "2.2.4": 40,
+      "5.2.2": 50,
+      "5.2.4": 40,
       1.8: 100,
       0.8: 40,
-      "2.10": 5,
-      6.3: 20,
-      9.2: 10,
-      7.1: 12,
-      7.8: 6,
-      9.4: 0.3,
+      "5.10": 5,
+      9.3: 20,
+      10.2: 10,
+      2.1: 12,
+      2.8: 6,
+      10.4: 0.3,
       0.11: 3,
-      6.5: 6,
+      9.5: 6,
       1.6: 10,
       8.5: 120,
       0.5: 1,
       0.6: 0.35,
-      2.1: 40,
+      5.1: 40,
       0.1: 2,
-      2.17: 5.2,
-      2.9: 10,
-      4.4: 3.16,
+      5.17: 5.2,
+      5.9: 10,
+      6.4: 3.16,
     }[k] ?? (lo + hi) / 2;
   const first = mechanism(k, x0, initial, rule(x0, initial), 0, 0.5);
-  el.innerHTML = `<div class="benchHeader"><strong>${first[0]}</strong><button class="resetBench">复位</button></div><div class="coupled"><div class="device"></div><div class="trace"></div></div><div class="meter"></div><div class="adjust">${slider(label, lo, hi, step, x0)}${slider(control, low, high, inc, initial)}${third ? slider("二极管压降 V", 0.2, 1, 0.01, 0.5) : ""}</div><div class="benchTools"><button class="runBench">▷ 扫描参数</button><button class="holdBench">Ⅱ 暂停动作</button></div><p class="observe"></p><details><summary>计算条件与默认算例</summary><p>${note}</p></details>`;
+  el.innerHTML = `<div class="benchHeader"><strong>${first[0]}</strong><button class="resetBench">复位</button></div><p class="benchIntro"></p><div class="coupled"><div class="device"></div><div class="trace"></div></div><div class="meter"></div><div class="adjust">${slider(label, lo, hi, step, x0)}${slider(control, low, high, inc, initial)}${third ? slider("二极管压降 V", 0.2, 1, 0.01, 0.5) : ""}</div><div class="benchTools"><button class="runBench">▷ 扫描参数</button><button class="holdBench">Ⅱ 暂停动作</button></div><p class="observe"></p>`;
   const $ = (s) => el.querySelector(s),
     sliders = [...el.querySelectorAll("input")],
     device = $(".device"),
     trace = $(".trace"),
     run = $(".runBench"),
     hold = $(".holdBench");
+  $(".benchIntro").textContent = note;
   const animated = [0.13, 0.39, 0.76].some(
     (t) => mechanism(k, x0, initial, rule(x0, initial), t, 0.5)[1] !== first[1],
   );
@@ -152,7 +156,7 @@ function modelPlot(el, k) {
           { color: "#c3a6ff", fn: (v) => 0.6 * p * v },
           { color: "#79a6ff", fn: (v) => (0.6 * q * v * v) / 1000 + 0.1 },
         ]
-      : k === "2.2.4"
+      : k === "5.2.4"
         ? [
             { color: "#ffb357", fn: (v) => (q * v) / 100 },
             { color: "#bba7ff", fn: (v) => q / (1 - v / 100) },
@@ -162,7 +166,7 @@ function modelPlot(el, k) {
     $(".meter").innerHTML =
       `<span>${label}　<b>${num(x)}</b></span><span>${unit}　<b>${num(y)}</b></span>`;
     paint();
-    if (k === "2.10")
+    if (k === "5.10")
       el.closest("article")
         .querySelector('[data-scene="sync"]')
         ?.dispatchEvent(new CustomEvent("loss", { detail: [x, q, p] }));

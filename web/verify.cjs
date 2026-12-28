@@ -13,7 +13,7 @@ for (const [, body] of formulas) {
 }
 assert.doesNotMatch(html, /<!--circuit/);
 const circuit = require("./circuits.cjs");
-const drawings = {"1.4":"kelvin", "1.7":"bead", "2.10":"buck48", "3.5":"hot", "4.5":"loop", "6.1":"servo"};
+const drawings = {"1.4":"kelvin", "1.7":"bead", "5.10":"buck48", "7.5":"hot", "6.5":"loop", "9.1":"servo"};
 for (const [id, name] of Object.entries(drawings)) {
   const page = html.split('<template id="p-' + id + '">')[1].split("</template>")[0];
   assert(page.includes(circuit(name)), "Missing drawing for " + id);
@@ -122,7 +122,7 @@ for (const [
   pictures.add(art);
   for (const q of [l, def, h])
     for (const x of [a, (a + b) / 2, b]) {
-      for (const p of id === "2.10" ? [0.2, 0.5, 1] : [0.5]) {
+      for (const p of id === "5.10" ? [0.2, 0.5, 1] : [0.5]) {
         let y = rule(x, q, p);
         assert(Number.isFinite(y), id);
         for (const phase of [0, 0.375, 0.999]) {
@@ -166,7 +166,12 @@ for (const [, id, body] of html.matchAll(
   if (body.includes("data-model-place")) assert(models[id], id);
 }
 const eq = (id) => models[id][4];
-assert(Math.abs(eq("2.10")(5, 10, 0.5) - 1.25) < 1e-8);
+closeTo(eq("4.1")(5,100),20);
+closeTo(eq("4.2")(100,100),5/Math.E);
+closeTo(eq("4.3")(10,50),57.81);
+closeTo(eq("4.3")(20,50),79.62);
+closeTo(eq("4.4")(2,30),60);
+assert(Math.abs(eq("5.10")(5, 10, 0.5) - 1.25) < 1e-8);
 assert(Math.abs(eq("1.8")(100, 1) - 0.4175) < 0.001);
 assert(
   Math.abs(
@@ -175,7 +180,7 @@ assert(
   ) < 1e-8,
 );
 assert.equal(eq("isr")(9, 13), -2);
-assert.equal(eq("2.2.2")(50, 12), 24);
+assert.equal(eq("5.2.2")(50, 12), 24);
 assert(Math.abs(eq("gear")(10, 20) - 0.47124) < 0.0001);
 let modes = 0,
   stageCount = 0;
@@ -201,6 +206,30 @@ for (const k of scenes) {
 }
 for (const [, path] of html.matchAll(/src="(images\/[^"]+)"/g))
   assert(fs.existsSync(path), path);
+// Cross-chapter links must land on a real heading, including #page~0.
+const headings = new Map();
+for (const [, id, body] of html.matchAll(
+  /<template id="p-([^"]+)">([\s\S]*?)<\/template>/g,
+)) {
+  headings.set(id, Array.from(body.matchAll(/<h[234]>(.*?)<\/h[234]>/g), m => m[1]));
+  if (/^\d+\./.test(id)) {
+    assert(/^<p>(?!<img)/.test(body),
+      "请在首张图或小标题之前介绍本节的问题和用途 " + id);
+  }
+  if (!["hw", "sw", "me", "refs", "guide", "terms", "style"].includes(id)) {
+    assert.doesNotMatch(body, /<\/h[234]>\s*(?:<section|<div class="(?:lab|formula)"|<p><img|<details)/,
+      "请在图解、实验或公式之前说明阅读重点 " + id);
+  }
+}
+assert.doesNotMatch(html, /href="[^"]*\.md#(?:sec-|motor-vgs)/);
+for (const [, id, pos, label] of html.matchAll(
+  /href="#([^"~]+)~(\d+)">([^<]*)<\/a>/g,
+)) {
+  const h = headings.get(id)?.[pos];
+  assert(h, "Missing heading " + id + "~" + pos);
+  if (/^\d+(?:\.\d+)+$/.test(label))
+    assert(h.startsWith(label + " "), label + " points to " + h);
+}
 for (const [, id] of html.matchAll(/href="#([^"~]+)(?:~(?:\d+|drive))?"/g))
   assert(
     ids.has(id) ||

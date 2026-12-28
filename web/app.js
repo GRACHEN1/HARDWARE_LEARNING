@@ -5,7 +5,8 @@ const ids = Object.keys(db),
   domains = ["hw", "sw", "me"],
   featured = [
     "architecture",
-    "3",
+    "7",
+    "4",
     "kinematics",
     "transmission",
     "structure",
@@ -14,8 +15,8 @@ const ids = Object.keys(db),
     "network",
     "validation",
     "mobile",
-    "2.2.1",
-    "2.2.3",
+    "5.2.1",
+    "5.2.3",
     "pwm",
     "foc",
     "motors",
@@ -23,33 +24,23 @@ const ids = Object.keys(db),
     "isr",
   ];
 const aliases = {
-  buck: "2.2.1",
-  bb: "2.2.3",
+  buck: "5.2.1",
+  bb: "5.2.3",
   "timer-clock": "pwm",
   "duty-cycle": "gear",
 };
 const syllabus = {
   hw: [
     "architecture",
-    "0",
-    "1",
-    "2",
-    "energy",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "sensing",
-    "network",
-    "8",
-    "9",
+    "0", "1", "2", "3", "4",
+    "5", "6", "energy", "7",
+    "8", "sensing", "9", "10", "network",
     "validation",
   ],
   me: ["kinematics", "structure", "transmission", "motors", "gear", "mobile"],
   sw: ["isr", "foc"],
   refs: ["guide", "terms", "style"],
-  6: ["6.1", "6.2", "6.3", "6.4", "6.5", "pwm", "6.6"],
+  9: ["9.1", "9.2", "9.3", "9.4", "9.5", "pwm", "9.6"],
 };
 const children = (id) => {
   const ordered = syllabus[id] || [];
@@ -71,10 +62,10 @@ const stages = [
     "gear",
     "mobile",
   ],
-  ["03", "基础与供电", "0", "1", "2", "energy", "3"],
-  ["04", "闭环与驱动", "4", "5", "6", "7", "sensing"],
-  ["05", "控制与通信", "isr", "foc", "9", "network"],
-  ["06", "验证与交付", "8", "validation"],
+  ["03", "基础与器件", "0", "1", "2", "3", "4"],
+  ["04", "供电与保护", "5", "6", "energy", "7"],
+  ["05", "测试与驱动", "8", "sensing", "9"],
+  ["06", "控制与交付", "10", "foc", "isr", "network", "validation"],
 ];
 const sequence = stages.flatMap((s) => s.slice(2).flatMap(walk));
 function course() {
@@ -116,6 +107,14 @@ function write(k, v) {
   try {
     localStorage.setItem("isle." + k, JSON.stringify(v));
   } catch {}
+}
+// Move saved article numbers only once when upgrading the ten-chapter edition.
+if (!read("igbtOrder", false)) {
+  const remap = (id) => id.replace(/^([0-9])(?=\.|$)/, (_, key) =>
+    String([0, 1, 5, 7, 6, 3, 9, 2, 8, 10][key]));
+  write("saved", read("saved", []).map(remap));
+  write("last", remap(read("last", "")));
+  write("igbtOrder", true);
 }
 let saves = read("saved", [])
     .map((k) => aliases[k] || k)

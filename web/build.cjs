@@ -6,13 +6,14 @@ const circuit = require("./circuits.cjs");
 const chapters = [
   "数学基础",
   "电路基础常识",
-  "开关电源设计",
-  "常见保护电路设计",
-  "系统环路",
-  "MOSFET 特性与选型",
-  "电机驱动硬件环路设计",
   "运算放大器",
+  "MOSFET 特性与选型",
+  "IGBT 原理、选型与驱动",
+  "开关电源设计",
+  "系统环路",
+  "常见保护电路设计",
   "测试与 SI / PI",
+  "电机驱动硬件环路设计",
   "FOC 控制基础",
 ];
 const db = {},
@@ -35,12 +36,6 @@ const covered = new Set(
 function scene(key) {
   return '<section class="scene" data-scene="' + key + '"></section>';
 }
-const extras = Object.fromEntries(
-  read("web/补图.md")
-    .split(/^## /m)
-    .filter(Boolean)
-    .map((s) => [s.split("\n")[0], s.slice(s.indexOf("\n"))]),
-);
 // Shared illustrations have one canonical page. Keep source images and link to that lesson.
 const owners = {
   shared: "1.1",
@@ -48,43 +43,42 @@ const owners = {
   core: "1.3",
   shunt: "1.4",
   pi: "8.6",
-  opamp: "7.1",
-  feedback: "7.3",
-  drive: "7.6",
+  opamp: "2.1",
+  feedback: "2.3",
+  drive: "2.6",
   kelvin: "sensing",
-  leak: "7.9",
-  sample: "7.11",
-  resistor: "3.3",
+  leak: "2.9",
+  sample: "2.11",
+  resistor: "7.3",
   motor: "foc",
   inverter: "foc",
-  foc_svpwm: "9.2",
+  foc_svpwm: "10.2",
   foc_block: "foc",
-  foc_deadtime: "9.3",
-  rotorLag: "9.3",
+  foc_deadtime: "10.3",
+  rotorLag: "10.3",
   dead: "pwm",
-  buck: "2.2.1",
-  compare: "2.2.4",
-  four: "2.2.3",
-  linear: "2.4",
-  sync: "2.10",
-  miller: "5.4",
+  buck: "5.2.1",
+  compare: "5.2.4",
+  four: "5.2.3",
+  linear: "5.4",
+  sync: "5.10",
+  miller: "3.4",
   heat: "validation",
-  probe: "2.14",
-  avalanche: "5.10",
-  gate: "6.3",
-  injection: "6.4",
-  lcEnergy: "4.7",
-  servo: "4.1",
-  delay: "4.3",
+  probe: "5.14",
+  avalanche: "3.10",
+  gate: "9.3",
+  injection: "9.4",
+  lcEnergy: "6.7",
+  servo: "6.1",
+  delay: "6.3",
   phasor: "0.3",
   spring: "0.6",
 };
 let count = 0;
 function add(id, title, parent, src = "") {
-  if (id === "3")
+  if (id === "7")
     src +=
-      "\n\n[配电与回馈](#energy) · [MOSFET 工作原理](#5.1) · [整机故障验证](#validation)";
-  if (extras[id]) src += "\n\n" + extras[id];
+      "\n\n[配电与回馈](#energy) · [MOSFET 工作原理](#3.1) · [整机故障验证](#validation)";
   if (id !== "style")
     src = src.replace(
       /\$\$([\s\S]+?)\$\$/g,
@@ -95,11 +89,16 @@ function add(id, title, parent, src = "") {
     .replace(/^<!--scene (\w+)-->$/gm, (_, key) => "\n" + scene(key) + "\n")
     .replace(/^@lab (\w+)/gm, '<div class="lab" data-lab="$1"></div>')
     .replace(
-      /\]\(([^)\n]+\.md)\)/g,
-      (_, f) => "](#" + (files[f] ?? "guide") + ")",
+      /\]\(([^)#\n]+\.md)(#[\w-]+)?\)/g,
+      (raw, f, fragment) => {
+        if (!Object.hasOwn(files, f)) return raw;
+        const to = fragment ? anchors.get(f + fragment) : files[f];
+        if (!to) throw Error("找不到章节锚点 " + f + fragment);
+        return "](#" + to + ")";
+      },
     );
   let html = marked
-    .parse(src.replace(/(?<!~)~(?!~|drive\))/g, "～"))
+    .parse(src.replace(/(?<!~)~(?!~|(?:drive|\d+)\))/g, "～"))
     .replaceAll("<table>", '<div class="table"><table>')
     .replaceAll("</table>", "</table></div>")
     .replaceAll("<img ", '<img loading="lazy" ');
@@ -107,6 +106,8 @@ function add(id, title, parent, src = "") {
   html = html.replace(
     /<p>(<img [^>]*?src="images\/([\w-]+)\.\w+"[^>]*>)<\/p>/g,
     (_, img, name) => {
+      // Side-by-side diagrams accompany the existing lesson animation.
+      if (img.includes('title="对照图"')) return img;
       const alt = img.match(/alt="([^"]*)"/)?.[1] || "参考图";
       return (
         (covered.has(name)
@@ -121,18 +122,50 @@ function add(id, title, parent, src = "") {
     },
   );
   if (leads[id]) html = '<p class="lead">' + esc(leads[id]) + "</p>" + html;
-  if (notes[id] && !id.startsWith("3.")) {
+  if (notes[id] && !id.startsWith("7.")) {
     count++;
     html += '<p class="case">' + esc(notes[id]) + "</p>";
   }
   if (db[id]) throw Error(id);
   db[id] = { title, parent, html };
 }
-for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".md")))
-  files[f] =
-    { "README.md": "guide", "写作规范.md": "style", "概念索引.md": "terms" }[
-      f
-    ] ?? "" + "零一二三四五六七八九".indexOf(f[1]);
+// Map Markdown anchors to the same article and heading indices as app.js.
+const anchors = new Map();
+const chapterStart = /^## \d+\.\d+ |^### 5\.2\.[1-4] /;
+const splitArticle = new RegExp("(?=" + chapterStart.source + ")", "m");
+const sources = {};
+for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".md"))) {
+  const chapter = /^第([零一二三四五六七八九十])章-/.exec(f);
+  const id = chapter
+    ? String("零一二三四五六七八九十".indexOf(chapter[1]))
+    : { "README.md": "guide", "写作规范.md": "style", "概念索引.md": "terms" }[f];
+  if (!id) continue;
+  files[f] = id;
+  const src = read(f);
+  if (!chapter) {
+    sources[f] = src;
+    continue;
+  }
+  let page = id, heading = 0;
+  const pending = [];
+  sources[f] = src.replace(/^<a id="([\w-]+)"><\/a>\s*|^#{2,4} .+$/gm, (line, anchor) => {
+    if (anchor) {
+      pending.push(f + "#" + anchor);
+      return "";
+    }
+    let target;
+    if (chapterStart.test(line)) {
+      page = target = line.split(" ")[1];
+      heading = 0;
+    } else target = page + "~" + heading++;
+    for (const key of pending.splice(0)) {
+      if (anchors.has(key)) throw Error("重复章节锚点 " + key);
+      anchors.set(key, target);
+    }
+    return line;
+  });
+  if (pending.length) throw Error("锚点后缺少标题 " + pending.join(", "));
+}
 for (let [id, title] of Object.entries({
   hw: "硬件",
   sw: "软件",
@@ -141,16 +174,16 @@ for (let [id, title] of Object.entries({
 }))
   add(id, title, null);
 for (const [file, id] of Object.entries(files)) {
-  let src = read(file)
+  let src = sources[file]
     .replace(/^<!--lab (\w+)-->$/gm, "@lab $1")
     .replace(/^# .*\n/, "");
-  if (id === "9")
+  if (id === "10")
     src =
       "相关专题　[电机种类与选型](#motors) · [FOC 算法架构](#foc) · [半桥时序](#pwm)\n\n" +
       src;
   if (id === "terms")
     src =
-      "## 机器人架构与电源保护\n\n[整机设计](#architecture) · [防反接](#3.1) · [过压](#3.2) · [电阻预充](#3.3) · [电感预充](#3.4) · [软启动](#3.5) · [传动](#transmission) · [支承](#structure)\n\n## 专题入口\n\n[最短关断与掉压](#2.2.1) · [反相变换与四开关](#2.2.3) · [死区与采样时序](#pwm) · [极对数和转差](#motors) · [抗饱和与调制](#foc) · [中断截止时间](#isr) · [反射惯量](#gear)\n\n" +
+      "## 机器人架构与电源保护\n\n[整机设计](#architecture) · [防反接](#7.1) · [过压](#7.2) · [电阻预充](#7.3) · [电感预充](#7.4) · [软启动](#7.5) · [传动](#transmission) · [支承](#structure)\n\n## 专题入口\n\n[最短关断与掉压](#5.2.1) · [反相变换与四开关](#5.2.3) · [死区与采样时序](#pwm) · [极对数和转差](#motors) · [抗饱和与调制](#foc) · [中断截止时间](#isr) · [反射惯量](#gear)\n\n" +
       src;
   if (!chapters[id]) {
     add(
@@ -161,13 +194,11 @@ for (const [file, id] of Object.entries(files)) {
     );
     continue;
   }
-  let [intro, ...items] = ("\n" + src).split(
-    /(?=^## \d+\.\d+ |^### 2\.2\.[1-4] )/m,
-  );
+  let [intro, ...items] = ("\n" + src).split(splitArticle);
   add(id, chapters[id], "hw", intro);
   for (const item of items) {
     let [, key, t, body] = item.match(/^#+ (\S+) ([^\n]+)\n([\s\S]*)$/);
-    add(key, t, key.startsWith("2.2.") ? "2.2" : id, body);
+    add(key, t, key.startsWith("5.2.") ? "5.2" : id, body);
   }
 }
 for (let file of ["专题", "跨学科"])
@@ -179,7 +210,7 @@ for (let file of ["专题", "跨学科"])
       id,
       title,
       {
-        pwm: "6",
+        pwm: "9",
         motors: "me",
         foc: "sw",
         gear: "me",
@@ -249,7 +280,7 @@ for (const [id, item] of Object.entries(db)) {
   );
   if (id === "1.8")
     item.html = item.html.replace(scene("wire"), scene("wire") + place);
-  if (["gear", "isr", "2.2.2", "2.2.4"].includes(id))
+  if (["gear", "isr", "5.2.2", "5.2.4"].includes(id))
     item.html = item.html.replace(
       /<section class="scene"[^>]+><\/section>/,
       (m) => m + place,
