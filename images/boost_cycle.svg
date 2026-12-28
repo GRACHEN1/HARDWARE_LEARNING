@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 706" font-family="Microsoft YaHei, sans-serif" fill="#18384f"><rect width="1020" height="706" rx="20" fill="#f7fafc"/><path fill="#e2efff" d="M220 70H600V605H220Z"/><path fill="#d8f5ec" d="M600 70H980V605H600Z"/>
+<text x="32" y="44" text-anchor="start" font-size="28">Boost  |  一次开关，四条波形</text>
+<text x="980" y="43" text-anchor="end" font-size="21">12 V → 24 V    ·    1 A    ·    200 kHz</text>
+<text x="410" y="103" text-anchor="middle" font-size="20">开关导通  ·  电容给负载供电</text>
+<text x="790" y="103" text-anchor="middle" font-size="20">开关关断  ·  电池与电感共同供电</text>
+<text x="26" y="184" text-anchor="start" font-size="20">开关节点</text>
+<text x="26" y="300" text-anchor="start" font-size="20">电感电流</text>
+<text x="26" y="417" text-anchor="start" font-size="20">二极管电流</text>
+<text x="26" y="555" text-anchor="start" font-size="20">电容电流</text>
+<path d="M220 135H980" stroke="#cbdbe3"/>
+<text x="205" y="141" text-anchor="end" font-size="17">24 V</text>
+<path d="M220 222H980" stroke="#cbdbe3"/>
+<text x="205" y="228" text-anchor="end" font-size="17">0</text>
+<path d="M220 260H980" stroke="#cbdbe3"/>
+<text x="205" y="266" text-anchor="end" font-size="17">2.5 A</text>
+<path d="M220 339H980" stroke="#cbdbe3"/>
+<text x="205" y="345" text-anchor="end" font-size="17">1.5 A</text>
+<path d="M220 372H980" stroke="#cbdbe3"/>
+<text x="205" y="378" text-anchor="end" font-size="17">2.5 A</text>
+<path d="M220 465H980" stroke="#cbdbe3"/>
+<text x="205" y="471" text-anchor="end" font-size="17">0</text>
+<path d="M220 502H980" stroke="#cbdbe3"/>
+<text x="205" y="508" text-anchor="end" font-size="17">+1.5 A</text>
+<path d="M220 556H980" stroke="#cbdbe3"/>
+<text x="205" y="562" text-anchor="end" font-size="17">0</text>
+<path d="M220 592H980" stroke="#cbdbe3"/>
+<text x="205" y="598" text-anchor="end" font-size="17">−1 A</text>
+<path d="M600 112V610" stroke="#64829a" stroke-dasharray="6 6" stroke-width="2"/><path d="M220 556H600V592H220Z" fill="#f9be97"/><path d="M600 556V502L980 538V556Z" fill="#84d8bd"/>
+<path d="M220 222H600V135H980" stroke="#325883" stroke-width="4" fill="none"/>
+<path d="M220 339L600 260L980 339" stroke="#075eac" stroke-width="4" fill="none"/>
+<path d="M220 465H600V372L980 409.2" stroke="#067967" stroke-width="4" fill="none"/>
+<path d="M220 592H600V502L980 538" stroke="#a24316" stroke-width="4" fill="none"/>
+<text x="410" y="581" text-anchor="middle" font-size="18">放出 2.5 µC</text>
+<text x="790" y="491" text-anchor="middle" font-size="18">补回 2.5 µC</text>
+<text x="220" y="635" text-anchor="middle" font-size="18">0</text>
+<text x="600" y="635" text-anchor="middle" font-size="18">2.5 µs · 关断</text>
+<text x="980" y="635" text-anchor="end" font-size="18">5 µs</text>
+<text x="32" y="682" text-anchor="start" font-size="18">读图提示    二极管电流减去负载的 1 A，就是电容电流。着色面积相等，电容电压每周期回到起点。</text>
+</svg>

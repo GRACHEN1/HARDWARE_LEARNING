@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Microsoft YaHei, sans-serif"><rect width="960" height="432" fill="#f6f9fc" rx="16"/>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0066aa"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd490b"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f60"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18354e"/></marker>
+<text x="32" y="44" font-size="25" fill="#18354e" text-anchor="start">功率管关断时，先分清电压变化和电流拖尾</text>
+<path d="M114 102V324H883" stroke="#99afc3" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M114 301H235L375 119H870" stroke="#0066aa" stroke-width="5" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M114 119H345L405 236L406 236.6 L409 238.4 L412 240.2 L415 241.9 L418 243.6 L421 245.2 L424 246.8 L427 248.3 L430 249.8 L433 251.2 L436 252.6 L439 254.0 L442 255.3 L445 256.6 L448 257.8 L451 259.1 L454 260.2 L457 261.4 L460 262.5 L463 263.6 L466 264.6 L469 265.7 L472 266.7 L475 267.6 L478 268.6 L481 269.5 L484 270.4 L487 271.2 L490 272.1 L493 272.9 L496 273.7 L499 274.4 L502 275.2 L505 275.9 L508 276.6 L511 277.3 L514 278.0 L517 278.6 L520 279.3 L523 279.9 L526 280.5 L529 281.0 L532 281.6 L535 282.2 L538 282.7 L541 283.2 L544 283.7 L547 284.2 L550 284.7 L553 285.1 L556 285.6 L559 286.0 L562 286.4 L565 286.8 L568 287.2 L571 287.6 L574 288.0 L577 288.4 L580 288.7 L583 289.1 L586 289.4 L589 289.7 L592 290.0 L595 290.4 L598 290.7 L601 290.9 L604 291.2 L607 291.5 L610 291.8 L613 292.0 L616 292.3 L619 292.5 L622 292.8 L625 293.0 L628 293.2 L631 293.4 L634 293.7 L637 293.9 L640 294.1 L643 294.3 L646 294.5 L649 294.6 L652 294.8 L655 295.0 L658 295.2 L661 295.3 L664 295.5 L667 295.6 L670 295.8 L673 295.9 L676 296.1 L679 296.2 L682 296.4 L685 296.5 L688 296.6 L691 296.7 L694 296.9 L697 297.0 L700 297.1 L703 297.2 L706 297.3 L709 297.4 L712 297.5 L715 297.6 L718 297.7 L721 297.8 L724 297.9 L727 298.0 L730 298.1 L733 298.1 L736 298.2 L739 298.3 L742 298.4 L745 298.4 L748 298.5 L751 298.6 L754 298.7 L757 298.7 L760 298.8 L763 298.9 L766 298.9 L769 299.0 L772 299.0 L775 299.1 L778 299.1 L781 299.2 L784 299.2 L787 299.3 L790 299.3 L793 299.4 L796 299.4 L799 299.5 L802 299.5 L805 299.6 L808 299.6 L811 299.6 L814 299.7 L817 299.7 L820 299.8 L823 299.8 L826 299.8 L829 299.9 L832 299.9 L835 299.9 L838 299.9 L841 300.0 L844 300.0 L847 300.0 L850 300.1 L853 300.1 L856 300.1 L859 300.1 L862 300.2 L865 300.2 L868 300.2" stroke="#bd490b" stroke-width="5" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M235 91V335" stroke="#99afc3" stroke-width="2" fill="none" marker-end="none" stroke-dasharray="6 6"/>
+<path d="M405 91V335" stroke="#99afc3" stroke-width="2" fill="none" marker-end="none" stroke-dasharray="6 6"/>
+<text x="174" y="94" font-size="20" fill="#18354e" text-anchor="middle">导通</text>
+<text x="320" y="94" font-size="20" fill="#18354e" text-anchor="middle">换流</text>
+<text x="626" y="94" font-size="20" fill="#18354e" text-anchor="middle">剩余电荷逐渐消失</text>
+<text x="705" y="153" font-size="20" fill="#0066aa" text-anchor="middle">集电极电压 VCE</text>
+<text x="588" y="257" font-size="20" fill="#bd490b" text-anchor="middle">集电极电流 IC</text>
+<text x="219" y="355" font-size="20" fill="#18354e" text-anchor="middle">电压开始升高</text>
+<text x="431" y="355" font-size="20" fill="#18354e" text-anchor="middle">进入拖尾</text>
+<text x="856" y="355" font-size="20" fill="#18354e" text-anchor="middle">时间 →</text>
+<text x="32" y="400" font-size="19" fill="#18354e" text-anchor="start">形状示意，电流和电压各用独立比例。拖尾处电流虽小，器件已经承受接近母线的电压。</text>
+</svg>

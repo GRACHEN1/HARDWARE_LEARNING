@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Microsoft YaHei, sans-serif"><rect width="960" height="432" fill="#f6f9fc" rx="16"/>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0066aa"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd490b"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f60"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18354e"/></marker>
+<text x="32" y="44" font-size="25" fill="#18354e" text-anchor="start">三相星形绕组的星点为什么是 16 V</text>
+<text x="112" y="115" font-size="20" fill="#18354e" text-anchor="middle">A    48 V</text>
+<path d="M176 108H291v-17h204v34H291v-17 M495 108H665" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<text x="393" y="115" font-size="20" fill="#0066aa" text-anchor="middle">+32 V</text>
+<circle cx="176" cy="108" r="6" fill="#18354e"/>
+<text x="112" y="217" font-size="20" fill="#18354e" text-anchor="middle">B    0 V</text>
+<path d="M176 210H291v-17h204v34H291v-17 M495 210H665" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<text x="393" y="217" font-size="20" fill="#bd490b" text-anchor="middle">−16 V</text>
+<circle cx="176" cy="210" r="6" fill="#18354e"/>
+<text x="112" y="319" font-size="20" fill="#18354e" text-anchor="middle">C    0 V</text>
+<path d="M176 312H291v-17h204v34H291v-17 M495 312H665" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<text x="393" y="319" font-size="20" fill="#bd490b" text-anchor="middle">−16 V</text>
+<circle cx="176" cy="312" r="6" fill="#18354e"/>
+<path d="M665 108V312" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<circle cx="665" cy="210" r="6" fill="#18354e"/>
+<text x="784" y="218" font-size="23" fill="#006f60" text-anchor="middle">星点 N   16 V</text>
+<path d="M205 88H266" stroke="#0066aa" stroke-width="3" fill="none" marker-end="url(#blue)" stroke-dasharray="none"/>
+<path d="M266 190H205" stroke="#bd490b" stroke-width="3" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<path d="M266 292H205" stroke="#bd490b" stroke-width="3" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<text x="385" y="356" font-size="20" fill="#18354e" text-anchor="middle">每相绕组电压 = 相端电位 − 星点电位</text>
+<text x="32" y="400" font-size="19" fill="#18354e" text-anchor="start">电位均以负母线为参考。箭头示意一种可能的电流方向，瞬间电流仍取决于此前的绕组状态。</text>
+</svg>

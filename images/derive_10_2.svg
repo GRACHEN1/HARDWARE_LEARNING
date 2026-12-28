@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="980" height="483" rx="18" fill="#f6f9fc"/>
+<text x="30" y="42" fill="#18354b" text-anchor="start" font-size="25" font-weight="700">三相参考值怎样变成居中脉冲</text>
+<text x="940" y="42" fill="#46607b" text-anchor="end" font-size="18" font-weight="500">横轴  时间（µs）    纵轴  分行显示</text>
+<polyline points="108.00,364.00 108.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="108.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">0</text>
+<polyline points="270.00,364.00 270.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="270.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">10</text>
+<polyline points="432.00,364.00 432.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="432.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">20</text>
+<polyline points="513.00,364.00 513.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="513.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">25</text>
+<polyline points="594.00,364.00 594.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="594.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">30</text>
+<polyline points="756.00,364.00 756.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="756.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">40</text>
+<polyline points="918.00,364.00 918.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="918.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">50</text>
+<polyline points="108.00,364.00 918.00,364.00" fill="none" stroke="#95aabb" stroke-linejoin="round" stroke-width="1.7" />
+<text x="92" y="370.0" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">0</text>
+<polyline points="108.00,281.67 918.00,281.67" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="287.6666666666667" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">1</text>
+<polyline points="108.00,199.33 918.00,199.33" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="205.33333333333334" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">2</text>
+<polyline points="108.00,117.00 918.00,117.00" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="123.0" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">3</text>
+<rect x="80" y="78" width="31" height="5" fill="#006caa"/>
+<text x="123" y="87" fill="#006caa" text-anchor="start" font-size="18" font-weight="600">A 相  15.625 µs</text>
+<polyline points="108.00,191.10 386.44,191.10 386.44,133.47 639.56,133.47 639.56,191.10 918.00,191.10" fill="none" stroke="#006caa" stroke-linejoin="round" stroke-width="3.7" />
+<rect x="385" y="78" width="31" height="5" fill="#c34b16"/>
+<text x="428" y="87" fill="#c34b16" text-anchor="start" font-size="18" font-weight="600">B 相  34.375 µs</text>
+<polyline points="108.00,273.43 234.56,273.43 234.56,215.80 791.44,215.80 791.44,273.43 918.00,273.43" fill="none" stroke="#c34b16" stroke-linejoin="round" stroke-width="3.7" />
+<rect x="690" y="78" width="31" height="5" fill="#087b65"/>
+<text x="733" y="87" fill="#087b65" text-anchor="start" font-size="18" font-weight="600">C 相  15.625 µs</text>
+<polyline points="108.00,355.77 386.44,355.77 386.44,298.13 639.56,298.13 639.56,355.77 918.00,355.77" fill="none" stroke="#087b65" stroke-linejoin="round" stroke-width="3.7" stroke-dasharray="10 6"/>
+<text x="32" y="450" fill="#18354b" text-anchor="start" font-size="19" font-weight="500">每相单独一行，高电平表示上管指令有效。图中暂不计死区和传播延迟。</text>
+</svg>

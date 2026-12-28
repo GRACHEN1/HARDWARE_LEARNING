@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Microsoft YaHei, sans-serif"><rect width="960" height="432" fill="#f6f9fc" rx="16"/>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0066aa"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd490b"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f60"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18354e"/></marker>
+<text x="32" y="44" font-size="25" fill="#18354e" text-anchor="start">Buck 连续导通模式  |  平均模型的小信号电路</text>
+<path d="M110 307V222 M110 146V113H243 M319 113H392 M532 113H813V167 M813 245V307H110 M801 167H825V245H801Z M636 113V196 M603 196H669 M603 214H669 M636 214V307" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M392 113c0-46 35-46 35 0s35 46 35 0s35-46 35 0s35 46 35 0" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<circle cx="110" cy="184" r="38" fill="none" stroke="#18354e" stroke-width="3"/>
+<circle cx="281" cy="113" r="38" fill="none" stroke="#18354e" stroke-width="3"/>
+<circle cx="636" cy="113" r="6" fill="#18354e"/>
+<circle cx="636" cy="307" r="6" fill="#18354e"/>
+<text x="110" y="176" font-size="20" fill="#18354e" text-anchor="middle">+</text>
+<text x="110" y="208" font-size="20" fill="#18354e" text-anchor="middle">−</text>
+<text x="260" y="120" font-size="20" fill="#18354e" text-anchor="middle">−</text>
+<text x="302" y="120" font-size="20" fill="#18354e" text-anchor="middle">+</text>
+<text x="200" y="191" font-size="23" fill="#0066aa" text-anchor="middle">D · v̂g</text>
+<text x="281" y="186" font-size="23" fill="#0066aa" text-anchor="middle">Vg · d̂</text>
+<text x="460" y="186" font-size="20" fill="#18354e" text-anchor="middle">L</text>
+<text x="701" y="211" font-size="20" fill="#18354e" text-anchor="middle">C</text>
+<text x="856" y="211" font-size="20" fill="#18354e" text-anchor="middle">R</text>
+<path d="M362 66H570" stroke="#0066aa" stroke-width="4" fill="none" marker-end="url(#blue)" stroke-dasharray="none"/>
+<text x="596" y="73" font-size="22" fill="#0066aa" text-anchor="middle">îL</text>
+<path d="M580 302V121" stroke="#bd490b" stroke-width="4" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<text x="548" y="216" font-size="26" fill="#bd490b" text-anchor="middle">v̂</text>
+<text x="706" y="91" font-size="20" fill="#bd490b" text-anchor="middle">输出节点</text>
+<text x="482" y="355" font-size="23" fill="#0066aa" text-anchor="middle">电感电压增量 = D · v̂g + Vg · d̂ − v̂</text>
+<text x="32" y="403" font-size="19" fill="#18354e" text-anchor="start">输入扰动与占空比扰动串联相加。输出电压从下向上量，电感电流分给电容和电阻负载。</text>
+</svg>

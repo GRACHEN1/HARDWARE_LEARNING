@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Microsoft YaHei, sans-serif"><rect width="960" height="432" fill="#f6f9fc" rx="16"/>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0066aa"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd490b"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f60"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18354e"/></marker>
+<text x="32" y="44" font-size="25" fill="#18354e" text-anchor="start">反相放大器的虚地与反馈电流</text>
+<path d="M444 138L444 322L628 230Z M444 188H314V96H476 M592 96H727V230H628 M727 230H849 M476 80H592V112H476Z M314 188H265 M265 172H153V204H265Z M153 188H59 M444 272H356V315 M330 315H382 M339 324H373 M348 333H364" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<text x="468" y="195" font-size="20" fill="#18354e" text-anchor="middle">−</text>
+<text x="468" y="279" font-size="20" fill="#18354e" text-anchor="middle">+</text>
+<text x="509" y="242" font-size="20" fill="#18354e" text-anchor="middle">运放</text>
+<text x="208" y="238" font-size="20" fill="#18354e" text-anchor="middle">10 kΩ</text>
+<text x="536" y="69" font-size="20" fill="#18354e" text-anchor="middle">20 kΩ</text>
+<text x="75" y="222" font-size="20" fill="#0066aa" text-anchor="middle">1 V</text>
+<text x="836" y="260" font-size="20" fill="#bd490b" text-anchor="middle">−2 V</text>
+<path d="M82 148H288" stroke="#0066aa" stroke-width="3" fill="none" marker-end="url(#blue)" stroke-dasharray="none"/>
+<text x="178" y="133" font-size="20" fill="#0066aa" text-anchor="middle">100 µA</text>
+<path d="M368 121H682" stroke="#bd490b" stroke-width="3" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<text x="583" y="158" font-size="20" fill="#bd490b" text-anchor="middle">100 µA</text>
+<circle cx="314" cy="188" r="6" fill="#18354e"/>
+<circle cx="727" cy="230" r="6" fill="#18354e"/>
+<text x="318" y="221" font-size="20" fill="#006f60" text-anchor="middle">≈ 0 V</text>
+<text x="32" y="400" font-size="19" fill="#18354e" text-anchor="start">假设供电允许输出 −2 V。输入端近似不吸电流，流向虚地的 100 µA 经反馈电阻流向输出。</text>
+</svg>

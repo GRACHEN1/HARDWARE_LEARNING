@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="980" height="483" rx="18" fill="#f6f9fc"/>
+<text x="30" y="42" fill="#18354b" text-anchor="start" font-size="25" font-weight="700">两条曲线相交，电压才停止下跌</text>
+<text x="940" y="42" fill="#46607b" text-anchor="end" font-size="18" font-weight="500">横轴  时间（µs）    纵轴  电流（A）</text>
+<polyline points="108.00,364.00 108.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="108.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">0</text>
+<polyline points="310.50,364.00 310.50,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="310.5" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">3</text>
+<polyline points="513.00,364.00 513.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="513.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">6</text>
+<polyline points="715.50,364.00 715.50,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="715.5" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">9</text>
+<polyline points="918.00,364.00 918.00,117.00" fill="none" stroke="#dbe4ec" stroke-linejoin="round" stroke-width="1" />
+<text x="918.0" y="393" fill="#18354b" text-anchor="middle" font-size="17" font-weight="500">12</text>
+<polyline points="108.00,364.00 918.00,364.00" fill="none" stroke="#95aabb" stroke-linejoin="round" stroke-width="1.7" />
+<text x="92" y="370.0" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">0</text>
+<polyline points="108.00,314.60 918.00,314.60" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="320.6" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">2</text>
+<polyline points="108.00,265.20 918.00,265.20" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="271.2" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">4</text>
+<polyline points="108.00,215.80 918.00,215.80" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="221.8" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">6</text>
+<polyline points="108.00,166.40 918.00,166.40" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="172.4" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">8</text>
+<polyline points="108.00,117.00 918.00,117.00" fill="none" stroke="#d2dfea" stroke-linejoin="round" stroke-width="1" />
+<text x="92" y="123.0" fill="#18354b" text-anchor="end" font-size="17" font-weight="500">10</text>
+<rect x="80" y="78" width="31" height="5" fill="#006caa"/>
+<text x="123" y="87" fill="#006caa" text-anchor="start" font-size="18" font-weight="600">负载电流</text>
+<polyline points="108.00,314.60 513.00,166.40 918.00,166.40" fill="none" stroke="#006caa" stroke-linejoin="round" stroke-width="3.7" />
+<rect x="385" y="78" width="31" height="5" fill="#c34b16"/>
+<text x="428" y="87" fill="#c34b16" text-anchor="start" font-size="18" font-weight="600">电感电流</text>
+<polyline points="108.00,314.60 513.00,240.50 715.50,166.40 918.00,166.40" fill="none" stroke="#c34b16" stroke-linejoin="round" stroke-width="3.7" />
+<text x="32" y="450" fill="#18354b" text-anchor="start" font-size="19" font-weight="500">0～6 µs 缺 9 µC，接着再缺 4.5 µC。9 µs 时电流追平，电容还需要回充。</text>
+</svg>

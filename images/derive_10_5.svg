@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Microsoft YaHei, sans-serif"><rect width="960" height="432" fill="#f6f9fc" rx="16"/>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0066aa"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd490b"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f60"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18354e"/></marker>
+<text x="32" y="44" font-size="25" fill="#18354e" text-anchor="start">同一根 5 A 电流矢量，两种转矩输出</text>
+<path d="M100 328H465 M100 328V62" stroke="#99afc3" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M100 328H250V128H100" stroke="#99afc3" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="6 6"/>
+<path d="M100 328L250 128" stroke="#0066aa" stroke-width="5" fill="none" marker-end="url(#blue)" stroke-dasharray="none"/>
+<path d="M100 328V78" stroke="#006f60" stroke-width="5" fill="none" marker-end="url(#green)" stroke-dasharray="none"/>
+<text x="273" y="120" font-size="20" fill="#0066aa" text-anchor="start">(3, 4) A</text>
+<text x="124" y="84" font-size="20" fill="#006f60" text-anchor="start">(0, 5) A</text>
+<text x="254" y="354" font-size="20" fill="#18354e" text-anchor="middle">3</text>
+<text x="75" y="135" font-size="20" fill="#18354e" text-anchor="middle">4</text>
+<text x="76" y="86" font-size="20" fill="#18354e" text-anchor="middle">5</text>
+<text x="60" y="64" font-size="20" fill="#18354e" text-anchor="middle">q</text>
+<text x="478" y="335" font-size="20" fill="#18354e" text-anchor="middle">d</text>
+<text x="516" y="126" font-size="20" fill="#0066aa" text-anchor="start">分给 d 轴 3 A，q 轴还剩 4 A。</text>
+<text x="516" y="184" font-size="20" fill="#0066aa" text-anchor="start">转矩约 1.2 N·m，铜损 3.75 W。</text>
+<text x="516" y="250" font-size="20" fill="#006f60" text-anchor="start">把电流全部转向 q 轴。</text>
+<text x="516" y="306" font-size="20" fill="#006f60" text-anchor="start">转矩约 1.5 N·m，铜损仍为 3.75 W。</text>
+<text x="32" y="400" font-size="19" fill="#18354e" text-anchor="start">采用幅值不变变换，忽略磁阻转矩。两支箭头等长，沿 q 轴的投影不同。</text>
+</svg>

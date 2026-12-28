@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Microsoft YaHei, sans-serif"><rect width="960" height="432" fill="#f6f9fc" rx="16"/>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0066aa"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd490b"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f60"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18354e"/></marker>
+<text x="32" y="44" font-size="25" fill="#18354e" text-anchor="start">同一条信号线，换一个参考点就会换一个读数</text>
+<path d="M115 285H300 M420 285H533 M677 285H855 M300 285v-15h120v30H300Z" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M533 285c0-38 36-38 36 0s36 38 36 0s36-38 36 0s36 38 36 0" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M115 285V217 M115 137V103H855" stroke="#0066aa" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<circle cx="115" cy="177" r="40" fill="none" stroke="#0066aa" stroke-width="3"/>
+<text x="115" y="170" font-size="20" fill="#0066aa" text-anchor="middle">+</text>
+<text x="115" y="206" font-size="20" fill="#0066aa" text-anchor="middle">−</text>
+<text x="222" y="181" font-size="20" fill="#0066aa" text-anchor="middle">传感器输出</text>
+<text x="360" y="249" font-size="20" fill="#18354e" text-anchor="middle">共用电阻 R</text>
+<text x="601" y="240" font-size="20" fill="#18354e" text-anchor="middle">共用电感 L</text>
+<path d="M148 331H815" stroke="#bd490b" stroke-width="3" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<text x="486" y="358" font-size="20" fill="#bd490b" text-anchor="middle">驱动电流回到电源负端</text>
+<path d="M855 278V111" stroke="#006f60" stroke-width="3" fill="none" marker-end="url(#green)" stroke-dasharray="none"/>
+<text x="771" y="196" font-size="20" fill="#006f60" text-anchor="middle">接收端读数</text>
+<circle cx="115" cy="285" r="6" fill="#18354e"/>
+<circle cx="855" cy="285" r="6" fill="#18354e"/>
+<circle cx="855" cy="103" r="6" fill="#18354e"/>
+<text x="114" y="316" font-size="20" fill="#18354e" text-anchor="middle">本地地</text>
+<text x="855" y="316" font-size="20" fill="#18354e" text-anchor="middle">电源负端</text>
+<text x="32" y="400" font-size="19" fill="#18354e" text-anchor="start">接收端从右下角量到右上角，读数包含传感器输出和共用回线上的压降。</text>
+</svg>

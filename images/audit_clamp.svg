@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Microsoft YaHei, sans-serif"><rect width="960" height="432" fill="#f6f9fc" rx="16"/>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0066aa"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd490b"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f60"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18354e"/></marker>
+<text x="32" y="44" font-size="25" fill="#18354e" text-anchor="start">反激原边关断时，漏感电流从哪里返回？</text>
+<path d="M55 94H561V158 M561 236V276H382 M332 276H185V303 M185 94V126 M185 238V276 M420 94V184 M392 184H448 M392 201H448 M420 201V276 M548 158H574V236H548Z" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M185 126c-38 0-38 28 0 28s38 28 0 28s-38 28 0 28s38 28 0 28" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M332 276H342 M342 260V292L378 276Z M378 254V298 M378 276H389" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<path d="M185 303L146 329 M185 342V356H151 M185 356H219 M163 364H207" stroke="#18354e" stroke-width="3" fill="none" marker-end="none" stroke-dasharray="none"/>
+<circle cx="185" cy="94" r="6" fill="#18354e"/>
+<circle cx="185" cy="276" r="6" fill="#18354e"/>
+<circle cx="420" cy="94" r="6" fill="#18354e"/>
+<circle cx="420" cy="276" r="6" fill="#18354e"/>
+<circle cx="185" cy="303" r="6" fill="#18354e"/>
+<circle cx="185" cy="342" r="6" fill="#18354e"/>
+<text x="105" y="80" font-size="20" fill="#18354e" text-anchor="middle">母线 +Vin</text>
+<text x="99" y="191" font-size="20" fill="#18354e" text-anchor="middle">原边</text>
+<text x="85" y="282" font-size="20" fill="#18354e" text-anchor="middle">漏极</text>
+<text x="250" y="333" font-size="20" fill="#18354e" text-anchor="middle">Q 关断</text>
+<text x="359" y="329" font-size="20" fill="#18354e" text-anchor="middle">D1</text>
+<text x="466" y="195" font-size="20" fill="#18354e" text-anchor="middle">C1</text>
+<text x="608" y="201" font-size="20" fill="#18354e" text-anchor="middle">R1</text>
+<text x="440" y="307" font-size="23" fill="#bd490b" text-anchor="middle">K</text>
+<path d="M237 244H320" stroke="#bd490b" stroke-width="4" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<path d="M379 220V125" stroke="#bd490b" stroke-width="4" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<path d="M332 121H234" stroke="#bd490b" stroke-width="4" fill="none" marker-end="url(#red)" stroke-dasharray="none"/>
+<text x="361" y="215" font-size="23" fill="#bd490b" text-anchor="middle">+</text>
+<text x="361" y="142" font-size="23" fill="#bd490b" text-anchor="middle">−</text>
+<text x="673" y="124" font-size="21" fill="#18354e" text-anchor="start">钳位支路接通时</text>
+<text x="673" y="180" font-size="20" fill="#bd490b" text-anchor="start">K 点电位 ≈ Vin + VC</text>
+<text x="673" y="228" font-size="20" fill="#0066aa" text-anchor="start">反射平台 ≈ Vin + VR</text>
+<text x="673" y="276" font-size="20" fill="#006f60" text-anchor="start">漏感反压 ≈ VC − VR</text>
+<text x="32" y="403" font-size="19" fill="#18354e" text-anchor="start">忽略 D1 压降。C1 与 R1 并联，电容正端在 K，负端接母线正极。红色箭头标出充电回路方向。</text>
+</svg>
