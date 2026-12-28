@@ -10,7 +10,7 @@ let html = get("index.html")
     /src="(images\/[^"]+)"/g,
     (_, file) =>
       'src="' +
-      data(file, /\.png$/i.test(file) ? "image/png" : /\.svg$/i.test(file) ? "image/svg+xml" : "image/jpeg") +
+      data(file, /\.webp$/i.test(file) ? "image/webp" : /\.png$/i.test(file) ? "image/png" : /\.svg$/i.test(file) ? "image/svg+xml" : "image/jpeg") +
       '"',
   )
   .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, file) => {
