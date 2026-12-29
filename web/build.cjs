@@ -312,11 +312,14 @@ fs.writeFileSync(
   "index.html",
   '<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kinet · 机器人工程知识库</title><link rel="icon" href="data:image/svg+xml,' +
     mark +
-    '"><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css"><link rel="stylesheet" href="web/companion.css"><body><header></header><main></main><dialog></dialog><template id="naiwa"><img src="images/naiwa-rest.webp" alt="" draggable="false"><img src="images/naiwa-classic.webp" alt="" draggable="false"><img src="images/naiwa-pirate.webp" alt="" draggable="false"><img src="images/naiwa-fan.webp" alt="" draggable="false"><img src="images/naiwa-mech.webp" alt="" draggable="false"></template>' +
+    '"><link rel="stylesheet" href="web/vendor/katex.min.css"><link rel="stylesheet" href="web/main.css"><link rel="stylesheet" href="web/companion.css"><body><header></header><main></main><dialog></dialog><template id="naiwa">' +
+    [0,1,2,3].map(i => '<img alt="" draggable="false" src="data:image/webp;base64,' +
+      fs.readFileSync("images/partner" + i + ".webp").toString("base64") + '">').join("") +
+    '</template>' +
     pages +
     "<script>const db=" +
     JSON.stringify(meta).replaceAll("<", "\\u003c") +
-    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/physical.js"></script><script src="web/bench.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/waves.js"></script><script src="web/matter.js"></script><script src="web/signals.js"></script><script src="web/motion.js"></script><script src="web/experiments.js"></script><script src="web/stages.js"></script><script src="web/player.js"></script><script src="web/foc.js"></script><script src="web/app.js"></script><script src="web/companion.js"></script></body></html>',
+    '</script><script src="web/vendor/katex.min.js"></script><script src="web/art.js"></script><script src="web/models.js"></script><script src="web/physical.js"></script><script src="web/bench.js"></script><script src="web/engineering.js"></script><script src="web/labs.js"></script><script src="web/waves.js"></script><script src="web/matter.js"></script><script src="web/signals.js"></script><script src="web/motion.js"></script><script src="web/experiments.js"></script><script src="web/stages.js"></script><script src="web/player.js"></script><script src="web/foc.js"></script><script src="web/app.js"></script><script src="web/naiwa.js"></script><script src="web/companion.js"></script></body></html>',
 );
 const html = fs.readFileSync("index.html", "utf8");
 fs.writeFileSync(

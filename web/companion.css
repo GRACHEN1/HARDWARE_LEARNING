@@ -1,55 +1,37 @@
 #studyFrog {
   position: fixed;
   z-index: 8;
-  --size: clamp(100px, 17vh, 164px);
+  --size: clamp(100px, 18vh, 175px);
   font: 13px/1.55 "Microsoft YaHei", sans-serif;
   user-select: none;
 }
 #studyFrog .nf-pet {
   display: block;
+  position: relative;
   padding: 0;
-  width: calc(var(--size) * .72);
+  width: calc(var(--size) * .9);
   height: var(--size);
   cursor: grab;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
   border-radius: 40%;
 }
-#studyFrog .nf-pet::before {
-  content: "";
-  position: absolute;
-  inset: 93% 10% -2%;
-  background: radial-gradient(ellipse, #472c1950, transparent 68%);
-}
 #studyFrog .nf-frame {
   display: block;
-  width: var(--size);
-  height: var(--size);
-  margin-left: calc(var(--size) * -.14);
   pointer-events: none;
-  overflow: hidden;
-  transform-origin: 50% 97%;
-  animation: nf-breathe 4s ease-in-out infinite;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--size) * 1.15);
+  height: calc(var(--size) * 1.417);
 }
-#studyFrog .nf-frame img {
-  display: block;
-  width: 300%;
-  max-width: none;
-  height: 200%;
-}
-#studyFrog.nf-left .nf-pet { transform: scaleX(-1); }
-#studyFrog[data-pose="1"] .nf-frame { animation: nf-greet .48s ease-in-out 2; }
-#studyFrog[data-pose="2"] .nf-frame { animation: nf-peek 2.9s ease both; }
-#studyFrog[data-pose="3"] .nf-frame { animation: nf-laugh .23s ease-in-out 8; }
-#studyFrog[data-pose="4"] .nf-frame { animation: nf-stretch 2.9s ease both; }
-#studyFrog[data-pose="5"] .nf-frame { animation-duration: 5s; }
 #studyFrog.nf-drag .nf-pet { cursor: grabbing; }
-#studyFrog.nf-drag .nf-frame { animation: nf-dangle .75s ease-in-out infinite alternate; transform-origin: 50% 25%; }
 #studyFrog :is(.nf-hint,.nf-tools) {
   position: absolute;
   right: 12%;
   width: max-content;
-  max-width: min(175px, 53vw);
+  max-width: min(185px, 53vw);
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--edge);
@@ -57,107 +39,95 @@
   box-shadow: 0 4px 18px #0a253217;
 }
 #studyFrog .nf-hint {
-  bottom: calc(100% + 6px);
+  bottom: 65%;
+  right: calc(100% + 8px);
   padding: 8px 13px;
   pointer-events: none;
 }
-#studyFrog.nf-top .nf-hint { bottom: auto; top: 104%; }
-#studyFrog.nf-left .nf-hint { left: 12%; right: auto; }
+#studyFrog.nf-left .nf-hint { left: calc(100% + 8px); right: auto; }
 #studyFrog .nf-tools {
   display: none;
   bottom: 8%;
-  right: 96%;
+  right: 104%;
   padding: 1px 5px;
 }
 #studyFrog .nf-tools button { font-size: 12px; white-space: nowrap; }
-#studyFrog.nf-left .nf-tools { left: 96%; right: auto; }
+#studyFrog.nf-left .nf-tools { left: 104%; right: auto; }
 #studyFrog.nf-show:not(.nf-drag,.nf-small) .nf-tools,
 #studyFrog .nf-tools:focus-within { display: flex; }
 @media (max-width: 820px) {
-  #studyFrog { --size: 86px; }
+  #studyFrog { --size: 90px; }
+  #studyFrog .nf-hint, #studyFrog.nf-left .nf-hint {bottom:135%;right:5%;left:auto;}
+  #studyFrog.nf-left .nf-hint {left:5%;right:auto;}
+  #studyFrog.nf-top .nf-hint {bottom:auto;top:100%;}
 }
 #studyFrog.nf-small { --size: 50px; }
-@keyframes nf-breathe { 50% { transform: translateY(-1px) scaleY(1.009); } }
-@keyframes nf-greet { 46% { transform: translateY(-6%) rotate(-3deg); } }
-@keyframes nf-peek { 40%,60% { transform: rotate(-6deg); } }
-@keyframes nf-laugh { 50% { transform: translateY(-3%) rotate(2deg); } }
-@keyframes nf-stretch { 45% { transform: translateY(-2%) rotate(4deg); } }
-@keyframes nf-dangle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-@media (prefers-reduced-motion: reduce) {
-  #studyFrog .nf-frame, #studyFrog .nf-pet { animation: none !important; transition: none; }
-}
 @media print { #studyFrog { display: none; } }
-/* Costume picker stays in the viewport even when the pet is at an edge. */
-#studyFrog img.nf-rest {
-  width: 200%;
-  height: 200%;
-  max-width: none;
-  display: block;
-}
-#studyFrog .nf-frame { position: relative; }
-#studyFrog .nf-frame img { position: absolute; inset: 0 auto auto 0; }
-#studyFrog[data-pose="0"] .nf-frame img:not(.nf-rest),
-#studyFrog:not([data-pose="0"]) .nf-frame .nf-rest,
-#studyFrog:not([data-pose="0"]) .nf-lid { display: none; }
-#studyFrog .nf-lid {
-  position: absolute;
-  width: 5.9%;
-  height: 5.5%;
-  border-radius: 50%;
-  background: linear-gradient(#ffdf85,#ffcb65);
-  border-bottom: 1px solid #68430e;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  animation: nf-blink 9.6s infinite;
-}
-@keyframes nf-blink {
-  0%, 26%, 28%, 79%, 81%, 100% { opacity: 0; }
-  26.7%, 27.4%, 79.7%, 80.4% { opacity: 1; }
-}
-#studyFrog .nf-closet:not([hidden]) {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: calc(100% + 6px);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding: 6px;
-  gap: 4px;
-  width: min(208px, 56vw);
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--edge);
-  box-shadow: 0 6px 24px #0a253224;
-  border-radius: 16px;
-}
-#studyFrog.nf-left .nf-closet { left: 0; right: auto; }
-#studyFrog.nf-top .nf-closet { top: 105%; bottom: auto; }
-#studyFrog .nf-closet button {
-  flex-direction: column;
-  border: 1px solid transparent;
-  border-radius: 11px;
-  font-size: 12px;
-  padding: 5px 0;
-  gap: 3px;
-}
-#studyFrog .nf-closet button:hover { background: var(--wash); }
-#studyFrog .nf-closet button[aria-pressed="true"] {
-  background: var(--wash);
-  border-color: var(--green);
-  color: var(--green);
-}
-#studyFrog .nf-closet button span { width: 64px; height: 64px; overflow: hidden; }
 #studyFrog .nf-tools { max-width: none; }
-@media (max-width: 390px) {
-  #studyFrog .nf-tools button { padding: 7px 4px; }
+#studyFrog .nf-closet:not([hidden]) {
+  position: fixed;
+  bottom: 20px;
+  right: calc(var(--size) * .94 + 16px);
+  width: min(696px, 80vw);
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 0 12px 54px #0a253227;
+  padding: 14px 16px 16px;
+  z-index: 2;
 }
-@media (max-height: 440px), (max-width: 340px) {
-  #studyFrog .nf-closet:not([hidden]) {
-    position: fixed;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%,-50%);
-  }
+#studyFrog.nf-left .nf-closet { left: calc(var(--size) * .94 + 16px); right:auto; }
+#studyFrog .nf-title {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2px 10px; font-size:16px;
 }
-@media (prefers-reduced-motion: reduce) {
-  #studyFrog .nf-lid { animation: none; }
+#studyFrog .nf-close {
+  font:22px/1 Arial; width:30px; height:30px;
+  justify-content:center; border-radius:50%; background:var(--bg);
+}
+#studyFrog .nf-grid {
+  display:grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap:8px;
+  max-height: calc(100dvh - 130px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  position:relative;
+}
+#studyFrog .nf-grid button {
+  display:flex;
+  flex-direction:column; position:relative;
+  border:1px solid var(--edge); border-radius:12px;
+  font-size:12px; background:var(--bg);
+  padding:6px 2px; gap:4px;
+}
+#studyFrog .nf-grid button:hover {background:var(--wash);}
+#studyFrog .nf-grid button[aria-pressed="true"] {
+  background:var(--wash); border-color:var(--green); color:var(--green);
+}
+#studyFrog .nf-grid button[aria-pressed="true"]::after {
+  content:"✓"; position:absolute; right:4px; top:4px;
+  border-radius:50%; width:16px; line-height:16px;
+  background:var(--green); color:var(--card);
+}
+#studyFrog .nf-grid span {
+  display:block; width:min(100%,74px);aspect-ratio:1;overflow:hidden;
+}
+#studyFrog .nf-grid img {
+  display:block; width:400%;height:200%;max-width:none;
+}
+#studyFrog .nf-grid img.nf-classic {width:100%;height:100%;object-fit:contain;}
+#studyFrog:has(.nf-closet:not([hidden])) .nf-tools {display:none}
+@media(max-width:900px) {
+  #studyFrog .nf-closet:not([hidden]) {left:50%;right:auto;transform:translateX(-50%);width:min(94vw,640px);bottom:12px}
+  #studyFrog .nf-grid {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  #studyFrog .nf-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #studyFrog .nf-closet:not([hidden]) {padding:10px;}
+  #studyFrog .nf-tools button {padding:6px 4px}
+  #studyFrog .nf-tools {bottom:15%;}
+  #studyFrog.nf-mid .nf-tools {right:auto;left:50%;transform:translateX(-50%);bottom:107%;}
+  #studyFrog.nf-mid.nf-top .nf-tools {bottom:auto;top:105%;}
+  #studyFrog.nf-mid.nf-top .nf-hint {top:151%}
 }
