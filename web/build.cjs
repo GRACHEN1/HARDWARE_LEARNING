@@ -33,6 +33,15 @@ const covered = new Set(
     " ",
   ),
 );
+// These figures are the subject of the text. Show the actual connections,
+ // block diagrams and data sheets where the reader needs them.
+const inlineFigures = new Set([
+  "opamp_ideal_model","opamp_inverting","opamp_noninverting","opamp_differential","ads1115_block",
+  "mos_datasheet_p1","mos_datasheet_p2","mos_datasheet_p3","mos_datasheet_p4",
+  "ldo_block_diagram","pfc_control_block","pfc_llc_architecture","llc_equivalent_circuit",
+  "llc_integrated_transformer","fpe_loop_block_diagram_v2","fpe_small_signal_model_v2",
+  "foc_block","rcd_clamp_circuit","boost_pfc_circuit","si_return_path"
+]);
 function scene(key) {
   return '<section class="scene" data-scene="' + key + '"></section>';
 }
@@ -109,6 +118,8 @@ function add(id, title, parent, src = "") {
       // Side-by-side diagrams accompany the existing lesson animation.
       if (img.includes('title="对照图"')) return img;
       const alt = img.match(/alt="([^"]*)"/)?.[1] || "参考图";
+      if (inlineFigures.has(name))
+        return '<figure class="sourceFigure">' + img + '<figcaption>' + alt + ' · 点击放大</figcaption></figure>';
       return (
         (covered.has(name)
           ? ""
@@ -148,8 +159,14 @@ for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".md"))) {
   }
   let page = id, heading = 0;
   const pending = [];
-  sources[f] = src.replace(/^<a id="([\w-]+)"><\/a>\s*|^#{2,4} .+$/gm, (line, anchor) => {
+  sources[f] = src.replace(/^<a id="([\w-]+)"><\/a>\s*|^#{2,4} .+$/gm, (line, anchor, offset) => {
     if (anchor) {
+      // Anchors inside a merged discussion belong to its current section.
+      if (id === "2" && /^sec-2-\d+-/.test(anchor) &&
+          !/^(?:<a id="[^"]+"><\/a>\s*)*### /.test(src.slice(offset+line.length))) {
+        anchors.set(f + "#" + anchor, heading ? page + "~" + (heading-1) : page);
+        return "";
+      }
       pending.push(f + "#" + anchor);
       return "";
     }
@@ -177,9 +194,11 @@ for (const [file, id] of Object.entries(files)) {
   let src = sources[file]
     .replace(/^<!--lab (\w+)-->$/gm, "@lab $1")
     .replace(/^# .*\n/, "");
+  if (id === "guide")
+    src = src.replaceAll("](https://grachen1.github.io/HARDWARE_LEARNING/#", "](#");
   if (id === "10")
     src =
-      "相关专题　[电机种类与选型](#motors) · [FOC 算法架构](#foc) · [半桥时序](#pwm)\n\n" +
+      "相关专题　[电机种类与选型](#motors) · [绕组与磁链](#winding) · [定子铁耗](#iron-loss) · [FOC 算法架构](#foc) · [半桥时序](#pwm)\n\n" +
       src;
   if (id === "terms")
     src =

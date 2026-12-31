@@ -38,6 +38,8 @@ const syllabus = {
     "validation",
   ],
   me: ["kinematics", "structure", "transmission", "motors", "gear", "mobile"],
+  transmission: ["planetary", "harmonic", "cycloid"],
+  motors: ["flux-path", "winding", "iron-loss"],
   sw: ["isr", "foc"],
   refs: ["guide", "terms", "style"],
   9: ["9.1", "9.2", "9.3", "9.4", "9.5", "pwm", "9.6"],
@@ -138,7 +140,7 @@ function row(k, subtitle = "") {
 const desc = [
   "配电保护、关节驱动与传感器",
   "从实时调度到 FOC 控制算法",
-  "运动学、传动、轴承与移动底盘",
+  "关节减速器、电机磁路、支承与底盘",
 ];
 function home() {
   let last = aliases[read("last", "")] || read("last", ""),
@@ -147,7 +149,7 @@ function home() {
 <div class="sectiontitle"><h2>知识领域</h2><a href="#terms">概念索引 ${icon("arrow", 16)}</a></div>
 <div class="domains">${domains.map((k, i) => `<a href="#${k}" class="domain ${k}"><div class="symbol">${icon(k, 29)}</div><div><h3>${title(k)} <em>${["Hardware", "Software", "Mechanics"][i]}</em></h3><p>${desc[i]}</p></div>${icon("up", 18)}</a>`).join("")}</div>
 <div class="sectiontitle"><h2>专题精读</h2><a href="#all">全部章节 ${icon("arrow", 16)}</a></div>
-<div class="picks">${featured.map((k, i) => `<a href="#${k}"><b>${String(i + 1).padStart(2, "0")}</b><div><strong>${title(k)}</strong><small>${["用一台俯仰关节串起力、电与控制", "防反接、过压、两种预充和软启动", "运动学、奇异位置与力矩映射", "行星轮系、传动误差与扭转共振", "轴承反力、结构挠度与装配误差", "电池边界、支路压降与再生制动", "电流采样、编码器与力传感", "总线负载、分布式时钟与回流", "温升、故障响应与停止距离", "差速转向、坡道与牵引力", "伏秒平衡、占空比上限与掉压", "反相变换、器件应力与四开关调制", "开关延迟、死区与 ADC 采样窗口", "从三相采样到双 PI 与 SVPWM", "磁场、转差与轴端转矩", "从动能到加速转矩", "采样、计算与同步装载"][i]}</small></div>${icon("arrow", 17)}</a>`).join("")}</div></div>`;
+<div class="picks">${featured.map((k, i) => `<a href="#${k}"><b>${String(i + 1).padStart(2, "0")}</b><div><strong>${title(k)}</strong><small>${["用一台俯仰关节串起力、电与控制", "防反接、过压、两种预充和软启动", "运动学、奇异位置与力矩映射", "行星、谐波、摆线与传动误差", "轴承反力、结构挠度与装配误差", "电池边界、支路压降与再生制动", "电流采样、编码器与力传感", "总线负载、分布式时钟与回流", "温升、故障响应与停止距离", "差速转向、坡道与牵引力", "伏秒平衡、占空比上限与掉压", "反相变换、器件应力与四开关调制", "开关延迟、死区与 ADC 采样窗口", "从三相采样到双 PI 与 SVPWM", "轴向磁通、绕组磁链与定子铁耗", "从动能到加速转矩", "采样、计算与同步装载"][i]}</small></div>${icon("arrow", 17)}</a>`).join("")}</div></div>`;
 }
 function branch(k) {
   const links = (current === "all" && !children(k).length ? db[k].heads : [])
@@ -241,6 +243,27 @@ function render() {
       if (!chart.isConnected) a.append(chart);
       modelPlot(chart, k);
     }
+    a.querySelectorAll("figure.drawing").forEach((figure) => {
+      const pane = figure.querySelector("div");
+      const toggle = document.createElement("button");
+      toggle.className = "diagramZoom";
+      toggle.type = "button";
+      toggle.textContent = pane.querySelector("svg").getAttribute("aria-label");
+      const action = document.createElement("span");
+      toggle.append(action);
+      figure.prepend(toggle);
+      function zoom(on) {
+        figure.classList.toggle("zoomed", on);
+        toggle.setAttribute("aria-expanded", String(on));
+        action.textContent = on ? "左右滑动 · 缩小" : "放大图纸 ＋";
+        pane.scrollLeft = 0;
+      }
+      toggle.onclick = () => zoom(!figure.classList.contains("zoomed"));
+      pane.onclick = () => {
+        if (toggle.offsetWidth && !figure.classList.contains("zoomed")) zoom(true);
+      };
+      zoom(false);
+    });
     a.querySelectorAll("img").forEach((im) => {
       im.onclick = () => {
         modal.innerHTML =

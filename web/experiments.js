@@ -4,6 +4,7 @@ function enhanceLab(el) {
     first = el.querySelector("input"),
     original = el.querySelector(".viz,.plot");
   if (!first || !original) return;
+  if (!["buck","bb","precharge","regen","soft","lc","heat","timing","adc","speed"].includes(k)) return;
   const pair = document.createElement("div"),
     aux = document.createElement("div");
   pair.className = "pairedLab";
@@ -19,14 +20,8 @@ function enhanceLab(el) {
     "lc",
     "heat",
   ].includes(k);
-  const physical = timeline || ["timing", "adc", "speed"].includes(k);
-  const curve = !el.point && !el.pulse;
-  aux.innerHTML =
-    (physical ? '<div class="device"></div>' : "") +
-    (curve ? '<div class="trace"></div>' : "") +
-    '<div class="reading"></div>';
-  const trace = aux.querySelector(".trace"),
-    device = aux.querySelector(".device");
+  aux.innerHTML = '<div class="device"></div><div class="reading"></div>';
+  const device = aux.querySelector(".device");
   if (timeline)
     el.insertAdjacentHTML(
       "beforeend",
@@ -40,102 +35,10 @@ function enhanceLab(el) {
     );
   const phase = el.querySelector(".phaseControl input"),
     rad = Math.PI / 180;
-  if (trace) dragTrace(trace, first);
   function draw() {
     const [x, y, z, w] = [...el.querySelectorAll("input")].map((e) => +e.value);
     const u = phase ? +phase.value / 100 : 0;
     let status = "";
-    if (trace) {
-      let [unit, fn, note = "", other] = {
-        channel: [
-          "有效过驱动 V",
-          (v) => Math.max(0, v - 2.5),
-          "阈值以下按零计，弱反型电流省略",
-        ],
-        arm: [
-          "保持力矩 N·m",
-          (v) => (y + 0.6) * 9.81 * 0.4 * Math.cos(v * rad),
-        ],
-        jacobian: [
-          "肩轴力矩 N·m",
-          (v) => 19.62 * 0.2 * (Math.cos(v * rad) + Math.cos((v + y) * rad)),
-          "紫线为肘轴力矩",
-          (v) => 19.62 * 0.2 * Math.cos((v + y) * rad),
-        ],
-        bearing: [
-          "支座 B 反力 N",
-          (v) => z * (1 + y / v),
-          "紫线为支座 A，负值表示向下",
-          (v) => (-z * y) / v,
-        ],
-        beam: [
-          "端点挠度 mm",
-          (v) => (z * y ** 3) / (3 * 69000 * ((30 * v ** 3) / 12)),
-        ],
-        twist: [
-          "单侧加载总位移 mm",
-          (v) => 400 * v * rad + 4000 / y,
-          "先走完空程，再施加 10 N·m",
-        ],
-        planet: ["行星架转角 °", (v) => v / 5],
-        wheel: ["偏航角速度 rad/s", (v) => (y - v) / 0.5],
-        activecharge: [
-          "开关频率 kHz",
-          (v) => (10 * v * (48 - v)) / 48,
-          "蓝条为高侧导通比例",
-        ],
-        limit: [
-          "最大占空比 %",
-          (v) => 100 - (y * v) / 1e4,
-          "紫线为最小占空比",
-          (v) => (z * v) / 1e4,
-        ],
-        pwm: [
-          "最大占空比 %",
-          (v) => 100 - ((y + z + w) * v) / 1e4,
-          "紫线为最小占空比",
-          (v) => ((y + 400) * v) / 1e4,
-        ],
-        park: [
-          "q 轴电流 A",
-          (v) => -2 * Math.sin(v * rad),
-          "紫线为 d 轴电流",
-          (v) => 2 * Math.cos(v * rad),
-        ],
-        speed: [
-          "转子转速 r/min",
-          (v) => ((60 * y) / v) * (1 - z / 100),
-          "紫线为同步转速，极对数取整数",
-          (v) => (60 * y) / v,
-        ],
-        system: [
-          "电池侧功率 W",
-          (v) => (v >= 0 ? (v * 100) / y : (v * y) / 100),
-          "负值表示回馈，忽略辅助负载",
-        ],
-        reverse: [
-          "二极管后端 V",
-          (v) => Math.max(0, v - y),
-          "仅计算第一行，按恒压降及电阻负载估算",
-        ],
-        ovp: [
-          "串联开关后端 V",
-          (v) => (v >= y ? 0 : v),
-          "假设过压立即切断，忽略储能、迟滞与 TVS",
-        ],
-      }[k];
-      sweepPlot(trace, {
-        label: first.parentNode.firstChild.textContent,
-        unit,
-        fn,
-        lo: +first.min,
-        hi: +first.max,
-        x,
-        step: +first.step,
-        extra: other ? [{ fn: other, color: "#bba7ff" }] : [],
-      });
-      status = unit + "　" + num(fn(x)) + (note ? " · " + note : "");
-    }
     if (device) {
       const A = "#ffb65b",
         B = "#62e8d3",
@@ -209,10 +112,10 @@ function enhanceLab(el) {
             );
           dial(112, 110, 71, th * rad, B);
           dial(112, 110, 58, 0, A);
-          txt(303, 79, "采样角度", A);
-          txt(303, 112, "执行时角度", B);
+          txt(303, 79, "A 装载时", A);
+          txt(303, 112, "B 装载时", B);
           txt(303, 154, "相差 " + num(th) + "°");
-          status = "沿正向旋转 · 以采样角度为零";
+          status = "同一电频率，取 A 装载时的电角为零";
           break;
         }
         case "adc": {
@@ -254,6 +157,7 @@ function enhanceLab(el) {
           txt(295, 98, "磁场 " + num(turns) + " 圈", B);
           txt(295, 139, "转子 " + num(turns * (1 - z / 100)) + " 圈", A);
           txt(295, 181, x + " 对磁极");
+          status = "同步转速 " + num(60*y/x) + " r/min · 转子 " + num(60*y/x*(1-z/100)) + " r/min";
           break;
         }
         case "precharge": {

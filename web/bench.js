@@ -1,4 +1,10 @@
-// One model, one view of the mechanism and one trace. The slider and plot are bidirectional.
+// Show a sweep only when its shape, threshold or intersection explains the lesson.
+const sweepLessons = new Set([
+  "0.1","0.2","0.3","0.4","0.5","0.6","0.7","0.8","0.9","0.10","0.11",
+  "1.2","1.6","1.8","2.1","2.5","2.11",
+  "3.6","3.8","3.10","4.2","5.2","5.2.2","5.2.4","5.10","5.17",
+  "6.2","6.4","6.6","8.2","8.3","8.5","8.10","9.3","9.5","10.4","gear"
+]);
 function num(v) {
   return Number(v.toPrecision(4)).toString();
 }
@@ -80,7 +86,7 @@ function modelPlot(el, k) {
       : Math.pow(10, Math.floor(Math.log10(high - low)) - 2);
   const slider = (n, low, high, s, v) =>
     `<label><span>${n}</span><input type="range" min="${low}" max="${high}" step="${s}" value="${v}"><output></output></label>`;
-  const third = k === "5.10";
+  const third = k === "5.10", sweep = sweepLessons.has(k);
   el.className = "bench";
   el.dataset.bench = k;
   const x0 =
@@ -98,7 +104,7 @@ function modelPlot(el, k) {
       9.3: 20,
       10.2: 10,
       2.1: 12,
-      2.8: 6,
+      2.8: 10,
       10.4: 0.3,
       0.11: 3,
       9.5: 6,
@@ -113,7 +119,7 @@ function modelPlot(el, k) {
       6.4: 3.16,
     }[k] ?? (lo + hi) / 2;
   const first = mechanism(k, x0, initial, rule(x0, initial), 0, 0.5);
-  el.innerHTML = `<div class="benchHeader"><strong>${first[0]}</strong><button class="resetBench">复位</button></div><p class="benchIntro"></p><div class="coupled"><div class="device"></div><div class="trace"></div></div><div class="meter"></div><div class="adjust">${slider(label, lo, hi, step, x0)}${slider(control, low, high, inc, initial)}${third ? slider("二极管压降 V", 0.2, 1, 0.01, 0.5) : ""}</div><div class="benchTools"><button class="runBench">▷ 扫描参数</button><button class="holdBench">Ⅱ 暂停动作</button></div><p class="observe"></p>`;
+  el.innerHTML = `<div class="benchHeader"><strong>${first[0]}</strong><button class="resetBench">复位</button></div><p class="benchIntro"></p><div class="${sweep ? "coupled" : "singleView"}"><div class="device"></div>${sweep ? '<div class="trace"></div>' : ""}</div><div class="meter"></div><div class="adjust">${slider(label, lo, hi, step, x0)}${slider(control, low, high, inc, initial)}${third ? slider("二极管压降 V", 0.2, 1, 0.01, 0.5) : ""}</div><div class="benchTools"><button class="runBench">▷ 扫描参数</button><button class="holdBench">Ⅱ 暂停动作</button></div><p class="observe"></p>`;
   const $ = (s) => el.querySelector(s),
     sliders = [...el.querySelectorAll("input")],
     device = $(".device"),
@@ -136,7 +142,9 @@ function modelPlot(el, k) {
     start = 0,
     from = 0;
   let x, q, y, p, fn;
+  run.hidden = !sweep;
   hold.hidden = !animated;
+  $(".benchTools").hidden = !animated && !sweep;
   function paint() {
     const [title, art, focus] = mechanism(k, x, q, y, time, p);
     device.innerHTML = `<svg viewBox="0 0 400 220" role="img" aria-label="${title}">${art}</svg>`;
@@ -162,7 +170,7 @@ function modelPlot(el, k) {
             { color: "#bba7ff", fn: (v) => q / (1 - v / 100) },
           ]
         : [];
-    sweepPlot(trace, { label, unit, lo, hi, x, fn, step, extra });
+    if (trace) sweepPlot(trace, { label, unit, lo, hi, x, fn, step, extra });
     $(".meter").innerHTML =
       `<span>${label}　<b>${num(x)}</b></span><span>${unit}　<b>${num(y)}</b></span>`;
     paint();
@@ -250,9 +258,9 @@ function modelPlot(el, k) {
       stop();
       sync();
     };
-  dragTrace(trace, sliders[0]);
+  if (trace) dragTrace(trace, sliders[0]);
   let preview =
-    !animated &&
+    sweep && !animated &&
     !read("still", false) &&
     !matchMedia("(prefers-reduced-motion:reduce)").matches;
   el.addEventListener("pointerdown", () => (preview = false));

@@ -4,6 +4,60 @@ const blue = "#268dba",
   steel = "#8298a3";
 function engineering(el, key) {
   const defs = {
+    magpath: [
+      "局部磁路 · 径向气隙沿圆周展开",
+      ["齿宽 mm",1.3,2.3,1.7,.1],
+      ["轭厚 mm",3.5,6,4.6,.1]
+    ],
+    slewtrace: [
+      "正弦输出 · 只限制最大斜率",
+      ["频率 kHz",10,400,100,5],
+      ["输出峰值 V",.1,3,2,.1],
+      ["SR / (V/µs)",.1,10,1,.1]
+    ],
+    reject: [
+      "抑制比与 ADC 码差 · 虚线为半码",
+      ["引脚 CMRR / dB",60,130,100],
+      ["纹波频点 PSRR / dB",20,100,40],
+      ["误差通路增益",1,50,20]
+    ],
+    settling: [
+      "2 V 阶跃 · 噪声增益 21 · 12 位 ADC",
+      ["GBW / MHz",5,100,20],
+      ["SR / (V/µs)",1,40,10],
+      ["采样窗口 / µs",.25,4,1,.05]
+    ],
+    carriers: [
+      "行星轮系 · 齿数 18 / 27 / 72",
+      ["太阳轮转角 °",0,720,360,3],
+      ["固定件 0 齿圈 / 1 架",0,1,0]
+    ],
+    strainwave: [
+      "谐波 · 固定刚轮 202 齿，柔轮 200 齿",
+      ["波发生器转角 °",0,720,180,5]
+    ],
+    pinwheel: [
+      "摆线 · 11 针与 10 瓣的等效节圆",
+      ["偏心轴转角 °",0,720,180,3]
+    ],
+    airgap: [
+      "两种气隙的上半剖面 · 局部磁通方向",
+      ["盘外半径 mm",35,70,55],
+      ["有效盘面数",1,2,2],
+      ["平均切应力 kPa",1,20,8]
+    ],
+    turns: [
+      "磁链与转速 · 母线 40 V，4 对极",
+      ["每相串联匝数",48,144,80,8],
+      ["最高转速 r/min",250,4000,500,50],
+      ["起步转矩 N·m",.2,1.5,.758,.002]
+    ],
+    coreloss: [
+      "4 对极 · 齿部与轭部的铁耗分量",
+      ["电机转速 r/min",0,4000,1500,25],
+      ["齿部磁密 T",.6,1.9,1.4,.05],
+      ["轭部磁密 T",.5,1.6,1,.05]
+    ],
     channel: ["N 沟道增强型 MOSFET · 表面反型", ["栅源电压 V", 0, 10, 5, 0.1]],
     arm: ["重力矩与力臂", ["仰角 °", 0, 90, 0], ["末端质量 kg", 0, 4, 2, 0.1]],
     jacobian: [
@@ -35,17 +89,6 @@ function engineering(el, key) {
       ["双向效率 %", 60, 100, 85],
     ],
     bus: ["电阻预充与主回路"],
-    reverse: [
-      "防反接拓扑 · 关断时的寄生路径",
-      ["端口电压 V", -24, 24, 12, 0.1],
-      ["二极管压降 V", 0.2, 1, 0.5, 0.05],
-    ],
-    ovp: [
-      "过压防护 · 输入与负载分区",
-      ["端口电压 V", 40, 70, 48, 0.1],
-      ["切断门限 V", 50, 65, 56, 0.1],
-    ],
-    activecharge: ["降压式电感预充", ["电容电压 V", 1, 47, 24]],
     precharge: [
       "电阻预充 · 54.6 V / 2200 µF",
       ["电阻 Ω", 10, 120, 47],
@@ -75,7 +118,7 @@ function engineering(el, key) {
     ],
     timing: [
       "通信、采样与装载",
-      ["总延迟 µs", 0, 500, 120, 5],
+      ["装载时差 µs", 0, 500, 120, 5],
       ["电频率 Hz", 50, 1500, 500],
     ],
     heat: [
@@ -315,7 +358,193 @@ function engineering(el, key) {
           );
         text(81, 24, "转矩 ±10 N·m");
         text(467, 148, "扭转角 →");
-        msg = `单向弹性角 ${fmt(k, 3)}°　弹性位移 ${fmt(4000 / y)} mm　换向空程 ${fmt(400 * x * rad)} mm`;
+        msg = `单向弹性角 ${fmt(k, 3)}°　弹性位移 ${fmt(4000 / y)} mm　换向空程 ${fmt(400 * x * rad)} mm　合计 ${fmt(400*x*rad+4000/y)} mm`;
+        break;
+      }
+      case "magpath": {
+        const bt=.58*Math.PI*60/(48*.95*x),by=174/(2*.95*y*20);
+        const w=x*21,h=y*7;
+        rect(30,35,258,h,steel,0);
+        for(const cx of [92,226]){
+          rect(cx-w/2,35,w,106,steel,0);
+          rect(cx-33,132,66,9,steel,0);
+          for(const a of [-1,1])rect(cx+a*(w/2+11)-8,82,16,40,orange,3);
+        }
+        rect(36,194,246,26,steel,0);
+        rect(39,160,106,34,blue,1);rect(173,160,106,34,green,1);
+        text(58,183,"N","white",17);text(259,183,"S","white",17);
+        const level=35+h/2;
+        path("M92 207V"+level+"H226V207Z","#152f4a",3);
+        arrow(92,180,92,125,"#152f4a");
+        arrow(139,level,182,level,"#152f4a");
+        arrow(226,122,226,178,"#152f4a");
+        arrow(175,207,132,207,"#152f4a");
+        text(157,23,"定子轭 · 磁通横向返回");
+        text(159,154,"气隙","currentColor",12);
+        text(424,46,"有效叠长 19 mm");
+        text(424,94,"齿部 "+fmt(bt)+" T",blue,19);
+        text(424,137,"轭部 "+fmt(by)+" T",green,19);
+        text(424,183,"橙色为槽内导体",orange);
+        text(424,214,"下方为转子背铁");
+        msg="局部磁路示意，只画一条闭合路径。每极约 174 µWb，按对称分流，每侧轭约 87 µWb。齿宽改变时槽空间也会变化。";
+        break;
+      }
+      case "slewtrace": {
+        const need=2*Math.PI*x*y/1000,du=z*1000/(x*240);
+        let v=0,ref="",out="";
+        for(let i=-720;i<=480;i++){
+          const ideal=y*Math.sin(i*Math.PI/120);
+          v+=Math.max(-du,Math.min(du,ideal-v));
+          if(i<0)continue;
+          const pen=(i?"L":"M")+(i+43)+" ";
+          ref+=pen+(129-72*ideal/y);
+          out+=pen+(129-72*v/y);
+        }
+        line(43,129,525,129,steel,1);
+        text(123,26,"指令正弦",blue);text(394,26,"受限输出",orange);
+        path(ref,blue,3);path(out,orange,2.5,"5 4");
+        text(280,232,"两个周期 · "+fmt(2000/x,1)+" µs");
+        msg="最大需求 "+fmt(need,3)+" V/µs，SR 极限频率 "+fmt(1000*z/(2*Math.PI*y),1)+" kHz。"+(z<need?"过零附近首先受限。":"此模型能跟随，仍需校核失真、带宽与输出电流。");
+        break;
+      }
+      case "reject": {
+        const code = 3.3/4096, cm = z * 10**(-x/20)/code, ps = z * .02 * 10**(-y/20)/code;
+        const at = v => 92 + 63 * (Math.log10(v) + 4);
+        for(let i=-4;i<=3;i++){
+          const h=at(10**i);
+          line(h,36,h,180,steel,1,"3 4");
+          text(h,201,10**i,"currentColor",12);
+        }
+        for(const [v,h,name,col] of [[cm,70,"共模",green],[ps,145,"电源",blue]]){
+          text(46,h+4,name);
+          rect(92,h-6,Math.max(1,at(v)-92),12,col);
+          circle(at(v),h,7,col);
+          text(204,h-17,fmt(v,v<.01?5:3)+" 码"+(v>.5?" · 超出":" · 满足"),col);
+        }
+        line(at(.5),20,at(.5),180,orange,2,"5 4");
+        text(280,228,"输出误差 / LSB · 每格十倍");
+        msg="共模按 1 V 变化，电源按 20 mV 峰峰值。相应抑制下限为 "+fmt(20*Math.log10(2*z/code),1)+" dB 和 "+fmt(20*Math.log10(.04*z/code),1)+" dB。";
+        break;
+      }
+      case "settling": {
+        const slew=2/y, tail=21*Math.log(2*8192/3.3)/(2*Math.PI*x);
+        const scale=445/Math.max(z,slew+tail);
+        text(155,38,"压摆 "+fmt(slew,3)+" µs",orange);
+        text(399,38,"线性建立 "+fmt(tail,3)+" µs",blue);
+        rect(48,83,slew*scale,34,orange,1);
+        rect(48+slew*scale,83,tail*scale,34,blue,1);
+        line(48,146,513,146);
+        line(48+scale*z,59,48+scale*z,158,green,3,"6 4");
+        text(280,186,"采样于 "+fmt(z)+" µs · 总估算 "+fmt(slew+tail,3)+" µs");
+        text(280,221,z>=slew+tail?"估算有余量，仍需实测":"估算时间超过可用窗口",z>=slew+tail?green:orange);
+        msg="闭环带宽约 "+fmt(x/21,3)+" MHz，残差目标 0.403 mV。两段时间为保守筛选估计，未计过冲和过载恢复。";
+        break;
+      }
+      case "carriers": {
+        const c=y?0:x/5,r=y?-x/4:0,p=c-(x-c)*2/3;
+        const tick=(a,b,R,t,col)=>line(a,b,a+R*Math.sin(t*rad),b-R*Math.cos(t*rad),col,4);
+        circle(132,121,112,steel);circle(132,121,100,"#eaf0f4");
+        tick(132,121,111,r,steel);
+        circle(132+106*Math.sin(r*rad),121-106*Math.cos(r*rad),4,"#172a42");
+        for(let j=0;j<3;j++){
+          const u=(c+120*j)*rad,a=132+62.5*Math.sin(u),b=121-62.5*Math.cos(u);
+          circle(a,b,37.5,green);circle(a,b,33,"#d9f3ed");
+          line(132,121,a,b,orange,5);tick(a,b,31,p,green);circle(a,b,5,orange);
+        }
+        circle(132,121,25,blue);tick(132,121,20,x,"white");
+        text(399,37,y?"固定架 · 齿圈输出":"固定齿圈 · 架输出");
+        [["太阳轮",x,blue],["行星架",c,orange],["行星轮自转",p,green],["齿圈",r,"currentColor"]].forEach(([label,a,col],j)=>text(399,79+39*j,label+"  "+fmt(a,1)+"°",col,17));
+        msg="相对机壳的累计角度，顺时针为正。"+(y?"固定架时齿圈反向，速比幅值 4。":"固定齿圈时架同向，速比 5。");
+        break;
+      }
+      case "strainwave": {
+        const a=x*rad,t=-a/100,b=t-a;
+        const R=1/Math.hypot(Math.cos(b)/97,Math.sin(b)/74);
+        circle(130,121,108,steel);circle(130,121,99,"#f1f6fb");
+        s+='<g transform="translate(130 121) rotate('+x+')"><ellipse rx="96" ry="73" stroke="'+green+'" stroke-width="6" fill="#d3eee7"/><ellipse rx="83" ry="60" fill="#eff5fa" stroke="'+orange+'" stroke-width="5"/></g>';
+        for(const sign of [-1,1]){
+          line(130,121,130+sign*92*Math.cos(a),121+sign*92*Math.sin(a),orange,3);
+          circle(130+sign*99*Math.cos(a),121+sign*99*Math.sin(a),8,orange);
+        }
+        line(130,121,130+R*Math.cos(t),121+R*Math.sin(t),green,2,"3 4");
+        circle(130+R*Math.cos(t),121+R*Math.sin(t),6,green);
+        circle(130,121,11,steel);
+        text(399,22,"柔轮材料点 · 角位移放大 10 倍");
+        line(362,113,483,113,steel,2,"4 5");
+        arrow(362,113,362+84*Math.cos(10*t),113+84*Math.sin(10*t),green);
+        text(399,151,"实际输出 "+fmt(-x/100,2)+"°",green,18);
+        text(399,181,"橙点 · 长轴两端啮合区",orange);
+        text(399,213,"绿点 · 同一个柔轮齿",green);
+        msg="等效运动示意，顺时针为正。啮合区转过 "+x+"°，柔轮相对刚轮退了 "+fmt(x/180,2)+" 个齿距。";
+        break;
+      }
+      case "pinwheel": {
+        const a=x*rad,t=-a/10,dx=8*Math.cos(a),dy=8*Math.sin(a),u=129+dx,v=120+dy;
+        circle(129,120,108,steel);circle(129,120,99,"#edf5fa");
+        for(let j=0;j<11;j++)circle(129+94*Math.cos(j*2*Math.PI/11),120+94*Math.sin(j*2*Math.PI/11),6,steel);
+        circle(u,v,80,green);circle(u,v,77,"#d4f1e9");
+        for(let j=0;j<6;j++){
+          const h=41*Math.cos(t+j*Math.PI/3),k=41*Math.sin(t+j*Math.PI/3);
+          circle(u+h,v+k,14,green);circle(u+h,v+k,12.5,"#f4f9fb");
+          circle(129+h,120+k,4.5,blue);
+        }
+        line(u+60*Math.cos(t),v+60*Math.sin(t),u+79*Math.cos(t),v+79*Math.sin(t),green,6);
+        line(129,120,u,v,orange,4);circle(129,120,3,blue);circle(u,v,3,orange);
+        text(390,29,"单个销孔 · 局部放大");
+        circle(391+dx*4,111+dy*4,53,green);circle(391+dx*4,111+dy*4,50,"#eef8fc");
+        circle(391,111,18,blue);line(391,111,391+4*dx,111+4*dy,orange,3);
+        circle(391+4*dx,111+4*dy,4,orange);
+        text(390,218,"蓝色输出销 · 绿色盘孔");
+        msg="顺时针为正。橙点 C 绕中心 O 走 "+x+"°，绿色刻线与输出销组反向转 "+fmt(x/10,1)+"°。右图以销心为参考，橙线长度恒为 e。";
+        break;
+      }
+      case "airgap": {
+        const radial=2*Math.PI*.04**2*.03*z*1000;
+        const axial=y*2*Math.PI*z*1000*((x/1000)**3-.025**3)/3;
+        text(135,22,"径向 · 圆柱面"); text(415,22,"轴向 · 环形盘面");
+        for(const start of [22,301])line(start,191,start+233,191,steel,2,"7 4");
+        rect(51,51,167,32,blue);
+        rect(51,118,167,64,green);
+        text(135,73,"定子","white");text(135,153,"转子","white");
+        for(const xx of [77,134,191])arrow(xx,115,xx,86);
+        const top=191-2*x, h=141-top;
+        rect(324,top,45,h,green);rect(402,top,40,h,blue);
+        if(y===2) rect(475,top,45,h,green);
+        arrow(371,top+h/2,399,top+h/2);
+        if(y===2)arrow(445,top+h/2,473,top+h/2);
+        text(425,168,"内径 50 mm",steel,13);
+        text(135,223,"圆柱 "+fmt(radial)+" N·m",green,17);
+        text(417,223,"圆盘 "+fmt(axial)+" N·m",green,17);
+        msg="蓝色定子，绿色转子，虚线为轴线。圆盘有效半径 "+fmt(2*(x**3-25**3)/(3*(x*x-625)),1)+" mm。圆柱气隙半径 40 mm，铁长 30 mm。";
+        break;
+      }
+      case "turns": {
+        const psi=x/6000, kt=6*psi, I=z/kt,E=Math.sqrt(1.5)*4*y*Math.PI/30*psi;
+        text(280,27,"磁链 "+fmt(psi*1000,2)+" mWb · 转矩常数 "+fmt(kt,3)+" N·m/A");
+        for(const [v,cap,yy,name,unit] of [[I,10,88,"起步相峰值"," A"],[E,40/Math.sqrt(2),178,"空载线电压有效值"," V"]]){
+          const width=365/Math.max(cap,v);
+          text(265,yy-13,name+"  "+fmt(v+1e-10)+unit+"  /  上限 "+fmt(cap)+unit);
+          rect(71,yy,365,15,"#b5c7cd");
+          rect(71,yy,width*v,15,v>cap?orange:green);
+          line(71+width*cap,yy-7,71+width*cap,yy+21,blue,3);
+          text(494,yy+13,v>cap?"超出":"通过",v>cap?orange:green);
+        }
+        msg="两个工况分别筛选。"+(I>10?"起步电流超限。":"")+(E>40/Math.sqrt(2)?"空载已超出理想线性调制范围。":"高速带载还需计入电阻和电感压降。");
+        break;
+      }
+      case "coreloss": {
+        const f=x/15;
+        const losses=(B,m)=>[.012*f*B**2,.00004*f*f*B**2,.0006*(f*B)**1.5].map(v=>v*m);
+        const teeth=losses(y,.24), back=losses(z,.16), sum=a=>a.reduce((s,v)=>s+v,0);
+        const peak=Math.max(.25,sum(teeth),sum(back)),colors=[green,orange,blue];
+        text(280,28,"电频率 "+fmt(f,1)+" Hz · 合计 "+fmt(sum(teeth)+sum(back),3)+" W");
+        for(const [data,name,yy] of [[teeth,"齿部",70],[back,"轭部",136]]){
+          let u=80;text(41,yy+18,name);
+          data.forEach((v,j)=>{let w=v*340/peak;rect(u,yy,w,26,colors[j],0);u+=w});
+          text(483,yy+18,fmt(sum(data),3)+" W");
+        }
+        ["磁滞","经典涡流","附加"].forEach((v,i)=>{circle(91+151*i,208,6,colors[i]);text(148+151*i,213,v)});
+        msg="两条共用刻度，最长一条为 "+fmt(peak,3)+" W。只计算正弦基波，未计铜耗、谐波和机械损耗。";
         break;
       }
       case "planet": {
@@ -356,10 +585,7 @@ function engineering(el, key) {
         break;
       }
       case "system":
-      case "bus":
-      case "reverse":
-      case "ovp":
-      case "activecharge": {
+      case "bus": {
         if (key === "system") {
           for (let i = 0; i < 2; i++) {
             if (x)
@@ -415,53 +641,6 @@ function engineering(el, key) {
           arrow(230, 148, 249, 148);
           msg =
             "预充状态。主触点断开，预充支路导通。接管前核对残余压差，接管后核对主通路反馈。";
-        } else if (key === "reverse") {
-          for (let i = 0; i < 3; i++) {
-            let b = 42 + i * 77;
-            text(84, b + 4, ["串联二极管", "高侧 PMOS", "共源双 NMOS"][i]);
-            line(156, b, 515, b, steel, 2);
-            text(157, b - 14, "输入");
-            text(508, b - 14, "负载");
-          }
-          text(383, 69, "负载 " + fmt(Math.max(0, x - y)) + " V", green);
-          text(236, 69, "VF " + fmt(y) + " V", orange);
-          if (x > y) line(156, 42, 515, 42, green, 5);
-          arrow(260, 42, 308, 42, orange);
-          line(310, 29, 310, 55, orange, 3);
-          box(310, 119, "D　Q　S", blue);
-          arrow(265, 94, 353, 94);
-          box(256, 196, "D　S", green, 88);
-          box(394, 196, "S　D", green, 88);
-          arrow(294, 169, 219, 169);
-          arrow(356, 169, 432, 169);
-          msg =
-            "橙色箭头代表二极管正向导电方向。背靠背结构两只体二极管相对，须同时关断两管。";
-        } else if (key === "ovp") {
-          path("M44 55H514V196H44M147 55V196M240 55V145H330V76", steel, 2);
-          box(147, 129, "TVS", orange, 67);
-          box(330, 55, x >= y ? "切断" : "接通", x >= y ? orange : green);
-          box(330, 146, "OV 检测", green);
-          box(514, 128, "负载", steel, 74);
-          text(65, 41, x + " V");
-          text(334, 105, "门限 " + y + " V");
-          text(63, 218, "回流");
-          arrow(330, 125, 330, 79, green);
-          msg =
-            "TVS 分流瞬态电流。检测器监测输入电压并控制串联通路，负载侧储能仍需单独处理。";
-        } else {
-          path(
-            "M44 65H471V126M445 126H497M445 140H497M471 140V201H44M228 201V65",
-          );
-          line(40, 224, 520, 224, steel, 6);
-          line(40, 224, 40 + 10 * x, 224, blue, 6);
-          box(132, 65, "高侧 Q", blue, 90);
-          box(332, 65, "电感 L", green, 100);
-          box(228, 144, "续流 D", steel, 90);
-          arrow(228, 123, 228, 77);
-          arrow(381, 65, 432, 65);
-          text(54, 44, "48 V");
-          text(433, 106, x + " V");
-          msg = `1 A 峰峰值纹波 · 高侧导通 ${fmt(100 / (48 - x))} µs，续流 ${fmt(100 / x)} µs，理想频率 ${fmt((10 * x * (48 - x)) / 48, 1)} kHz。`;
         }
         break;
       }
@@ -555,8 +734,16 @@ function engineering(el, key) {
         break;
       }
       case "timing":
-        plot((u) => 0.00036 * y * u, 500, 0.18 * y, "°", "500 µs");
-        circle(65 + (471 * x) / 500, 208 - (168 * x) / 500, 6, orange);
+        text(280,29,"两个节点接收同一条指令");
+        line(75,52,75,200,steel,2,"4 4");
+        for (const [node,t,h,c] of [["A",0,90,green],["B",x,159,blue]]) {
+          const start=75+t*0.86;
+          text(32,h,node);
+          path("M75 "+h+"H"+start+"v-24H533",c,3);
+          circle(start,h-24,5,c);
+          text(280,h+23,node+" 装载时刻  "+t+" µs",c);
+        }
+        text(280,225,"相对时间 0 ～ 500 µs");
         msg = "对应电角偏差 " + fmt(0.00036 * y * x) + "°";
         break;
       case "heat":

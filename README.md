@@ -4,6 +4,8 @@
 
 建议从一条机械臂的动作需求开始，沿着负载、传动、供电、感知与控制逐步确定各模块的设计边界。机器人专题包含结构计算、机械传动、移动底盘、配电回馈、电流采样、通信同步和故障验证。下列十一章用于查阅电路与控制基础。
 
+从同一台机械臂出发，先看[行星](https://grachen1.github.io/HARDWARE_LEARNING/#planetary)、[谐波](https://grachen1.github.io/HARDWARE_LEARNING/#harmonic)和[摆线与 RV](https://grachen1.github.io/HARDWARE_LEARNING/#cycloid)，再读[轴向磁通](https://grachen1.github.io/HARDWARE_LEARNING/#flux-path)、[绕组磁链](https://grachen1.github.io/HARDWARE_LEARNING/#winding)与[定子铁耗](https://grachen1.github.io/HARDWARE_LEARNING/#iron-loss)。最后用[运放选型算例](第二章-运算放大器.md#sec-2-9)把峰值电流换成测量误差与采样时间要求。
+
 ## 从板上现象查电路
 
 [IGBT 关断拖尾](第四章-IGBT原理选型与驱动.md#sec-4-2) · [逆变器热机过流](第九章-电机驱动硬件环路设计.md#sec-9-2) · [采样过零抖动](第十章-FOC控制.md#sec-10-4) · [辅助电源跌压](第五章-开关电源设计.md#sec-5-15) · [环路注入](第六章-系统环路.md#sec-6-5) · [热插拔超时](第七章-常见保护电路设计.md#sec-7-5)

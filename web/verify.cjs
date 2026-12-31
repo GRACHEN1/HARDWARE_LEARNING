@@ -13,10 +13,26 @@ for (const [, body] of formulas) {
 }
 assert.doesNotMatch(html, /<!--circuit/);
 const circuit = require("./circuits.cjs");
-const drawings = {"1.4":"kelvin", "1.7":"bead", "5.10":"buck48", "7.5":"hot", "6.5":"loop", "9.1":"servo"};
+const drawings = {"1.4":"kelvin", "1.7":"bead", "2.9":"shuntAmp", "5.10":"buck48", "7.5":"hot", "6.5":"loop", "9.1":"servo"};
 for (const [id, name] of Object.entries(drawings)) {
   const page = html.split('<template id="p-' + id + '">')[1].split("</template>")[0];
   assert(page.includes(circuit(name)), "Missing drawing for " + id);
+}
+for (const [id, names] of Object.entries({"7.1":["seriesD","reverseP","antiSeries"],"7.2":["surge","tripP"]})) {
+  const page = html.split('<template id="p-' + id + '">')[1].split("</template>")[0];
+  for (const name of names) assert(page.includes(circuit(name)),name);
+  assert.doesNotMatch(page,/data-lab=/);
+}
+const requiredSchematics = {
+  "0.5":"rcStep", "1.5":"relayCoil", "2.5":"biasRef", "2.6":"isolate",
+  "3.5":"splitGate", "3.11":"bootstrap", "4.2":"igbtFree", "4.4":"desat",
+  "5.7":"boostFront", "5.9":"twoBridges", "6.4":"compensate", "8.1":"testLoop",
+  "8.5":"terminate", "9.4":"millerRoute", "10.3":"lowShunt", network:"canBus",
+  structure:"expansion", mobile:"slope", isr:"buffer"
+};
+for(const [id, key] of Object.entries(requiredSchematics)) {
+  const page = html.split('<template id="p-' + id + '">')[1].split('</template>')[0];
+  assert(page.includes(circuit(key)), "Missing circuit in " + id);
 }
 const context = vm.createContext({});
 for (const file of [
@@ -98,7 +114,32 @@ for (const [frequency, expected] of [
 assert.equal(scenes.length, new Set(scenes).size, "Repeated scene");
 const labs = [...html.matchAll(/data-lab="(\w+)"/g)].map((m) => m[1]);
 assert.equal(labs.length, new Set(labs).size, "Repeated lab");
+// Standalone diagrams must work without a second plot, even at the limits.
+for (const key of ["slewtrace","reject","settling","carriers","strainwave",
+  "pinwheel","airgap","turns","magpath","coreloss"]) {
+  assert(labs.includes(key), key);
+  const viz = {}, inputs = [];
+  const lab = {
+    set innerHTML(markup) {
+      for (const [, min,max,value] of markup.matchAll(/min="([^"]+)" max="([^"]+)" step="[^"]+" value="([^"]+)"/g))
+        inputs.push({ min, max, value, nextElementSibling:{} });
+    },
+    querySelectorAll: () => inputs,
+    querySelector: () => viz
+  };
+  assert(context.engineering(lab,key) && inputs.length,key);
+  for (const limit of ["value","min","max"]) {
+    for (const input of inputs) input.value = input[limit];
+    lab.oninput();
+    assert.match(viz.innerHTML, /<svg/,key);
+    assert.doesNotMatch(viz.innerHTML,/NaN|undefined|Infinity/,key);
+  }
+}
 const models = vm.runInContext("models", context);
+const sweeps = vm.runInContext("sweepLessons", context);
+for (const id of sweeps) assert(models[id], "Unknown sweep lesson "+id);
+for (const id of ["1.1","2.3","3.5","3.11","4.4","5.7","8.1","9.4","10.3","isr"])
+  assert(!sweeps.has(id), "Prefer the circuit or timing diagram in "+id);
 const names = new Set(),
   pictures = new Set();
 for (const [
@@ -162,10 +203,12 @@ for (const [, id, body] of html.matchAll(
       "validation",
     ].includes(id)
   )
-    assert(models[id] || body.includes("data-lab="), id);
+    assert(models[id] || /data-lab=|data-scene=|class="drawing"|<img /.test(body), id);
   if (body.includes("data-model-place")) assert(models[id], id);
 }
 const eq = (id) => models[id][4];
+closeTo(eq("2.8")(10,50),2.15);
+closeTo(eq("2.8")(-10,50),1.15);
 closeTo(eq("4.1")(5,100),20);
 closeTo(eq("4.2")(100,100),5/Math.E);
 closeTo(eq("4.3")(10,50),57.81);
@@ -188,7 +231,8 @@ for (const k of scenes) {
   const labels = context.motionScene(k, 0, 0).labels;
   assert(labels.length, k);
   const spec = context.stageSpec(k);
-  if (!context.motionScene(k, 0, 0).live) assert(spec, k);
+  if (["resistor","pfc","four","forward","half","bridge","dead","inverter"].includes(k)) assert.equal(spec, undefined);
+  else if (!context.motionScene(k, 0, 0).live) assert(spec, k);
   if (spec) {
     stageCount++;
     assert.equal(labels.length, spec[2].length, k);
@@ -248,8 +292,9 @@ assert.doesNotMatch(html, /图解推演|物理本质|数学本质|<!--scene|[┌
 console.log({
   pages: ids.size,
   formulas: formulas.length,
-  drawings: Object.keys(drawings).length,
+  drawings: (html.match(/<figure class="drawing">/g)||[]).length,
   bench: names.size,
+  sweeps: sweeps.size,
   labs: labs.length,
   stageCount,
   scenes: scenes.length,
