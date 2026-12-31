@@ -13,6 +13,10 @@ for (const [, body] of formulas) {
 }
 assert.doesNotMatch(html, /<!--circuit/);
 const circuit = require("./circuits.cjs");
+const boostPage = html.split('<template id="p-5.2.2">')[1].split("</template>")[0];
+for (const key of ["portCurrents", "bidirectionalStage"])
+  assert(boostPage.includes(circuit(key)), "Missing Boost comparison: " + key);
+assert(boostPage.includes("效率有时低于 Buck") && boostPage.includes("23.6 V"));
 const drawings = {"1.4":"kelvin", "1.7":"bead", "2.9":"shuntAmp", "5.10":"buck48", "7.5":"hot", "6.5":"loop", "9.1":"servo"};
 for (const [id, name] of Object.entries(drawings)) {
   const page = html.split('<template id="p-' + id + '">')[1].split("</template>")[0];

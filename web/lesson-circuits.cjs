@@ -167,5 +167,44 @@ module.exports = ({green,ink,muted,copper,wire,text,pin,box,cap,gnd,board,symbol
     flow(326,79)+flow(326,166)+text(327,57,"读者释放",green)+text(326,144,"写者发布",green)+
     text(330,223,"帧内容包括三相比较值、ADC 触发时刻和周期编号"),
     "从左向右看。B 的所有字段写完后才能发布。即使 B 已被读取，旧缓冲 A 也要等先前的读者释放后才能再写。缓冲区归属和 PWM 硬件装载是两件事。");
+  // Same output port, same ideal switch duty. Both circuits use a diode
+  // so that the two paths can be compared to the preceding CCM example.
+  const portRow = (boost) => {
+    const sw = (x,y,angle) => symbol(x,y,angle,
+      wire("M-23 0L19 -16",ink,3)+dots([-23,0],[23,0]));
+    const source = wire("M52 86V121M52 171V207H602V176M602 116V86H411M485 86V122M485 170V207")+
+      '<circle cx="52" cy="146" r="25" fill="none" stroke="var(--ink)" stroke-width="2"/>'+
+      text(52,143,"+")+text(52,164,"−")+text(54,68,boost?"12 V":"48 V")+
+      cap(485,146)+resistor(602,146)+dots([485,86],[485,207],[254,86],[254,207])+
+      text(443,151,"Cout")+text(565,151,"负载")+text(562,51,"24 V · 5 A")+
+      flow(541,70)+flow(357,184,180);
+    const path = boost
+      ? wire("M52 86H121M201 86H322M368 86H411M254 86V123M254 169V207")+
+        coil(121,86)+diode(345,86)+sw(254,146,90)+text(305,151,"Q")+
+        text(161,49,"L · 10 A",green)+text(346,54,"D1",copper)+
+        flow(104,60)+flow(222,143,90)+flow(398,65)+text(159,146,"储能",green)
+      : wire("M52 86H135M181 86H300M380 86H411M254 86V123M254 169V207")+
+        sw(158,86,0)+diode(254,146,-90)+coil(300,86)+text(155,54,"Q")+
+        text(340,49,"L · 5 A",green)+text(298,151,"D1",copper)+
+        flow(102,65)+flow(215,145,-90)+flow(415,65)+text(153,150,"续流",green);
+    return source+path+text(254,67,"SW")+text(314,20,boost?
+      "Boost   /   电感始终连着输入，只有关断时送电":"Buck   /   电感始终连着输出，两段都送电",green);
+  };
+  pieces.portCurrents = board("相同的 24 V、5 A 负载，电感电流为什么不同",488,
+    symbol(0,12,0,portRow(false))+wire("M30 244H630",muted,1)+symbol(0,261,0,portRow(true)),
+    "两图都按理想连续导通、占空比 50% 估算。L 旁标的是全周期平均电流。绿色箭头标出各支路在导电时的电流方向，Q 和 D1 分时导通。");
+  pieces.bidirectionalStage = board("同一同步半桥，功率从哪一端流入",346,
+    wire("M37 73H210V268H37M210 171H335M415 171H622M210 268H622M86 73V146M86 194V268M528 171V195M528 243V268")+
+    wire("M210 73H293V95M293 141V171H210M293 171V195M293 241V268H210")+
+    diode(293,118,-90)+diode(293,218,-90)+coil(335,171)+
+    cap(86,170)+cap(528,219)+box(157,99,106,"高侧 QH",ink)+box(157,199,106,"低侧 QL",ink)+
+    dots([86,73],[86,268],[210,73],[210,171],[210,268],[293,171],[528,171],[528,268])+
+    text(112,49,"高压端 24 V")+text(576,150,"低压端 12 V")+text(48,176,"CH")+text(489,225,"CL")+
+    text(177,162,"SW",green)+text(374,131,"L · 10 A",green)+
+    wire("M330 56H585L574 49M585 56L574 63",green,3)+text(458,35,"降压供电   24 V → 12 V",green)+
+    wire("M585 103H330L341 96M330 103L341 110",copper,3)+text(458,87,"升压回送   12 V → 24 V",copper)+
+    text(387,217,"降压时  iL →",green)+text(387,245,"升压时  iL ←",copper)+
+    text(330,310,"两个方向都传输 120 W，忽略损耗和纹波",green),
+    "QH 和 QL 旁边分别画出体二极管。降压时 QH 从高压端取电，QL 续流。反向升压时 QL 让电感储能，QH 把电流送回高压端。省略驱动和控制电路。");
   return pieces;
 };
